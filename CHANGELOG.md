@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.15.1 (2026-12-21)
+
+- tokenomics 1.8.1:
+  - The price, cache, and effort notes cover Opus 5.6 and Sonnet 5.6. They named only the 5.5 models, so the effort rule read as if a `/effort` change on 5.6 dropped the cache. Prices and break-evens are unchanged.
+  - For a mechanical stretch, Main asks the user to pick `low` in the `/effort` slider and press `s`, which applies to that session only. A typed `/effort low` is saved as the default for that model.
+
 ## 1.15.0 (2026-11-14)
 
 Fixes from a second review of every skill, run on Fable 5.2.

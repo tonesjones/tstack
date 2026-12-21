@@ -15,7 +15,9 @@ Source: a second review of every skill and agent on 2026-11-14, run on Fable 5.2
 
 - Done: items 1 to 6, merged in PR #30 (2026-11-14).
 - Done: tagged and released `v1.15.0` (2026-11-14).
-- Next: re-upload the tokenomics and shutdown-when-done zips. Copy shutdown-when-done to `~/.claude/skills/shutdown-when-done` too, because the hook runs from that copy.
+- Done: shutdown-when-done 1.1.1 copied to `~/.claude/skills/shutdown-when-done`, the copy the hook runs from (2026-12-21).
+- In review: tokenomics 1.8.1 covers Opus 5.6 and Sonnet 5.6 and stops telling the user to save `low` effort as a default (branch `tokenomics-1.8.1`).
+- Next: merge it, tag `v1.15.1`, and re-upload the tokenomics zip.
 - Next: in a new session, spawn `worker` with a brief that names a skill and confirm it loads (item 4). If it doesn't, briefs give the path to the skill's `SKILL.md` instead.
 - Next: disable `codex-delegate` in the desktop app's skill settings. Its description still triggers on "save Claude usage".
 - Earlier: `v1.14.0` is released (tokenomics 1.7.2). Its tokenomics zip is replaced by the `v1.15.0` one.
@@ -30,6 +32,7 @@ Source: a second review of every skill and agent on 2026-11-14, run on Fable 5.2
 | unslop: make "Adding soul" opt-in; add signposting and question-then-answer patterns; drop the "patterns 1-33" range | The soul rules create their own tells, and teach bans patterns the catalog lacks |
 | scope-audit: a short mode | Ten sections is too much for a small tool |
 | Housekeeping: delete the root `routing-log.md`; fix the skill name in the global `CLAUDE.md` (`technical-writing:technical-writing`) | Both are stale |
+| Re-run the deslop and unslop evals on Opus 5.6 and Sonnet 5.6 | On 5.5, deslop gained nothing on either model and unslop did not move Opus. The global `CLAUDE.md` now requires deslop only for Haiku-written code |
 | Recheck the Haiku and Sonnet share of output tokens | Was due around 2026-11-08 |
 
 ## Watch list (2026-10-28 cookbook review)
