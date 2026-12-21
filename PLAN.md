@@ -16,8 +16,8 @@ Source: a second review of every skill and agent on 2026-11-14, run on Fable 5.2
 - Done: items 1 to 6, merged in PR #30 (2026-11-14).
 - Done: tagged and released `v1.15.0` (2026-11-14).
 - Done: shutdown-when-done 1.1.1 copied to `~/.claude/skills/shutdown-when-done`, the copy the hook runs from (2026-12-21).
-- In review: tokenomics 1.8.1 covers Opus 5.6 and Sonnet 5.6 and stops telling the user to save `low` effort as a default (branch `tokenomics-1.8.1`).
-- Next: merge it, tag `v1.15.1`, and re-upload the tokenomics zip.
+- Done: tokenomics 1.8.1 covers Opus 5.6 and Sonnet 5.6 and stops telling the user to save `low` effort as a default. The usage meter has current prices. Merged in PR #31 (2026-12-21).
+- Next: re-upload the tokenomics zip from `v1.15.1`.
 - Next: in a new session, spawn `worker` with a brief that names a skill and confirm it loads (item 4). If it doesn't, briefs give the path to the skill's `SKILL.md` instead.
 - Next: disable `codex-delegate` in the desktop app's skill settings. Its description still triggers on "save Claude usage".
 - Earlier: `v1.14.0` is released (tokenomics 1.7.2). Its tokenomics zip is replaced by the `v1.15.0` one.
