@@ -7,18 +7,19 @@ Read this only when it's unclear whether delegating a task pays off.
 | Model | Input | Output | Cache read | Cache write (5 min / 1 h) |
 |---|---:|---:|---:|---:|
 | Fable 5.2 | $8.00 | $40.00 | $0.20 | $10.00 / $16.00 |
-| Opus 5.5 | $4.00 | $20.00 | $0.20 | $5.00 / $8.00 |
-| Sonnet 5.5 | $2.00 | $10.00 | $0.10 | $2.50 / $4.00 |
+| Opus 5.5, Opus 5.6 | $4.00 | $20.00 | $0.20 | $5.00 / $8.00 |
+| Sonnet 5.5, Sonnet 5.6 | $2.00 | $10.00 | $0.10 | $2.50 / $4.00 |
 | Haiku 5.5, prompt ≤ 100K tokens | $0.10 | $0.50 | $0.01 | $0.125 / $0.20 |
 | Haiku 5.5, prompt > 100K tokens | $0.50 | $2.50 | $0.05 | $0.625 / $1.00 |
 
-All rows checked 2026-11-10 against https://claude.com/pricing, the API
+The 5.6 prices were checked 2026-12-21 against the `claude-api` skill's model
+and prompt-caching references. All other rows were checked 2026-11-10 against https://claude.com/pricing, the API
 prompt-caching docs
 (https://platform.claude.com/docs/en/build-with-claude/prompt-caching), and
 Anthropic's model-choice guide
 (https://claude.dev/blog/which-claude-model-should-you-build-with/). Cache
 writes cost 1.25x input for 5 minutes and 2x for 1 hour on every model. Cache
-reads cost 0.1x input on Haiku, 0.05x on Sonnet 5.5 and Opus 5.5, and 0.025x
+reads cost 0.1x input on Haiku, 0.05x on Sonnet and Opus 5.5 or later, and 0.025x
 on Fable 5.2. Refresh from the official pricing page
 (https://claude.com/pricing) when models change. On a
 subscription plan these translate into usage-limit consumption rather than
@@ -33,8 +34,8 @@ dollars, but the ratios still hold.
 - **Switching the main session's model cold-starts everything.** The whole
   conversation is re-written to cache at the new model's write price. Use
   subagents, never `/model`, to reach cheaper tiers mid-task.
-- **Warm re-reads are cheap.** Opus 5.5 and Fable 5.2 read cached context at
-  $0.20/MTok, twice Sonnet 5.5's $0.10 but a tenth of Sonnet's fresh input.
+- **Warm re-reads are cheap.** Opus 5.5 or later and Fable 5.2 read cached context
+  at $0.20/MTok, twice the $0.10 of Sonnet 5.5 or later but a tenth of Sonnet's fresh input.
   Re-reading what Main already holds is not the expensive part.
 - **But context is re-read every turn.** Anything that lands in the main
   context (file contents, tool output, subagent reports) is paid for again on
@@ -62,13 +63,13 @@ dollars, but the ratios still hold.
   $0.001. What's left is Main's side: the brief Opus writes at $20/MTok and the
   report it re-reads every later turn. Delegate when the brief is clearly
   shorter than doing the work inline.
-- **Minimum cacheable prefix** is 512 tokens on Fable 5.2, Opus 5.5, Sonnet
-  5.5, and Haiku 5.5. Shorter prefixes silently don't cache.
+- **Minimum cacheable prefix** is 512 tokens on Fable 5.2, Opus 5.5 and 5.6,
+  Sonnet 5.5 and 5.6, and Haiku 5.5. Shorter prefixes silently don't cache.
 - **Effort is Main's cheapest lever.** Thinking tokens bill as output at Main's
-  price. On Opus 5.5, Sonnet 5.5, Haiku 5.5, and Fable 5.1 or later with an
+  price. On Opus 5.5 or later, Sonnet 5.5 or later, Haiku 5.5, and Fable 5.1 or later with an
   API key or a Claude subscription (not Bedrock, Google Cloud, or a Claude
   apps gateway), changing effort mid-session keeps the cache (Claude Code
-  prompt-caching docs, checked 2026-11-10). On other models it re-reads the
+  prompt-caching docs, checked 2026-12-21). On other models it re-reads the
   whole context uncached.
 - **Forks read Main's cache.** A fork inherits Main's system prompt, tools, and
   history, so its first request is a cache read, not a cold start. Each fork

@@ -5,7 +5,7 @@ description: After a plan is drafted, decide whether delegation pays, map each t
 
 # Tokenomics
 
-Version: 1.8.0 (2026-11-14)
+Version: 1.8.1 (2026-12-21)
 
 Turn a finished plan into routed, delegated work, then review it. Routing is
 relative to whatever model the main session runs (call it **Main**): Main keeps
@@ -24,7 +24,7 @@ to it only when the user asks for Codex in this conversation.
 
 Cheaper tiers save money on **output tokens and new input** (file reads, tool
 output), not on re-reading context: Main re-reads its warm cache for
-$0.20/MTok on Opus 5.5 or Fable 5.2: twice Sonnet 5.5's cache read, but a
+$0.20/MTok on Opus 5.5 or later and Fable 5.2: twice the cache read of Sonnet 5.5 or later, but a
 tenth of Sonnet's fresh input. Every subagent starts cold. Haiku 5.5 is the exception to that cost: it
 reads fresh input for half what Opus pays to re-read its cache, so a Haiku
 subagent's cost is mostly the brief Main writes and the report Main reads. If
@@ -36,7 +36,7 @@ Every Main turn re-reads the whole context, and Main's output is the most
 expensive token in the session. No routing removes that. These habits do:
 - Batch independent tool calls into one turn. Each extra turn re-reads everything.
 - Read line ranges, cap search results (`head_limit`), and trim command output (`| tail -n 40`, quiet flags). Whatever lands in context is paid for again every later turn.
-- Fit effort to the work. Thinking bills as output. Reviews and bug hunts are the exception: run them at `high`. In Cloudflare's code reviewer (2026), moving from medium to high cost about two cents per review and gave 58% more critical or warning findings. On Opus 5.5, Sonnet 5.5, Haiku 5.5, and Fable 5.1 or later with an API key or a Claude subscription, `/effort` changes keep the cache, so drop to `low` or `medium` for mechanical stretches and raise it for the hard parts. Main can't change its own effort: only the user can type `/effort`, and the desktop app's `set_session_effort` refuses the calling session. So at the start of a mechanical stretch, ask the user in one line to type `/effort low`, and to raise it again before the hard part. Main sets effort directly only on work it starts: the Agent tool's `effort` parameter, or `set_session_effort` on another session. On other models, Bedrock, Google Cloud, or a Claude apps gateway, an effort change re-reads the whole context uncached, so set it once.
+- Fit effort to the work. Thinking bills as output. Reviews and bug hunts are the exception: run them at `high`. In Cloudflare's code reviewer (2026), moving from medium to high cost about two cents per review and gave 58% more critical or warning findings. On Opus 5.5 or later, Sonnet 5.5 or later, Haiku 5.5, and Fable 5.1 or later with an API key or a Claude subscription, `/effort` changes keep the cache, so drop to `low` or `medium` for mechanical stretches and raise it for the hard parts. Main can't change its own effort: only the user can type `/effort`, and the desktop app's `set_session_effort` refuses the calling session. So at the start of a mechanical stretch, ask the user in one line to run `/effort`, pick `low`, and press `s`, and to raise it again before the hard part. `s` applies the level to this session only. A typed `/effort low` is saved as the default for that model, so later sessions start at `low` too. Main sets effort directly only on work it starts: the Agent tool's `effort` parameter, or `set_session_effort` on another session. On other models, Bedrock, Google Cloud, or a Claude apps gateway, an effort change re-reads the whole context uncached, so set it once.
 - `/compact` between tasks, never mid-task. `/rewind` out of a dead end instead of compacting it.
 
 ## 0. Delegation gate
@@ -61,7 +61,7 @@ in Main's context.
   brief, the printed result, and the review.
 
 Execute the whole plan inline in the main session (if the work is routine, ask
-the user to type `/effort low`) and skip steps 2–5 when **any** of these is true:
+the user to pick `low` for this session in `/effort`) and skip steps 2–5 when **any** of these is true:
 - No task passes its tier's gate.
 - One dependent chain where each step needs the last one's reasoning.
 - The files involved are already in context, and no task is expected to write past its tier's gate. Loaded files don't make Main's output cheaper.

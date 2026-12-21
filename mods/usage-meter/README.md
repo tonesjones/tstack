@@ -39,11 +39,11 @@ The defaults match a Claude Pro subscription used within plan usage. On that pla
 | `EXPIRY_WARNING_MS` | `hooks/compact.ts` | `10 * 60_000` | `2 * 60_000`, so the warning fits inside the shorter cache |
 | `AUTO_COMPACT_LEFT_MS` | `hooks/compact.ts` | `5 * 60_000` | `1 * 60_000`, or turn auto-compact off |
 | `writeMultiplierFor` | `hooks/register.tsx` | `2` for the main session, `1.25` for subagents | `1.25` for both |
-| `PRICES` | `hooks/pricing.ts` | API list prices per million tokens, checked 2026-10-11 | Your provider's prices, if they differ |
+| `PRICES` | `hooks/pricing.ts` | API list prices per million tokens, checked 2026-12-21 | Your provider's prices, if they differ |
 
 `writeMultiplierFor` sets the price of a cache write as a multiple of the input price. A 1-hour cache write costs 2 times input, and a 5-minute write costs 1.25 times input.
 
-The session cost at the top of the pane comes from Claude Code and needs no setup. The per-agent costs are estimates at the prices in `PRICES`. On a subscription you aren't billed per token, so treat the estimates as a way to compare agents. The Haiku 5.5 cache-read price in `PRICES` is an assumption, so check it against the current price list.
+The session cost at the top of the pane comes from Claude Code and needs no setup. The per-agent costs are estimates at the prices in `PRICES`. On a subscription you aren't billed per token, so treat the estimates as a way to compare agents. `PRICES` has the Haiku 5.5 price for prompts up to 100K tokens. Longer prompts cost 5 times as much, so the meter underestimates them.
 
 ## Read the pane
 
