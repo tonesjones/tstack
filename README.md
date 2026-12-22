@@ -82,8 +82,15 @@ Each uploaded skill updates separately. Every release attaches all the zips, but
 2. Run `python scripts/validate_skills.py` and, if `codex_bridge.py` changed, the bridge tests. The CI workflow runs both on every pull request to `main`. It fails a skill that changed since the previous tag but kept the same `Version:`.
 3. Push a tag such as `v1.3.0`. The release workflow validates the skills, zips each one, and attaches the zips to a GitHub release. `scripts/release_notes.py` writes the top of the release notes: which skills changed since the previous tag and need a re-upload. Run it locally to preview.
 
+## Stop hook
+
+`.claude/settings.json` runs `.claude/hooks/on_stop.py` each time Claude finishes a turn in this repo. If the branch changed a skill, the changelog, or the validator, it runs `scripts/validate_skills.py`. If `codex-delegate` or its tests changed, it also runs the bridge tests, which take about 30 seconds. A failure sends Claude back to fix it, up to three times per turn. After that Claude can stop, and you see a warning.
+
+It needs Python 3.9+ and, on Windows, Git Bash. It doesn't replace CI, which runs both checks on every pull request.
+
 ## Scripts
 
 - `scripts/validate_skills.py` checks frontmatter, folder names, version lines, and Cursor-specific leftovers. For each skill changed since the last `v*` tag, it also checks that the newest CHANGELOG entry names the skill's version, as `<skill> X.Y.Z`.
 - `scripts/measure_session.py` totals a Claude Code session's tokens per model and compares the cost with an all-Opus baseline.
+- `tests/stop_hook/` tests the Stop hook: `python3 -m unittest discover -s tests/stop_hook`.
 - `tests/codex_bridge/` tests `codex_bridge.py` against a fake Codex CLI: `python3 -m unittest discover -s tests/codex_bridge`.

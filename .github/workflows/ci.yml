@@ -19,5 +19,8 @@ jobs:
       - name: Validate skills
         run: python3 scripts/validate_skills.py
 
+      - name: Test the stop hook
+        run: python3 -m unittest discover -s tests/stop_hook
+
       - name: Test the Codex bridge
         run: python3 -m unittest discover -s tests/codex_bridge

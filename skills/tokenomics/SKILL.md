@@ -5,7 +5,7 @@ description: After a plan is drafted, decide whether delegation pays, map each t
 
 # Tokenomics
 
-Version: 1.8.2 (2026-12-22)
+Version: 1.9.0 (2026-12-22)
 
 Turn a finished plan into routed, delegated work, then review it. Routing is
 relative to whatever model the main session runs (call it **Main**): Main keeps
@@ -91,6 +91,13 @@ step 4 summarizes them. Don't write them out a third time.
 
 If a task can't be given concrete acceptance criteria, it is still ambiguous and stays with Main.
 
+When a test is the "done when", settle the test before delegating the work it
+checks. Main writes it, or reads and approves one a subagent wrote in an earlier
+package. Run it first: for new behavior it should fail for the expected reason,
+and for a refactor it should pass. The brief lists the approved test files as
+off-limits, and an agent that thinks a test is wrong reports BLOCKED instead of
+editing it.
+
 ## 2. Route each task
 
 | Tier | Route here when the task… | Examples |
@@ -151,8 +158,8 @@ large share of tokens on subagents isn't a reason to stop.
 
 ## 6. Review (Main), proportionate
 For each completed task:
-- Objective "done when" (tests, lint, build, file exists): run the check yourself and accept on pass. Don't re-read the diff.
-- Read the diff only for flagged tasks (auth, crypto, deletion, migrations), spot-checks of Haiku output, and integration points between tasks. When you read one, review adversarially: assume it is wrong and look for the failure, and write one line per finding (`file:line — problem`). No praise, no summary.
+- Objective "done when" (tests, lint, build, file exists): list the files the package changed. If any is a test, fixture, CI or lint config, or check script, read that part of the diff first, because a check the agent could edit proves nothing by passing. Then run the check yourself and accept on pass, without re-reading the rest of the diff.
+- Otherwise, read the diff only for flagged tasks (auth, crypto, deletion, migrations), spot-checks of Haiku output, and integration points between tasks. When you read one, review adversarially: assume it is wrong and look for the failure, and write one line per finding (`file:line — problem`). No praise, no summary.
 - Codex results follow `codex-delegate`'s review step: confirm each claim you will repeat or act on, and read write-run diffs in full.
 - Facts in a Haiku report (an `Explore` answer, a `grunt` extraction or summary) get the same check: before you repeat a fact or act on it, read the source it came from (`Explore` gives `path:line`). A wrong fact fails no test, so nothing later catches it. In Anthropic's sub-agents cookbook, Haiku compared mismatched periods and the orchestrator repeated its figures unchecked.
 - Mark it **pass**, **fix** (small correction done by Main), or **escalate** (redo one tier up, with the original brief plus the failure reason). The order is Haiku low, Haiku medium, Sonnet, Sonnet at `effort: high` (the Agent tool's `effort` parameter), Opus (Main on Fable only), Main.
