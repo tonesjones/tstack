@@ -7,6 +7,7 @@ Moves rules from prose into checks. Source: "Rethinking Claude Code best practic
 - tokenomics 1.9.0: a subagent can no longer pass a task by editing its test.
   - Main writes or approves the test before it delegates the work, runs it first, and marks it off-limits in the brief.
   - At review, Main reads the diff of any test, fixture, CI or lint config, or check script the package changed. Step 6 used to accept on a passing check alone.
+- tokenomics 1.9.1: the description triggers after planning only when a task needs a lot of reading or writing beyond the files already loaded. It used to trigger after every planning session, so small plans loaded the whole skill only to run inline. This matches the global `CLAUDE.md`.
 - reflect 1.2.0: a rule that a mechanism can enforce gets a drafted deny rule, hook, or check in a new Enforce section, for approval like any other row. It used to go to Backlog as a note. Backlog now holds only the ones that need design work first.
 - Stop hook for this repo (`.claude/hooks/on_stop.py`): Claude can't finish while the skill validator fails, or the bridge tests when `codex-delegate` changed. It gives up after three tries and warns the user. CI runs the hook's tests.
 
