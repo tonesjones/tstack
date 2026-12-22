@@ -104,8 +104,9 @@ Before routing, read what earlier runs taught: the lessons file and the last 30
 lines of the routing log. `reference/brain.md` says where both live and how to
 sync them; read it now. Either file may not exist yet.
 Count only rows whose `tier model` is the model that tier runs now, because an
-older model's mistakes don't predict this one's. If two or more of a (tier,
-shape) pair's rows show a `model:` cause, route that shape one tier up.
+older model's mistakes don't predict this one's. If at least two of a (tier,
+shape) pair's counted rows, and at least a third of them, show a `model:` cause,
+route that shape one step up the escalation order in step 6.
 
 | Tier | Route here when the task… | Examples |
 |---|---|---|
@@ -186,8 +187,9 @@ header that lacks a field. Use a different path only when the user names one.
 
 `tier` is one of `main`, `fork`, `opus` (Main on Fable only), `sonnet`,
 `haiku-med`, `haiku-low`, `codex-luna`, or `codex-sol`. `tier model` is the model
-that ran the task, such as `sonnet-5.6`. `blocked` means the agent stopped and
-reported back. `project` is the repository or working-directory name. Record
+that ran the task, such as `sonnet-5.6`. Both name the first attempt; after an
+escalation, put the final tier in `notes`. `blocked` means the agent stopped and
+reported back, even if the task passed once Main answered. `project` is the repository or working-directory name. Record
 token usage when the subagent result or the Codex receipt reports it (one figure
 per package is fine); otherwise write `n/a`. `turns` is the number of model calls
 (tool-use turns) the subagent made, or `n/a`. The session transcripts under
@@ -197,6 +199,7 @@ For every `fix`, `escalate`, or `blocked`, start `notes` with the cause and what
 went wrong:
 - `brief:` the agent lacked something Main could have told it (a file, a constraint, a choice, a sharper "done when").
 - `model:` the brief was complete and the agent still got it wrong.
+- `other:` neither, such as a refusal, a missing permission, or a wrong test. These don't count against a tier.
 
 ## 8. Learn from the run
 For each `brief:` cause, add one line to the lessons file:
@@ -205,8 +208,8 @@ For each `brief:` cause, add one line to the lessons file:
 
 Write it as an instruction that would have prevented the mistake, general enough
 to apply to another task. If a line already covers it, rewrite that line instead
-of adding one: the old wording didn't work. Keep the file to 20 lines, dropping
-lines for models no tier runs now, then the oldest. When a lesson keeps applying
+of adding one: the old wording didn't work. Keep the file to 20 lessons, dropping
+those for models no tier runs now, then the oldest. When a lesson keeps applying
 across projects, suggest to the user that it move into this skill.
 
 When the user asks how routing is doing, count the log's rows per tier model:

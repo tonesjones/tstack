@@ -21,6 +21,12 @@ Stop at the first that works:
 If none works, use the `~/.claude/` files and put any new lesson and log lines in
 your reply, because a cloud session's home folder doesn't last.
 
+For a sensitive project (one the vault keeps under `95 Private/`, or any the user
+calls sensitive), use the `~/.claude/` files, not the vault.
+
+For an inline run, add its row only if the vault is already at hand. Never attach
+or clone a repository just for that.
+
 ## Create missing files
 
 Create the folder on first use with `.gitattributes` containing `*.md merge=union`,
@@ -28,19 +34,25 @@ so that lines added by two sessions both survive a merge. Start each file with:
 
 ```
 ---
-type: log
+type: area
 created: YYYY-MM-DD
 tags: [tokenomics]
+provider: claude
+review_status: pending
 ---
+
+Kept by the tokenomics skill. See [[Claude Brain]].
 ```
 
 The log then holds one Markdown table (the columns in step 7 of `SKILL.md`), and
-each run appends rows. The lessons file holds one `- ` line per lesson. Never put
-secrets, code, or file contents in either.
+each run appends rows. The lessons file holds one `- ` line per lesson. A union
+merge can keep two versions of a rewritten lesson, so merge duplicates when you
+read it. Never put secrets, code, or file contents in either.
 
 ## Sync
 
-The vault's own rule is to commit straight to `main`. Commit only this folder.
+The vault's own rule is to commit straight to `main`. If the checkout isn't on
+`main`, don't commit. Commit only this folder.
 
 Before reading or writing:
 
@@ -58,7 +70,9 @@ git -C "<vault>" commit -m "Tokenomics routing log" -- "50 Claude/Tokenomics"
 git -C "<vault>" push
 ```
 
-If the push is rejected, run `git -C "<vault>" pull --rebase --autostash` and push
-once more. If that conflicts or the push is refused again, run
-`git -C "<vault>" rebase --abort` (if a rebase is open), leave the commit, and tell
-the user it wasn't pushed. If the checkout isn't on `main`, don't commit.
+If the push is rejected, run `git -C "<vault>" pull --no-rebase --no-edit` and
+push once more. Don't rebase or autostash: the vault may hold uncommitted notes.
+If the pull conflicts, run `git -C "<vault>" merge --abort`.
+
+Whenever new rows or lessons don't reach the remote `main`, tell the user. In a
+cloud session, also print them in your reply, or they are lost.
