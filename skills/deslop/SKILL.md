@@ -1,11 +1,11 @@
 ---
 name: "deslop"
-description: "Remove AI-generated slop from a code diff or pasted code: needless comments, abnormal defensive checks, type-escape casts, deep nesting. Use when asked to deslop or tidy AI-written code, or before opening a PR."
+description: "Remove AI-generated slop from a code diff or pasted code: needless comments, abnormal defensive checks, type-escape casts, deep nesting. Use when asked to deslop or tidy AI-written code, or before opening a PR when Haiku wrote some of the branch's code."
 ---
 
 # Deslop
 
-Version: 1.1.0 (2026-10-25)
+Version: 1.1.1 (2026-12-22)
 
 Remove the AI-generated slop a branch introduced, measured against `origin/main`. Leave everything else alone.
 

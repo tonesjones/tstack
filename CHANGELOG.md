@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.15.2 (2026-12-22)
+
+Fixes from a prompt audit against Opus 5.6.
+
+- tokenomics 1.8.2:
+  - A large share of tokens on subagents isn't a reason to stop for approval. The old line called it "the goal", which pushed delegation past the gate in step 0.
+  - If the user asks for Codex and `codex-delegate` isn't available in the session, Main says so and routes without it.
+- deslop 1.1.1: the description triggers before a PR only when Haiku wrote some of the code, which matches the eval results and the global `CLAUDE.md`.
+- shutdown-when-done 1.1.2: step 3 checks the fallback bundle with `git bundle verify`, because nobody is awake to notice a bad one.
+
 ## 1.15.1 (2026-12-21)
 
 - tokenomics 1.8.1:

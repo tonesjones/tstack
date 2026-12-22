@@ -5,7 +5,7 @@ description: After a plan is drafted, decide whether delegation pays, map each t
 
 # Tokenomics
 
-Version: 1.8.1 (2026-12-21)
+Version: 1.8.2 (2026-12-22)
 
 Turn a finished plan into routed, delegated work, then review it. Routing is
 relative to whatever model the main session runs (call it **Main**): Main keeps
@@ -20,7 +20,8 @@ two effort levels: medium (`scout`, `Explore`) and low (`grunt`).
 Two routes sit beside the ladder. A **fork** runs on Main's model but keeps its
 tool output out of Main's context. **Codex** (the `codex-delegate` skill) bills
 the person's ChatGPT plan instead of Claude usage. It is off by default: route
-to it only when the user asks for Codex in this conversation.
+to it only when the user asks for Codex in this conversation. If that skill
+isn't available in the session, say so and route as if Codex were off.
 
 Cheaper tiers save money on **output tokens and new input** (file reads, tool
 output), not on re-reading context: Main re-reads its warm cache for
@@ -138,7 +139,7 @@ of the share of expected **tokens** (not tasks) on each tier.
 Stop and wait for the user to approve or adjust the table when any task is
 flagged (auth, crypto, deletion, migrations), unless the user already said to
 proceed without confirmation. Otherwise continue straight to delegation. A
-large share of tokens on subagents is the goal, not a reason to stop.
+large share of tokens on subagents isn't a reason to stop.
 
 ## 5. Delegate (cache-safe)
 - Don't switch the main session's model (`/model`) mid-task. That cold-starts the whole conversation cache. Cheaper tiers run only as subagents. The `opusplan` setting switches between Opus and Sonnet each time plan mode toggles, so it pays the same cold start. If Main's model must change, do it between tasks: run `/compact` first, or start a new session from a short written plan.
