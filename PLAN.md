@@ -21,7 +21,7 @@ Source: a second review of every skill and agent on 2026-11-14, run on Fable 5.2
 - Done: tokenomics 1.9.1 skips the skill for small plans. Merged in PR #34 (2026-12-22). Released as `v1.16.0` with PR #33 (2026-12-22).
 - Done: deslop 1.1.1 and shutdown-when-done 1.1.2 are installed in the desktop app (checked 2026-12-22).
 - Next: re-upload the tokenomics and reflect zips from `v1.16.0`.
-- Next: copy shutdown-when-done 1.1.2 to `~/.claude/skills/shutdown-when-done`.
+- Done: shutdown-when-done 1.1.2 copied to `~/.claude/skills/shutdown-when-done` (2026-12-22).
 - Next: in a new session, spawn `worker` with a brief that names a skill and confirm it loads (item 4). If it doesn't, briefs give the path to the skill's `SKILL.md` instead.
 - Next: disable `codex-delegate` in the desktop app's skill settings. Its description still triggers on "save Claude usage".
 - Earlier: `v1.14.0` is released (tokenomics 1.7.2). Its tokenomics zip is replaced by the `v1.15.0` one.
