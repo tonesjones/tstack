@@ -18,6 +18,7 @@ Source: a second review of every skill and agent on 2026-11-14, run on Fable 5.2
 - Done: shutdown-when-done 1.1.1 copied to `~/.claude/skills/shutdown-when-done`, the copy the hook runs from (2026-12-21).
 - Done: tokenomics 1.8.1 covers Opus 5.6 and Sonnet 5.6 and stops telling the user to save `low` effort as a default. The usage meter has current prices. Merged in PR #31 and released as `v1.15.1` (2026-12-21).
 - Done: prompt-audit fixes merged in PR #32 (2026-12-22): tokenomics 1.8.2, deslop 1.1.1, and shutdown-when-done 1.1.2. Released as `v1.15.2` (2026-12-22).
+- Done: tokenomics 1.9.1 skips the skill for small plans. Merged in PR #34 (2026-12-22). Not released yet: it goes out in `v1.16.0` with PR #33.
 - Next: re-upload the deslop, shutdown-when-done, and tokenomics zips from `v1.15.2`. This tokenomics zip replaces the `v1.15.1` one.
 - Next: copy shutdown-when-done 1.1.2 to `~/.claude/skills/shutdown-when-done`.
 - Next: in a new session, spawn `worker` with a brief that names a skill and confirm it loads (item 4). If it doesn't, briefs give the path to the skill's `SKILL.md` instead.
