@@ -25,13 +25,12 @@ Source: a second review of every skill and agent on 2026-11-14, run on Fable 5.2
 - Next: in a new session, spawn `worker` with a brief that names a skill and confirm it loads (item 4). If it doesn't, briefs give the path to the skill's `SKILL.md` instead.
 - Next: disable `codex-delegate` in the desktop app's skill settings. Its description still triggers on "save Claude usage".
 - Earlier: `v1.14.0` is released (tokenomics 1.7.2). Its tokenomics zip is replaced by the `v1.15.0` one.
+- Done: tokenomics 1.10.0 reads the routing log and keeps lessons for later briefs (2026-12-22). Not yet tried on a real run.
 
 ## Later (from the same audit)
 
 | Item | Why |
 |---|---|
-| tokenomics: read the routing log before routing, and count `fix` results | The log is only written. 15 of 26 Sonnet packages needed a fix by Main, none escalated, and `grunt` was never used |
-| tokenomics: add `blocked` to the log's result values | It is already used in the log |
 | reflect: "up to 5 findings per lens, zero is fine"; add memory and `CLAUDE.md` as routing targets | The minimum of 3 per lens pads the list, and a user preference is rejected as `skill-not-used` |
 | unslop: make "Adding soul" opt-in; add signposting and question-then-answer patterns; drop the "patterns 1-33" range | The soul rules create their own tells, and teach bans patterns the catalog lacks |
 | scope-audit: a short mode | Ten sections is too much for a small tool |

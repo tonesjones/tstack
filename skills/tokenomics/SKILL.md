@@ -5,7 +5,7 @@ description: After a plan is drafted, decide whether delegation pays, map each t
 
 # Tokenomics
 
-Version: 1.9.1 (2026-12-22)
+Version: 1.10.0 (2026-12-22)
 
 Turn a finished plan into routed, delegated work, then review it. Routing is
 relative to whatever model the main session runs (call it **Main**): Main keeps
@@ -100,6 +100,12 @@ editing it.
 
 ## 2. Route each task
 
+Before routing, read what earlier runs taught: `~/.claude/routing-lessons.md`
+and the last 30 lines of the routing log (step 7). Either may not exist yet.
+Count only rows whose `tier model` is the model that tier runs now, because an
+older model's mistakes don't predict this one's. If two or more of a (tier,
+shape) pair's rows show a `model:` cause, route that shape one tier up.
+
 | Tier | Route here when the task… | Examples |
 |---|---|---|
 | **Main** (main session) | needs judgment, design choices, ambiguity resolution, planning, cross-cutting reasoning, or security-sensitive decisions; is a `reasoning`/`touch-up` task; or doesn't pass its tier's gate | architecture, planning, ambiguous tasks, hard reviews, tricky debugging, API design, small fixes in loaded files |
@@ -152,6 +158,7 @@ large share of tokens on subagents isn't a reason to stop.
 - Don't switch the main session's model (`/model`) mid-task. That cold-starts the whole conversation cache. Cheaper tiers run only as subagents. The `opusplan` setting switches between Opus and Sonnet each time plan mode toggles, so it pays the same cold start. If Main's model must change, do it between tasks: run `/compact` first, or start a new session from a short written plan.
 - Main-tier tasks run in the main session or a fork; Opus packages go to the general-purpose agent with `model: opus` and the report contract and stop rule (step 6) in the brief, Sonnet packages to `worker`, Haiku medium packages to `scout`, Haiku low packages to `grunt`, read-only searches to `Explore`, and Codex packages (when the user asked for Codex) through `codex-delegate`'s bridge in the background. Respect dependencies.
 - If `worker`, `scout`, `grunt`, or `Explore` isn't defined in `~/.claude/agents/`, use the general-purpose agent with a model override (`sonnet` / `haiku`), set its effort (`medium` for `scout` and `Explore` work, `low` for `grunt` work), and put the agent's report contract and stop rule (step 6) in the brief. The built-in `Explore` runs on Main's model (or Opus when Main is Fable), so don't use it for cheap searches.
+- Apply each lesson that matches the package's tier model and shape as one instruction in its brief.
 - Briefs carry **pointers, not pastes**: paths, line ranges, each task's description and "done when", constraints. Never paste file contents or the whole plan; Main's output is the most expensive token you can spend. Turns cost more than tokens: every subagent turn re-reads its whole context, and a model that makes fewer calls can halve a task's cost at the same price per token. So list every input up front, and the agent reads them all in one parallel batch on its first turn. For a `general-purpose` fallback, say so in the brief. The agent files already carry the report contract and stop rule, so don't repeat them in briefs to `worker`, `scout`, or `grunt`. If the work needs a skill (`deslop`, `technical-writing`), name it in the brief: Haiku 5.5 often skips a skill it isn't told to load. `worker` and `scout` have the Skill tool. `grunt` and `Explore` don't, so put the rule they need in the brief. If an agent reports that it couldn't load the skill, give it the path to the skill's `SKILL.md` to read.
 - Expect compact reports (the agents are told ≤ 10 lines, starting with DONE, PARTIAL, or BLOCKED). Everything returned is re-read on every later main-session turn.
 - Cache TTLs differ (Claude Code docs, checked 2026-10-19): on a Claude subscription within plan usage, the main conversation gets a **1-hour** cache; subagents get **5 minutes**. On an API key, cloud provider, or once usage credits kick in, both get 5 minutes unless `promptCacheTtl` / `subagentPromptCacheTtl` say otherwise. So a subagent idle between turns past 5 minutes pays its cold start again, and on API billing, Main should do its own tasks while a subagent runs rather than idle past 5 minutes.
@@ -174,16 +181,36 @@ it doesn't exist, and replace its header if it lacks a field below), one line
 per task, written after the step 6 review so `result` is final. Inline runs get
 one line for the whole plan. Use a different path only when the user names one.
 
-`date | project | task ID | shape | main model | tier | package | result (pass/fix/escalate/inline) | tokens in/out | turns | notes`
+`date | project | task ID | shape | main model | tier | tier model | package | result (pass/fix/escalate/blocked/inline) | tokens in/out | turns | notes`
 
 `tier` is one of `main`, `fork`, `opus` (Main on Fable only), `sonnet`,
-`haiku-med`, `haiku-low`, `codex-luna`, or `codex-sol`. `project` is the
-repository or working-directory name. Record token usage when the subagent
-result or the Codex receipt reports it (one figure per package is fine);
-otherwise write `n/a`. `turns` is the number of model calls (tool-use turns) the subagent made, or `n/a`. The session transcripts under `~/.claude/projects/` hold
-per-model usage for later cost analysis.
+`haiku-med`, `haiku-low`, `codex-luna`, or `codex-sol`. `tier model` is the model
+that ran the task, such as `sonnet-5.6`. `blocked` means the agent stopped and
+reported back. `project` is the repository or working-directory name. Record
+token usage when the subagent result or the Codex receipt reports it (one figure
+per package is fine); otherwise write `n/a`. `turns` is the number of model calls
+(tool-use turns) the subagent made, or `n/a`. The session transcripts under
+`~/.claude/projects/` hold per-model usage for later cost analysis.
 
-Escalations are the tuning signal: if a (tier, shape) pair keeps escalating, route it higher next time. Turns are the second signal: a pair that passes but takes many turns per task needs fuller inputs in its briefs, or a tier that makes fewer calls. If inline runs were consistently trivial, raise the Sonnet thresholds.
+For every `fix`, `escalate`, or `blocked`, start `notes` with the cause and what
+went wrong:
+- `brief:` the agent lacked something Main could have told it (a file, a constraint, a choice, a sharper "done when").
+- `model:` the brief was complete and the agent still got it wrong.
+
+## 8. Learn from the run
+For each `brief:` cause, add one line to `~/.claude/routing-lessons.md`:
+
+`date | tier model | shape | instruction to put in the next brief`
+
+Write it as an instruction that would have prevented the mistake, general enough
+to apply to another task. If a line already covers it, rewrite that line instead
+of adding one: the old wording didn't work. Keep the file to 20 lines, dropping
+lines for models no tier runs now, then the oldest. When a lesson keeps applying
+across projects, suggest to the user that it move into this skill.
+
+Turns are a second signal: a pair that passes but takes many turns per task needs
+fuller inputs in its briefs, or a tier that makes fewer calls. If inline runs were
+consistently trivial, raise the Sonnet thresholds.
 
 ## Gotchas
 - Working in git worktrees, merging stacked PRs, delegating to Codex, a Haiku run that refused or stopped early, or another skill that spawns `Explore` with a model override: read `reference/gotchas.md` first.

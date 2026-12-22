@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.17.0 (2026-12-22)
+
+- tokenomics 1.10.0: routing learns from its own mistakes.
+  - Main reads the routing log and `~/.claude/routing-lessons.md` before it routes. It only wrote the log before.
+  - Every `fix`, `escalate`, or `blocked` records whether the brief or the model was at fault. A brief gap becomes an instruction in later briefs; repeated model mistakes route that shape one tier up.
+  - The log adds `tier model` and the `blocked` result. Only rows from the model a tier runs now count, so the record starts fresh.
+
 ## 1.16.0 (2026-12-22)
 
 Moves rules from prose into checks. Source: "Rethinking Claude Code best practices" (claude.dev, 2026-12-16).
