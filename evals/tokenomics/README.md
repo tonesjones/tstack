@@ -1,0 +1,38 @@
+# tokenomics evals
+
+Does routing a plan with tokenomics cost less than letting Opus do everything, and does the work still come out right?
+
+Each run is a full Claude Code session that carries out a written plan. Both arms use the same model, effort, and plan. The `baseline` arm uses no skill. The `skill` arm gets this checkout's tokenomics skill and agents.
+
+| Case | The job | What it tests |
+|---|---|---|
+| `ledger` | Write a seven-module Python package to a spec. Some rules appear only in a second document. | Sonnet delegation, and whether a brief drops a rule |
+| `incidents` | Read 36 prose reports and extract 216 facts | Haiku delegation, and whether wrong facts slip through |
+| `smallfix` | Two tiny edits | What the skill costs when it should do nothing |
+
+## Run it
+
+You need a signed-in `claude` CLI. Runs count against your own usage.
+
+```
+python evals/tokenomics/run.py --runs 1        # one round: 6 sessions
+python evals/tokenomics/run.py --runs 1,2,3    # all three rounds; finished runs are skipped
+python evals/tokenomics/report.py
+```
+
+Each session stops at $6 of list-price usage (`--max-usd`).
+
+## What it measures
+
+- **Money:** the CLI's own cost figure, at API list prices, with subagents included. `metrics.json` splits it by model.
+- **Quality:** `grade.py` scores the finished files with checks the model never sees. No model does any grading. A run is accepted when everything passes, or for `incidents` when at least 98% of the facts are right.
+- **Fixes:** the results that tokenomics logs, plus an independent count of the times Main edited files after delegating. That count includes Main's own planned edits, so read it as an upper limit.
+- **Lessons:** the throwaway vault starts with one lesson for Sonnet. The report counts the runs whose Sonnet briefs all carried it.
+
+## Limits
+
+- Three runs per cell show big differences only.
+- The sessions start empty. In a long session Main re-reads more context each turn, so delegation saves more there than these numbers show.
+- The skill arm is told to use tokenomics. Whether the skill triggers by itself isn't tested.
+
+`tests/tokenomics_eval` checks the graders against a known good answer and broken ones, and the runner against a fake CLI.
