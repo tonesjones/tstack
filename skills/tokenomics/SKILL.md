@@ -100,8 +100,9 @@ editing it.
 
 ## 2. Route each task
 
-Before routing, read what earlier runs taught: `~/.claude/routing-lessons.md`
-and the last 30 lines of the routing log (step 7). Either may not exist yet.
+Before routing, read what earlier runs taught: the lessons file and the last 30
+lines of the routing log. `reference/brain.md` says where both live and how to
+sync them; read it now. Either file may not exist yet.
 Count only rows whose `tier model` is the model that tier runs now, because an
 older model's mistakes don't predict this one's. If two or more of a (tier,
 shape) pair's rows show a `model:` cause, route that shape one tier up.
@@ -176,12 +177,12 @@ For each completed task:
 - A Haiku run that ends in a safety refusal is re-run on Sonnet with the same brief. Haiku 5.5 has no server-side fallback, and a refusal says nothing about the task's difficulty, so it doesn't count as the task's escalation. Log it as `refusal` in notes.
 
 ## 7. Log
-Append to `~/.claude/routing-log.md` (create it with the header line below if
-it doesn't exist, and replace its header if it lacks a field below), one line
+Append to the routing log (path and sync in `reference/brain.md`) one table row
 per task, written after the step 6 review so `result` is final. Inline runs get
-one line for the whole plan. Use a different path only when the user names one.
+one row for the whole plan. Create the table with the header below, and replace a
+header that lacks a field. Use a different path only when the user names one.
 
-`date | project | task ID | shape | main model | tier | tier model | package | result (pass/fix/escalate/blocked/inline) | tokens in/out | turns | notes`
+`| date | project | task ID | shape | main model | tier | tier model | package | result (pass/fix/escalate/blocked/inline) | tokens in/out | turns | notes |`
 
 `tier` is one of `main`, `fork`, `opus` (Main on Fable only), `sonnet`,
 `haiku-med`, `haiku-low`, `codex-luna`, or `codex-sol`. `tier model` is the model
@@ -198,15 +199,18 @@ went wrong:
 - `model:` the brief was complete and the agent still got it wrong.
 
 ## 8. Learn from the run
-For each `brief:` cause, add one line to `~/.claude/routing-lessons.md`:
+For each `brief:` cause, add one line to the lessons file:
 
-`date | tier model | shape | instruction to put in the next brief`
+`- date | tier model | shape | instruction to put in the next brief`
 
 Write it as an instruction that would have prevented the mistake, general enough
 to apply to another task. If a line already covers it, rewrite that line instead
 of adding one: the old wording didn't work. Keep the file to 20 lines, dropping
 lines for models no tier runs now, then the oldest. When a lesson keeps applying
 across projects, suggest to the user that it move into this skill.
+
+When the user asks how routing is doing, count the log's rows per tier model:
+pass, fix, escalate, blocked, and how many misses were `brief:` or `model:`.
 
 Turns are a second signal: a pair that passes but takes many turns per task needs
 fuller inputs in its briefs, or a tier that makes fewer calls. If inline runs were

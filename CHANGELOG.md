@@ -6,6 +6,7 @@
   - Main reads the routing log and `~/.claude/routing-lessons.md` before it routes. It only wrote the log before.
   - Every `fix`, `escalate`, or `blocked` records whether the brief or the model was at fault. A brief gap becomes an instruction in later briefs; repeated model mistakes route that shape one tier up.
   - The log adds `tier model` and the `blocked` result. Only rows from the model a tier runs now count, so the record starts fresh.
+  - The log and lessons live in the private `claude-brain` vault when the session can reach it, so local and cloud sessions share them. `reference/brain.md` covers finding, attaching, and syncing it.
 
 ## 1.16.0 (2026-12-22)
 
