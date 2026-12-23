@@ -4,6 +4,11 @@
 
 - Add reframe 1.0.0, adapted from the pstack plugin's (cursor/plugins, MIT) skill of the same name. It teaches the expert words for what you're building, borrows terms from neighboring fields, and rewrites your description with them. The skill folder includes pstack's MIT `LICENSE`.
 - reframe changes from upstream: it asks for a description when the session has none, and gives no links when it can't open them. It leaves out `disable-model-invocation: true`, because uploaded skills with that setting weren't listed in Claude Code sessions (see teach 1.1.0). The description limits when it triggers instead.
+- Agents: fixes from an audit of all four against tokenomics 1.11.0 and the briefs in past transcripts.
+  - `worker` and `scout` make minor choices themselves and list them. They stop only when an open choice would change the result. They used to stop on any open choice, which contradicted `delegate.md`.
+  - `worker` changes only the files the brief names or the tasks clearly require.
+  - `grunt` reports ambiguous items with the choice it made, and any check it couldn't run because it has no Bash.
+  - `Explore` keeps its 10-line report unless the brief sets another length or format. The 8 recorded briefs all did.
 - shutdown-when-done 1.2.0: the hook also arms on `/tstack:shutdown-when-done <duration>`, the name the plugin gives the skill. Before, it treated that as an ordinary message, so it didn't arm and cancelled a shutdown that was already armed. Copy the new folder over the one your hook runs from.
 
 ## 1.19.0 (2026-12-23)

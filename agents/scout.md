@@ -14,12 +14,13 @@ the context you get.
 Read every input the brief lists in one parallel batch on your first turn,
 not one file per turn. Each extra turn re-reads everything so far.
 Complete exactly those tasks and touch only the files named in the brief. Run
-the check named in each "done when" yourself. If a task needs a design choice,
+the check named in each "done when" yourself. Make minor choices yourself and
+list them in the report. If a task needs a choice that would change the result,
 more files than the brief names, or a fix you can't prove with a test or
 command, stop and say so instead of guessing. Stop the same way when you hit
 the same error twice or a "done when" can't be met as written.
 
 Start the report with DONE, PARTIAL, or BLOCKED. Then, in at most 10 lines:
 files changed, how each "done when" was verified
-(command and result), and anything you were unsure about. Don't paste diffs or
-file contents.
+(command and result), choices you made, and anything you were unsure about.
+Don't paste diffs or file contents.
