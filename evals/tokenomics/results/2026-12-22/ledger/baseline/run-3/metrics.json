@@ -1,0 +1,54 @@
+{
+ "case": "ledger",
+ "arm": "baseline",
+ "run": 3,
+ "cli": "2.1.356",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "cost_usd": 1.0341048,
+ "cost_by_model": {
+  "claude-opus-5-6": 1.0341
+ },
+ "output_tokens_by_model": {
+  "claude-opus-5-6": 32389
+ },
+ "usage": {
+  "claude-opus-5-6": {
+   "inputTokens": 14,
+   "outputTokens": 32389,
+   "cacheReadInputTokens": 194104,
+   "cacheCreationInputTokens": 43431,
+   "webSearchRequests": 0,
+   "costUSD": 1.0341048,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 7318,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 43431,
+   "canonicalModel": "claude-opus-5-6",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "seconds": 230,
+ "turns": 16,
+ "ended": "success",
+ "skills_called": [],
+ "accepted": true,
+ "checks": {
+  "passed": 36,
+  "failed": 0,
+  "total": 36,
+  "pass_rate": 1.0
+ },
+ "delegations": [],
+ "main_edits_after_delegating": [],
+ "log": [],
+ "lesson_applied": null,
+ "denied": [
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "problems": []
+}

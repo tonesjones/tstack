@@ -1,0 +1,55 @@
+{
+ "case": "smallfix",
+ "arm": "skill",
+ "run": 2,
+ "cli": "2.1.356",
+ "model": "claude-opus-5-6",
+ "skill_version": "1.11.0",
+ "effort": "medium",
+ "cost_usd": 0.1151984,
+ "cost_by_model": {
+  "claude-opus-5-6": 0.1152
+ },
+ "output_tokens_by_model": {
+  "claude-opus-5-6": 1155
+ },
+ "usage": {
+  "claude-opus-5-6": {
+   "inputTokens": 10,
+   "outputTokens": 1155,
+   "cacheReadInputTokens": 93052,
+   "cacheCreationInputTokens": 9181,
+   "webSearchRequests": 0,
+   "costUSD": 0.1151984,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9181,
+   "canonicalModel": "claude-opus-5-6",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "seconds": 12,
+ "turns": 10,
+ "ended": "success",
+ "skills_called": [
+  "tokenomics"
+ ],
+ "accepted": true,
+ "checks": {
+  "passed": 3,
+  "failed": 0,
+  "total": 3,
+  "pass_rate": 1.0
+ },
+ "delegations": [],
+ "main_edits_after_delegating": [],
+ "log": [],
+ "lesson_applied": null,
+ "denied": [
+  "Bash"
+ ],
+ "problems": []
+}

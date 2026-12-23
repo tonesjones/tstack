@@ -26,6 +26,8 @@ Source: a second review of every skill and agent on 2026-11-14, run on Fable 5.2
 - Next: disable `codex-delegate` in the desktop app's skill settings. Its description still triggers on "save Claude usage".
 - Earlier: `v1.14.0` is released (tokenomics 1.7.2). Its tokenomics zip is replaced by the `v1.15.0` one.
 - Done: tokenomics 1.10.0 reads the routing log and keeps lessons for later briefs, shared through the `claude-brain` vault (2026-12-22). Release as `v1.17.0` and upload its tokenomics zip. Not yet tried on a real run.
+- Done: tokenomics 1.11.0 cuts the skill's own overhead, after the new `evals/tokenomics` suite showed 1.10.0 costing more than Opus alone (2026-12-23). Release as `v1.18.0` and upload its tokenomics zip.
+- Next: add an eval case big enough for the Sonnet gate, and tell both arms to write files with the Write tool.
 
 ## Later (from the same audit)
 

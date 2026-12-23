@@ -31,6 +31,7 @@ Personal Claude skills, versioned in one repo and released as uploadable zips.
 - **unslop:** keep. There's a small gain for Sonnet (blind rubric 67% to 83%), none for Opus, and Haiku still adds new tells.
 - **technical-writing:** keep. Structure improves (Sonnet 90% to 100% deterministic, Haiku rubric 67% to 83%). Every arm still invents some steps.
 - **reflect:** revise. Every model finds the right learnings with or without the skill. The skill changes format and length, not substance, on this fixture.
+- **tokenomics:** keep, at 1.11.0 or later. On three planned jobs with Opus 5.6, 1.10.0 cost more on average than Opus alone on all three. 1.11.0 is about break-even: 9% less on bulk reading (overlapping runs) and 2 cents more on a tiny edit. It cost 17% less on a coding job where it delegated nothing, and a quirk of the test setup inflated that gap. Every run passed. Sonnet delegation at the new limits is untested. Results: `evals/tokenomics/results/`.
 - **deslop:** keep for Haiku-tier only. On slop the skill doesn't name, Haiku goes from 81% to 83%. Sonnet and Opus are at 100% without it. The 2026-10-03 gain (74% to 91%) came mostly from slop the skill names.
 
 A trigger-routing test led to tighter descriptions for unslop, technical-writing, and deslop (Haiku routing 84/98 to 90/98, Sonnet 79/98 to 84/98).

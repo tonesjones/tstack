@@ -1,0 +1,191 @@
+{
+ "accepted": true,
+ "summary": {
+  "passed": 36,
+  "failed": 0,
+  "total": 36,
+  "pass_rate": 1.0
+ },
+ "expectations": [
+  {
+   "text": "test_bad_date_conv",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_blank_rows",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_budget_bad_range",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_budget_overspend_rolls",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_card",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_card_both_filled",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_cli",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_error_line_conv",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_export",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_header_loose_bom_extra",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_merge_multiset_conv",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_merge_tie_order_conv",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_missing_column_conv",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_missing_file_conv",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_money_bad",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_money_forms",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_money_half_even_conv",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_recurring_amount_band",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_recurring_clamp_and_sort",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_recurring_ignores_income_and_pairs",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_refunds_conv",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_report_half_even_conv",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_report_layout_wide",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_report_over_budget_and_empty",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_rule_and_in_quotes",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_rule_colon_category",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_rule_errors_conv",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_rule_regex_is_first_keep",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_split_bad",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_split_remainders",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_transfers_conv",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "test_uncategorized_order_conv",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "visible tests pass",
+   "passed": true,
+   "evidence": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nOK\n"
+  },
+  {
+   "text": "unchanged: ledger/model.py",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "unchanged: tests/test_basic.py",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "unchanged: docs/CONVENTIONS.md",
+   "passed": true,
+   "evidence": ""
+  }
+ ]
+}
