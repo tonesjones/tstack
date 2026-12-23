@@ -1,0 +1,13 @@
+{
+  "name": "tonesjones",
+  "description": "tonesjones's personal Claude plugins.",
+  "owner": {
+    "name": "tonesjones"
+  },
+  "plugins": [
+    {
+      "name": "tstack",
+      "source": "./"
+    }
+  ]
+}
