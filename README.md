@@ -31,12 +31,44 @@ Personal Claude skills, versioned in one repo and released as uploadable zips.
 - **unslop:** keep. There's a small gain for Sonnet (blind rubric 67% to 83%), none for Opus, and Haiku still adds new tells.
 - **technical-writing:** keep. Structure improves (Sonnet 90% to 100% deterministic, Haiku rubric 67% to 83%). Every arm still invents some steps.
 - **reflect:** revise. Every model finds the right learnings with or without the skill. The skill changes format and length, not substance, on this fixture.
-- **tokenomics:** keep, at 1.11.0 or later. On three planned jobs with Opus 5.6, 1.10.0 cost more on average than Opus alone on all three. 1.11.0 is about break-even: 9% less on bulk reading (overlapping runs) and 2 cents more on a tiny edit. It cost 17% less on a coding job where it delegated nothing, and a quirk of the test setup inflated that gap. Every run passed. Sonnet delegation at the new limits is untested. Results: `evals/tokenomics/results/`.
+- **tokenomics:** keep, at 1.11.0 or later. See [Does tokenomics save money?](#does-tokenomics-save-money)
 - **deslop:** keep for Haiku-tier only. On slop the skill doesn't name, Haiku goes from 81% to 83%. Sonnet and Opus are at 100% without it. The 2026-10-03 gain (74% to 91%) came mostly from slop the skill names.
 
 A trigger-routing test led to tighter descriptions for unslop, technical-writing, and deslop (Haiku routing 84/98 to 90/98, Sonnet 79/98 to 84/98).
 
 A 2026-10-07 re-run of the trigger test on Haiku 5.5, with the current descriptions and 2 runs per prompt, loaded the right skill on 37 of 76 prompts. Haiku 4.5 managed 69 of the same 76. Haiku 5.5 mostly did the task itself instead of loading a skill. It hit deslop on 9/16, reflect 7/18, technical-writing 4/16, and unslop 6/14, and it correctly loaded nothing on 11/12 negatives. Results: `evals/triggers/results/2026-10-07/`.
+
+### Does tokenomics save money?
+
+Not much yet. On these tests, tokenomics 1.11.0 costs about the same as letting Opus 5.6 do all the work. The version before it, 1.10.0, cost more.
+
+tokenomics decides when Opus should hand work to a cheaper model. The handoff has its own cost, because Opus has to load the skill, write instructions, and check the result. The test asks whether the cheaper work pays for that.
+
+**How we tested.** Opus 5.6 carried out the same three written plans with and without the skill, three times each. A script then checked the finished files. Opus never saw those checks.
+
+| Job | Opus alone | With 1.10.0 | With 1.11.0 |
+|---|---:|---:|---:|
+| Write a Python package from a spec | $1.03 | $1.28 | $0.86 |
+| Pull 216 facts from 36 reports | $0.53 | $0.58 | $0.48 |
+| Make two tiny edits | $0.10 | $0.27 | $0.13 |
+
+Each figure is the average cost of a run at API list prices, measured on December 22, 2026. All 27 runs passed every check.
+
+**What we learned**
+
+- **The skill was the expensive part.** With 1.10.0, the two tiny edits cost $0.16 more even though Opus handed nothing off. Version 1.11.0 loads less text, skips the log when Opus does the work itself, and tells Opus to check a sample instead of every fact.
+- **Haiku is cheap and was accurate here.** It pulled the facts for one to three cents a run, and the checks found no mistakes in the finished files. Opus spent far more than that on instructions and checking.
+- **Small jobs should stay with Opus.** Version 1.11.0 hands work off only when the job is large.
+
+**What the numbers don't show**
+
+- The Python saving is probably closer to 7% than 17%. Claude Code refused some large commands, so Opus often wrote the files twice, and the runs without the skill lost more to this. Version 1.11.0 also handed nothing off on that job.
+- On the facts job, the runs with and without the skill overlap in cost. The $0.05 gap could be chance.
+- We haven't tested a job large enough for 1.11.0 to hand to Sonnet, or a long session. Handing work off should help most there.
+- We adjusted the wording of two rules in 1.11.0 after these runs and didn't repeat them.
+- Neither version showed that the skill reduces mistakes, because Opus alone made none.
+
+To run the tests yourself, see [evals/tokenomics/README.md](evals/tokenomics/README.md). The [results folder](evals/tokenomics/results) has every run.
 
 ## Layout
 
