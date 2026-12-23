@@ -27,6 +27,7 @@ Source: a second review of every skill and agent on 2026-11-14, run on Fable 5.2
 - Earlier: `v1.14.0` is released (tokenomics 1.7.2). Its tokenomics zip is replaced by the `v1.15.0` one.
 - Done: tokenomics 1.10.0 reads the routing log and keeps lessons for later briefs, shared through the `claude-brain` vault (2026-12-22). Release as `v1.17.0` and upload its tokenomics zip. Not yet tried on a real run.
 - Done: tokenomics 1.11.0 cuts the skill's own overhead, after the new `evals/tokenomics` suite showed 1.10.0 costing more than Opus alone (2026-12-23). Release as `v1.18.0` and upload its tokenomics zip.
+- Done: removed deslop, because the built-in `/simplify` covers it (2026-12-23). After the release, turn deslop off in the desktop app and drop its step from the global `CLAUDE.md`.
 - Next: add an eval case big enough for the Sonnet gate, and tell both arms to write files with the Write tool.
 
 ## Later (from the same audit)
@@ -37,7 +38,7 @@ Source: a second review of every skill and agent on 2026-11-14, run on Fable 5.2
 | unslop: make "Adding soul" opt-in; add signposting and question-then-answer patterns; drop the "patterns 1-33" range | The soul rules create their own tells, and teach bans patterns the catalog lacks |
 | scope-audit: a short mode | Ten sections is too much for a small tool |
 | Housekeeping: delete the root `routing-log.md`; fix the skill name in the global `CLAUDE.md` (`technical-writing:technical-writing`) | Both are stale |
-| Re-run the deslop and unslop evals on Opus 5.6 and Sonnet 5.6 | On 5.5, deslop gained nothing on either model and unslop did not move Opus. The global `CLAUDE.md` now requires deslop only for Haiku-written code |
+| Re-run the unslop evals on Opus 5.6 and Sonnet 5.6 | On 5.5, unslop did not move Opus |
 | Recheck the Haiku and Sonnet share of output tokens | Was due around 2026-11-08 |
 
 ## Watch list (2026-10-28 cookbook review)

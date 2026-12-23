@@ -5,7 +5,6 @@ Personal Claude skills, versioned in one repo and released as uploadable zips.
 | Skill | Purpose |
 |---|---|
 | [unslop](skills/unslop/SKILL.md) | Remove AI writing tells from prose. |
-| [deslop](skills/deslop/SKILL.md) | Remove AI-generated slop from a code diff. |
 | [technical-writing](skills/technical-writing/SKILL.md) | Layered technical-writing standard. |
 | [reflect](skills/reflect/SKILL.md) | Turn a finished task's lessons into skill edits. Runs only when you ask. |
 | [teach](skills/teach/SKILL.md) | Explain what a body of work is, how it works, and why, in plain terms. Folds in pstack's `how` and `why`. |
@@ -32,7 +31,8 @@ Personal Claude skills, versioned in one repo and released as uploadable zips.
 - **technical-writing:** keep. Structure improves (Sonnet 90% to 100% deterministic, Haiku rubric 67% to 83%). Every arm still invents some steps.
 - **reflect:** revise. Every model finds the right learnings with or without the skill. The skill changes format and length, not substance, on this fixture.
 - **tokenomics:** keep, at 1.11.0 or later. On three planned jobs with Opus 5.6, 1.10.0 cost more on average than Opus alone on all three. 1.11.0 is about break-even: 9% less on bulk reading (overlapping runs) and 2 cents more on a tiny edit. It cost 17% less on a coding job where it delegated nothing, and a quirk of the test setup inflated that gap. Every run passed. Sonnet delegation at the new limits is untested. Summary: [what the tokenomics evals found](evals/tokenomics/README.md#what-we-found).
-- **deslop:** keep for Haiku-tier only. On slop the skill doesn't name, Haiku goes from 81% to 83%. Sonnet and Opus are at 100% without it. The 2026-10-03 gain (74% to 91%) came mostly from slop the skill names.
+
+deslop was removed in 1.19.0: Claude Code's built-in `/simplify` covers its job. The trigger numbers below come from runs that still included it.
 
 A trigger-routing test led to tighter descriptions for unslop, technical-writing, and deslop (Haiku routing 84/98 to 90/98, Sonnet 79/98 to 84/98).
 
