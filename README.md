@@ -8,6 +8,7 @@ Personal Claude skills, versioned in one repo and released as uploadable zips.
 | [technical-writing](skills/technical-writing/SKILL.md) | Layered technical-writing standard. |
 | [reflect](skills/reflect/SKILL.md) | Turn a finished task's lessons into skill edits. Runs only when you ask. |
 | [teach](skills/teach/SKILL.md) | Explain what a body of work is, how it works, and why, in plain terms. Folds in pstack's `how` and `why`. |
+| [reframe](skills/reframe/SKILL.md) | Teach the expert words for what you're building, then rewrite your description with them. |
 | [tokenomics](skills/tokenomics/SKILL.md) | Route a plan's tasks to the main session's model, a cheaper tier, a fork, or Codex, and keep the main session's own costs down. |
 | [scope-audit](skills/scope-audit/SKILL.md) | Audit a drifting project against its goal and recommend what to keep, cut, or park. |
 | [codex-delegate](skills/codex-delegate/SKILL.md) | Hand bounded tasks or diff reviews to the Codex CLI (Luna or Sol tier) and review the results. |

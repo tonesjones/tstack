@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.20.0 (2026-12-23)
+
+- Add reframe 1.0.0, adapted from the pstack plugin's (cursor/plugins, MIT) skill of the same name. It teaches the expert words for what you're building, borrows terms from neighboring fields, and rewrites your description with them. The skill folder includes pstack's MIT `LICENSE`.
+- reframe changes from upstream: it asks for a description when the session has none, and gives no links when it can't open them. It leaves out `disable-model-invocation: true`, because uploaded skills with that setting weren't listed in Claude Code sessions (see teach 1.1.0). The description limits when it triggers instead.
+
 ## 1.19.0 (2026-12-23)
 
 - Removed deslop. Claude Code's built-in `/simplify` covers its job: in a test with planted slop it reported every item, and on two merged PRs it found cleanups where deslop found none. `/simplify` runs four review agents, so it costs far more per run. Run it before opening a larger PR, not on every commit.
