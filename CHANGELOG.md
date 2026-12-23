@@ -4,6 +4,7 @@
 
 - Removed deslop. Claude Code's built-in `/simplify` covers its job: in a test with planted slop it reported every item, and on two merged PRs it found cleanups where deslop found none. `/simplify` runs four review agents, so it costs far more per run. Run it before opening a larger PR, not on every commit.
 - Removed the deslop evals and its trigger prompts. Git history keeps them.
+- Removed the usage-meter mod and the `mods/` folder. Git history keeps them.
 ## 1.18.0 (2026-12-23)
 
 - tokenomics 1.11.0: much less overhead. In the first evals, 1.10.0 cost more on average than Opus alone on every job. In a retest, 1.11.0 cost less than 1.10.0 on every job, and every run passed.
