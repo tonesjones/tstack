@@ -64,7 +64,7 @@ On claude.ai, open [Customize > Plugins](https://claude.ai/customize/plugins), c
 The manifests in `.claude-plugin/` set no `version`, so every commit counts as a new version. Don't add one.
 
 - Plugin skills are named `tstack:<skill>`. Remove the uploaded copies, or you will have two of each.
-- Keep your uploaded `shutdown-when-done` if you use it. Its hook needs a fixed folder, and only `/shutdown-when-done` arms it.
+- `shutdown-when-done` still needs its hook, which runs from a fixed folder on your PC that plugin updates don't reach. When its version changes, copy the new folder there. The hook accepts `/tstack:shutdown-when-done` from version 1.2.0; an older hook treats it as an ordinary message and disarms.
 - Plugin agents are named `tstack:<agent>`, so `tstack:Explore` doesn't replace the built-in `Explore`. Keep the `~/.claude/agents/` links below for that.
 
 ### As zips

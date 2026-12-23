@@ -4,7 +4,7 @@ The skill does nothing safe without this hook. `scripts/shutdown_gate.py` runs o
 two hook events:
 
 - `PreToolUse` blocks every power command unless the session is armed, and then allows only `shutdown /s /t 600 /c "..."` and `shutdown /a`. It also blocks tool edits to the arm file.
-- `UserPromptSubmit` arms the session when you type `/shutdown-when-done 4h`, and disarms it (running `shutdown /a`) on any other message. Arming also starts `scripts/watchdog.py` as a detached process. If the session stops before its own shutdown step (an error, a tool outage, a turn that ended), the watchdog starts the 10-minute shutdown when the arm expires. It exits without acting if you disarm, re-arm, or Claude already started the shutdown.
+- `UserPromptSubmit` arms the session when you type `/shutdown-when-done 4h` or `/tstack:shutdown-when-done 4h`, and disarms it (running `shutdown /a`) on any other message. Arming also starts `scripts/watchdog.py` as a detached process. If the session stops before its own shutdown step (an error, a tool outage, a turn that ended), the watchdog starts the 10-minute shutdown when the arm expires. It exits without acting if you disarm, re-arm, or Claude already started the shutdown.
 
 Needs Python 3.9+ on PATH as `python`.
 
@@ -13,6 +13,9 @@ Needs Python 3.9+ on PATH as `python`.
 Add this to `%USERPROFILE%\.claude\settings.json`, merging with any `hooks` you
 already have. Replace `<skill>` with the full path to this skill's folder, using
 forward slashes, such as `C:/Users/you/.claude/skills/shutdown-when-done`.
+
+Use a folder you control, not the plugin's. Plugin updates don't reach this copy, so
+when the skill's `Version:` changes, copy the new folder over it by hand.
 
 ```json
 {
