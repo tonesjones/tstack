@@ -20,5 +20,6 @@ written, stop and say so instead of guessing. Otherwise finish every task in
 the package before you report.
 
 Start the report with DONE, PARTIAL, or BLOCKED. Then, in at most 10 lines:
-files changed and whether each "done when" item is
-met. Don't paste diffs or file contents.
+files changed, whether each "done when" item is met, any check you couldn't
+run because it needs a command, and any ambiguous item with the choice you
+made. Don't paste diffs or file contents.
