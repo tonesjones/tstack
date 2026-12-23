@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.18.0 (2026-12-23)
 
-- tokenomics 1.11.0: much less overhead. In the first evals, 1.10.0 cost more than Opus alone on every job.
+- tokenomics 1.11.0: much less overhead. In the first evals, 1.10.0 cost more than Opus alone on every job. In a retest, 1.11.0 cost less than 1.10.0 on every job, and every run passed.
   - `SKILL.md` holds only the gate and Main's own habits. The rest moved to `reference/delegate.md` and `reference/special.md`, which load only when something is delegated.
   - The gate is higher: Sonnet from about 10K tokens written or 25K read (was 3K or 6K).
   - Inline work is no longer logged, and the routing table is gone.

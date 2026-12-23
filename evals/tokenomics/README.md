@@ -38,6 +38,8 @@ Each session stops at $6 of list-price usage (`--max-usd`).
 
 ## Limits
 
+- In the 2026-12-22 and 2026-12-23 `ledger` runs, the CLI refused large Bash commands that wrote whole files, so Opus often wrote the package twice. That inflated both arms, unevenly. Tell both arms to use the Write tool before the next comparison.
+- No case is big enough to pass the Sonnet gate in tokenomics 1.11.0.
 - Three runs per cell show big differences only.
 - The sessions start empty. In a long session Main re-reads more context each turn, so delegation saves more there than these numbers show.
 - The skill arm is told to use tokenomics. Whether the skill triggers by itself isn't tested.

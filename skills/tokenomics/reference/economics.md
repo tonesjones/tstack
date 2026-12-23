@@ -60,6 +60,10 @@ dollars, but the ratios still hold.
   Haiku cost $0.01 to $0.03 but Main still spent as much as doing it alone,
   because it rechecked every fact. On a coding job, Sonnet cost $0.33 and Main
   still spent $0.84 to $0.97 against $1.03 alone. See `evals/tokenomics/`.
+- **Retest (2026-12-23, version 1.11.0, 9 runs).** Cheaper than 1.10.0 on every
+  job, and close to Opus alone. Haiku extraction with a sample check averaged
+  $0.48 against $0.53, with overlapping runs. No case passed the Sonnet gate,
+  so that gate is still an estimate.
 - **Minimum cacheable prefix** is 512 tokens on Fable 5.2, Opus 5.5 and 5.6,
   Sonnet 5.5 and 5.6, and Haiku 5.5. Shorter prefixes silently don't cache.
 - **Effort is Main's cheapest lever.** Thinking tokens bill as output at Main's
