@@ -157,6 +157,8 @@ def run_one(a, case, arm, n):
     sonnet = [x["brief"] for x in agents if x["type"] == "worker" or "sonnet" in str(x["model"])]
     g = grade.grade(case, work)
     m = {"case": case, "arm": arm, "run": n, "cli": init.get("claude_code_version"), "model": init.get("model"),
+         "skill_version": next(x.split()[1] for x in (ROOT / "skills/tokenomics/SKILL.md").read_text(
+             encoding="utf-8").splitlines() if x.startswith("Version:")) if arm == "skill" else None,
          "effort": a.effort, "cost_usd": result.get("total_cost_usd"),
          "cost_by_model": {k: round(v.get("costUSD", 0), 4) for k, v in usage.items()},
          "output_tokens_by_model": {k: v.get("outputTokens", 0) for k, v in usage.items()},

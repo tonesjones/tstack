@@ -24,8 +24,7 @@ your reply, because a cloud session's home folder doesn't last.
 For a sensitive project (one the vault keeps under `95 Private/`, or any the user
 calls sensitive), use the `~/.claude/` files, not the vault.
 
-For an inline run, add its row only if the vault is already at hand. Never attach
-or clone a repository just for that.
+Inline runs aren't logged, so never attach or clone a repository for one.
 
 ## Create missing files
 
@@ -44,7 +43,7 @@ review_status: pending
 Kept by the tokenomics skill. See [[Claude Brain]].
 ```
 
-The log then holds one Markdown table (the columns in step 7 of `SKILL.md`), and
+The log then holds one Markdown table (the columns in step 5 of `delegate.md`), and
 each run appends rows. The lessons file holds one `- ` line per lesson. A union
 merge can keep two versions of a rewritten lesson, so merge duplicates when you
 read it. Never put secrets, code, or file contents in either.

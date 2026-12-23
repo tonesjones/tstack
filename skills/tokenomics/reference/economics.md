@@ -47,22 +47,19 @@ dollars, but the ratios still hold.
   both get 5 minutes. `promptCacheTtl` and `subagentPromptCacheTtl` override
   either (https://code.claude.com/docs/en/prompt-caching, checked 2026-10-05).
   A session idle past its TTL pays the write price again on its next turn.
-- **Break-even for Sonnet.** With a few thousand to ~10K tokens of cold
-  overhead per spawn, delegating to Sonnet starts to pay above about 3K tokens
-  written or 6K tokens of new input read. Below both, keep the task in the
-  main session. From Fable 5.2, every 1K output tokens moved to Sonnet saves
-  $0.03, so the break-even drops to about 1K written or 3K read.
-- **Break-even for Opus under Fable.** An Opus subagent's cold start writes
-  about 10K tokens at $5/MTok, about $0.05, and Fable writes the brief at
-  $40/MTok. Every 1K output tokens moved from Fable to Opus saves $0.02, and
-  every 1K of new input saves $0.005 plus the re-reads Main avoids. So Opus
-  starts to pay above about 3K written or 10K read. Use it only for work a
-  Sonnet brief can't settle in advance; Sonnet's output costs half of Opus's.
-- **Break-even for Haiku.** Haiku 5.5 reads fresh input at $0.10/MTok, half of
-  what Opus pays to re-read its own cache. A 10K-token cold start costs about
-  $0.001. What's left is Main's side: the brief Opus writes at $20/MTok and the
-  report it re-reads every later turn. Delegate when the brief is clearly
-  shorter than doing the work inline.
+- **Break-evens (from 2026-12-23).** Delegating costs a cold start, a brief, a
+  report, and a review: an estimated $0.15 for Sonnet and $0.06 for Haiku with
+  Main on Opus. Against that, each 1K output tokens moved from Opus saves $0.01 on
+  Sonnet or almost $0.02 on Haiku, and each 1K of new input saves about $0.005
+  or $0.008 (Main writes a 1-hour cache at $8/MTok, a subagent a 5-minute one).
+  That gives the gate in `SKILL.md`: about 10K to 15K written or 25K read for
+  Sonnet, 3K or 8K for Haiku. Re-reads in a long session lower the read limits.
+- **What the evals showed (2026-12-22, version 1.10.0, 18 runs).** The skill
+  cost more than Opus alone on all three jobs, and every run passed. Loading it
+  and logging cost about $0.16 with no delegation. On 24K tokens of extraction,
+  Haiku cost $0.01 to $0.03 but Main still spent as much as doing it alone,
+  because it rechecked every fact. On a coding job, Sonnet cost $0.33 and Main
+  still spent $0.84 to $0.97 against $1.03 alone. See `evals/tokenomics/`.
 - **Minimum cacheable prefix** is 512 tokens on Fable 5.2, Opus 5.5 and 5.6,
   Sonnet 5.5 and 5.6, and Haiku 5.5. Shorter prefixes silently don't cache.
 - **Effort is Main's cheapest lever.** Thinking tokens bill as output at Main's
@@ -89,7 +86,7 @@ dollars, but the ratios still hold.
   cross the line partway through. The skill caps Haiku packages at about 60K
   tokens of reading to stay clear of it.
 - **Tokenizer.** Haiku 5.5 counts the same text as about 30% more tokens than
-  Main's estimate. Size estimates in the routing table use Main's count; the
+  Main's estimate. Size estimates use Main's count; the
   cap allows for the difference.
 - **Effort.** Thinking tokens bill as output. Going from low to medium effort
   more than doubles output tokens per attempt (claude-api migration guide). At

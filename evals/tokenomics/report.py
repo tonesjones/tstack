@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Summarize the results as Markdown. Usage: report.py [--date YYYY-MM-DD]   (default: the latest)"""
+"""Summarize the results as Markdown. Usage: report.py [--date YYYY-MM-DD] [--baseline YYYY-MM-DD]
+--date defaults to the latest results. --baseline takes the baseline arm from an earlier date, to compare a new skill
+version without paying for Opus alone again. Do that only while the model, the CLI, and the cases are the same."""
 import json
 import sys
 from collections import Counter
@@ -14,6 +16,10 @@ KINDS = ("fix", "escalate", "blocked")
 def main():
     day = sys.argv[sys.argv.index("--date") + 1] if "--date" in sys.argv else max(p.name for p in RES.iterdir())
     runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((RES / day).glob("*/*/run-*/metrics.json"))]
+    if "--baseline" in sys.argv:
+        old = sys.argv[sys.argv.index("--baseline") + 1]
+        runs = [m for m in runs if m["arm"] == "skill"] + [
+            json.loads(p.read_text(encoding="utf-8")) for p in sorted((RES / old).glob("*/baseline/run-*/metrics.json"))]
     void = [m for m in runs if m["problems"]]
     runs = [m for m in runs if not m["problems"]]
     cell = lambda c, a: [m for m in runs if m["case"] == c and m["arm"] == a]  # noqa: E731
@@ -46,7 +52,8 @@ def main():
         print("- The log says %s: %s × %d" % (tier, res, n))
     print("- Skill runs where Main edited files after delegating: %d of %d" % (
         sum(bool(m["main_edits_after_delegating"]) for m in sk), sum(bool(m["delegations"]) for m in sk)))
-    print("- Skill runs that wrote no log row: %d of %d" % (sum(not m["log"] for m in sk), len(sk)))
+    print("- Skill runs that delegated but wrote no log row: %d of %d" % (
+        sum(not m["log"] for m in sk if m["delegations"]), sum(bool(m["delegations"]) for m in sk)))
     les = [m["lesson_applied"] for m in sk if m["lesson_applied"] is not None]
     print("- Runs with a Sonnet brief that carried the seeded lesson: %d of %d" % (sum(les), len(les)))
     if void:

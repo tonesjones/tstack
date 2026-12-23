@@ -20,6 +20,13 @@ python evals/tokenomics/run.py --runs 1,2,3    # all three rounds; finished runs
 python evals/tokenomics/report.py
 ```
 
+To test a new version of the skill against an earlier baseline:
+
+```
+python evals/tokenomics/run.py --arms skill --date 2026-12-23
+python evals/tokenomics/report.py --date 2026-12-23 --baseline 2026-12-22
+```
+
 Each session stops at $6 of list-price usage (`--max-usd`).
 
 ## What it measures
