@@ -56,6 +56,18 @@ ln -s "$PWD/agents/explore.md" ~/.claude/agents/explore.md
 
 ## Install
 
+### As a plugin (updates itself)
+
+On claude.ai, open [Customize > Plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, enter `tonesjones/tstack`, add **tstack**, and turn on **Sync automatically**. Merged changes to `main` then reach your account without a release or a zip. Claude Code picks them up in new sessions.
+
+The manifests in `.claude-plugin/` set no `version`, so every commit counts as a new version. Don't add one.
+
+- Plugin skills are named `tstack:<skill>`. Remove the uploaded copies, or you will have two of each.
+- Keep your uploaded `shutdown-when-done` if you use it. Its hook needs a fixed folder, and only `/shutdown-when-done` arms it.
+- Plugin agents are named `tstack:<agent>`, so `tstack:Explore` doesn't replace the built-in `Explore`. Keep the `~/.claude/agents/` links below for that.
+
+### As zips
+
 1. Download `<name>.zip` from the [latest release](https://github.com/tonesjones/tstack/releases/latest).
 2. In the Claude desktop app, open **Settings > Capabilities > Skills** and upload the zip.
 
