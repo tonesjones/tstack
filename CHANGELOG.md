@@ -9,6 +9,7 @@
   - `worker` changes only the files the brief names or the tasks clearly require.
   - `grunt` reports ambiguous items with the choice it made, and any check it couldn't run because it has no Bash.
   - `Explore` keeps its 10-line report unless the brief sets another length or format. The 8 recorded briefs all did.
+- shutdown-when-done 1.2.0: the hook also arms on `/tstack:shutdown-when-done <duration>`, the name the plugin gives the skill. Before, it treated that as an ordinary message, so it didn't arm and cancelled a shutdown that was already armed. Copy the new folder over the one your hook runs from.
 
 ## 1.19.0 (2026-12-23)
 

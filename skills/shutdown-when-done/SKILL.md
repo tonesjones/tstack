@@ -6,9 +6,10 @@ disable-model-invocation: true
 
 # Shutdown when done
 
-Version: 1.1.2 (2026-12-22)
+Version: 1.2.0 (2026-12-23)
 
-The user typed `/shutdown-when-done <duration>` and is going to sleep. Finish the
+The user typed `/shutdown-when-done <duration>` (or `/tstack:shutdown-when-done`,
+the plugin name) and is going to sleep. Finish the
 work in this session, leave it safe to pick up, then turn the PC off. The PC must
 never shut down unplanned.
 

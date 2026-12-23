@@ -6,8 +6,8 @@ command unless it is `shutdown /a`, or the session is armed and the command is
 exactly `shutdown /s /t 600 /c "..."`. Also denies edits to the arm file and
 `arm.py arm` from a tool call, so only the user can arm.
 
-UserPromptSubmit: `/shutdown-when-done <duration>` arms this session and starts
-watchdog.py, the backstop for a session that stops before its own shutdown step.
+UserPromptSubmit: `/shutdown-when-done <duration>`, or the plugin name
+`/tstack:shutdown-when-done <duration>`, arms this session and starts watchdog.py, the backstop for a session that stops before its own shutdown step.
 Any other prompt in an armed session disarms it and cancels a pending shutdown.
 
 This script never starts a shutdown. The only command it runs is `shutdown /a`.
@@ -42,7 +42,8 @@ PREFIX = r"^\s*(?:MSYS_NO_PATHCONV=1\s+)?"
 ABORT_RE = re.compile(PREFIX + r'shutdown(?:\.exe)?\s+[/-]a\s*$', re.I)
 ALLOWED_RE = re.compile(PREFIX + r'shutdown(?:\.exe)?\s+/s\s+/t\s+600\s+/c\s+"[^"\r\n`$]*"\s*$', re.I)
 ARM_CMD_RE = re.compile(r"arm\.py['\"]?\s+arm\b|arm\.json|SHUTDOWN_WHEN_DONE_ARM", re.I)
-ARM_PROMPT_RE = re.compile(r"^\s*/shutdown-when-done(?:\s+(\S+))?\s*$", re.I)
+# The plugin copy of the skill is typed as /tstack:shutdown-when-done.
+ARM_PROMPT_RE = re.compile(r"^\s*/(?:tstack:)?shutdown-when-done(?:\s+(\S+))?\s*$", re.I)
 IS_WINDOWS = os.name == "nt"
 EDIT_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 
