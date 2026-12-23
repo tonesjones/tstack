@@ -15,14 +15,6 @@ Personal Claude skills, versioned in one repo and released as uploadable zips.
 | [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md) | Audit a verification skill's feature map against source and a live run, and ship one PR of proven fixes. |
 | [shutdown-when-done](skills/shutdown-when-done/SKILL.md) | On Windows, finish the session's work after you go to sleep, then start a 10-minute cancellable shutdown. Runs only from `/shutdown-when-done <duration>`. |
 
-## Mods
-
-`mods/` holds Claude Code mods, which change the app itself rather than teach Claude a task.
-
-| Mod | Purpose |
-|---|---|
-| [usage-meter](mods/usage-meter/README.md) | Show session and subagent costs, cache hits, context use, and a cache countdown. Auto-compacts idle sessions and reports plan-limit use when a session ends. Defaults match a Pro subscription, and its README covers API pricing. |
-
 ## Evidence
 
 `evals/` holds A/B tests that compare each skill against the same model without it; see [evals/README.md](evals/README.md). Latest results: [evals/results-2026-10-05.md](evals/results-2026-10-05.md), with one fixture per skill, Haiku 4.5 and Sonnet 5.5 for every skill, Opus 5.5 for some, 3 runs per cell, and a blind LLM rubric where judgment is needed. Every Haiku figure below comes from Haiku 4.5. The A/B tests haven't been re-run on Haiku 5.5.
