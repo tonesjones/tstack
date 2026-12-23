@@ -2,6 +2,11 @@
 
 ## 1.20.0 (2026-12-23)
 
+- reflect 2.0.0: about half the length, with the same output sections, the approval stop, and the Enforce rules.
+  - The three lenses are one list of what to look for. The pass for things nobody mentioned (skipped checks, lucky fixes) stays separate. The quota of 3 findings per lens is gone, because it padded the list.
+  - Deep mode, which spawned three reviewers, is removed. So are the "when to invoke" rules, which only loaded after the skill was already invoked.
+  - Skills from a plugin whose repo you own, such as tstack, are now edited in the repo. The old text said plugin skills couldn't be updated.
+  - Not A/B tested yet.
 - Add reframe 1.0.0, adapted from the pstack plugin's (cursor/plugins, MIT) skill of the same name. It teaches the expert words for what you're building, borrows terms from neighboring fields, and rewrites your description with them. The skill folder includes pstack's MIT `LICENSE`.
 - reframe changes from upstream: it asks for a description when the session has none, and gives no links when it can't open them. It leaves out `disable-model-invocation: true`, because uploaded skills with that setting weren't listed in Claude Code sessions (see teach 1.1.0). The description limits when it triggers instead.
 
