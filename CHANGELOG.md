@@ -4,6 +4,7 @@
 
 - Add reframe 1.0.0, adapted from the pstack plugin's (cursor/plugins, MIT) skill of the same name. It teaches the expert words for what you're building, borrows terms from neighboring fields, and rewrites your description with them. The skill folder includes pstack's MIT `LICENSE`.
 - reframe changes from upstream: it asks for a description when the session has none, and gives no links when it can't open them. It leaves out `disable-model-invocation: true`, because uploaded skills with that setting weren't listed in Claude Code sessions (see teach 1.1.0). The description limits when it triggers instead.
+- shutdown-when-done 1.2.0: the hook also arms on `/tstack:shutdown-when-done <duration>`, the name the plugin gives the skill. Before, it treated that as an ordinary message, so it didn't arm and cancelled a shutdown that was already armed. Copy the new folder over the one your hook runs from.
 
 ## 1.19.0 (2026-12-23)
 

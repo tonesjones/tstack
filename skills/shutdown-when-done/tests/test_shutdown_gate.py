@@ -205,6 +205,34 @@ def test_typed_command_arms():
     assert started == [[sys.executable, str(gate.WATCHDOG), SID, repr(arm.load()["armed_at"])]]
 
 
+def test_plugin_command_arms():
+    started = []
+    out = gate.handle(prompt("/tstack:shutdown-when-done 4h"), popen=lambda args, **k: started.append(args))
+    assert "Armed" in out["hookSpecificOutput"]["additionalContext"]
+    assert arm.is_armed(SID)
+    assert len(started) == 1
+
+
+def test_plugin_command_rearms_instead_of_cancelling(monkeypatch):
+    monkeypatch.setattr(gate, "IS_WINDOWS", True)
+    arm.arm(SID, "1h")
+    gate.handle(prompt("/tstack:shutdown-when-done 4h"), popen=lambda args, **k: None,
+                runner=lambda *a, **k: pytest.fail("cancelled the shutdown"))
+    assert arm.is_armed(SID)
+
+
+@pytest.mark.parametrize("text", [
+    "/other:shutdown-when-done 4h",
+    "/tstack:other:shutdown-when-done 4h",
+    "tstack:shutdown-when-done 4h",
+    "/tstack:shutdown-when-done 4h now",
+    "what does /tstack:shutdown-when-done 4h do?",
+])
+def test_other_names_do_not_arm(text):
+    gate.handle(prompt(text))
+    assert not arm.is_armed(SID)
+
+
 def test_arming_without_a_fake_popen_is_refused():
     # The fixture blocks Popen, so an arm can't start a real watchdog from a test.
     with pytest.raises(AssertionError, match="tried to run a process"):
@@ -236,7 +264,8 @@ def test_allowed_shutdown_marks_the_arm_fired():
     assert arm.load()["fired"] is True
 
 
-@pytest.mark.parametrize("text", ["/shutdown-when-done", "/shutdown-when-done 13h", "/shutdown-when-done soon"])
+@pytest.mark.parametrize("text", ["/shutdown-when-done", "/shutdown-when-done 13h", "/shutdown-when-done soon",
+                                  "/tstack:shutdown-when-done", "/tstack:shutdown-when-done 13h"])
 def test_bad_duration_does_not_arm(text):
     out = gate.handle(prompt(text))
     assert "NOT armed" in out["hookSpecificOutput"]["additionalContext"]
