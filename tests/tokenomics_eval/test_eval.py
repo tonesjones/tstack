@@ -20,6 +20,8 @@ import json, sys
 from pathlib import Path
 prompt = sys.stdin.read()
 skill = "Use the tokenomics skill" in prompt
+if not skill:
+    Path("README.md").unlink()
 def say(name, **i):
     print(json.dumps({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": name, "input": i}]}}))
 print(json.dumps({"type": "system", "subtype": "init", "model": "fake"}))
@@ -35,7 +37,7 @@ p = Path("pager.py")
 p.write_text(p.read_text().replace("total // per_page + 1", "max(1, -(-total // per_page))").replace("`size`", "`per_page`")
              .replace("size=10", "per_page=10").replace("* size", "* per_page").replace("+ size", "+ per_page"))
 r = Path("README.md")
-r.write_text(r.read_text().replace("size=", "per_page="))
+skill and r.write_text(r.read_text().replace("size=", "per_page="))
 print(json.dumps({"type": "result", "subtype": "success", "result": "ok", "total_cost_usd": 0.5, "num_turns": 2,
                   "modelUsage": {"fake": {"costUSD": 0.5, "outputTokens": 9}}}))
 ''' % sys.executable
@@ -94,6 +96,8 @@ class Eval(unittest.TestCase):
         self.assertTrue(m["lesson_applied"])
         self.assertEqual((m["problems"], m["main_edits_after_delegating"]), ([], ["pager.py"]))
         self.assertEqual([x["result"] for x in m["log"]], ["fix"])
+        broken = json.loads((EV / "results" / day / "smallfix/baseline/run-1/metrics.json").read_text())
+        self.assertEqual((broken["accepted"], broken["cost_usd"]), (False, 0.5))
         self.assertIn("skip smallfix/baseline", subprocess.run(cmd, capture_output=True, text=True, env=env).stdout)
         rep = subprocess.run([sys.executable, str(EV / "report.py"), "--date", day], capture_output=True, text=True)
         self.assertIn("sonnet-5.6: fix × 1", rep.stdout, rep.stderr)

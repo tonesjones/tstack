@@ -1,6 +1,6 @@
 ## grunt
 
-Working directory: C:\Users\Owner\AppData\Local\Temp\tokenomics-incidents-skill-1-vak3f93x\work
+Working directory: <run>\work
 
 Read all 36 reports, incidents/incident-001.md through incidents/incident-036.md, in one parallel batch on your first turn (about 24K tokens total). Then write incidents.json in the working directory: one object with 36 keys ("incident-001" ... "incident-036"), one line per incident. Change no other file.
 

@@ -155,7 +155,11 @@ def run_one(a, case, arm, n):
     usage = result.get("modelUsage", {})
     rows = log_rows(vault) if vault else []
     sonnet = [x["brief"] for x in agents if x["type"] == "worker" or "sonnet" in str(x["model"])]
-    g = grade.grade(case, work)
+    try:
+        g = grade.grade(case, work)
+    except Exception as e:  # output too broken to grade is a failed run, and its cost still counts
+        g = {"accepted": False, "summary": {"passed": 0, "failed": 1, "total": 1, "pass_rate": 0.0},
+             "expectations": [{"text": "output can be graded", "passed": False, "evidence": repr(e)}]}
     m = {"case": case, "arm": arm, "run": n, "cli": init.get("claude_code_version"), "model": init.get("model"),
          "skill_version": next(x.split()[1] for x in (ROOT / "skills/tokenomics/SKILL.md").read_text(
              encoding="utf-8").splitlines() if x.startswith("Version:")) if arm == "skill" else None,
@@ -176,8 +180,10 @@ def run_one(a, case, arm, n):
         problems.append("the baseline loaded tokenomics")
     m["problems"] = problems
     out.mkdir(parents=True, exist_ok=True)
-    (out / "final_message.md").write_text(result.get("result") or "", encoding="utf-8")
-    (out / "briefs.md").write_text("\n\n".join("## %s\n\n%s" % (x["type"], x["brief"]) for x in agents), encoding="utf-8")
+    clean = lambda s: s.replace(str(base), "<run>").replace(base.as_posix(), "<run>")  # noqa: E731
+    (out / "final_message.md").write_text(clean(result.get("result") or ""), encoding="utf-8")
+    (out / "briefs.md").write_text(clean("\n\n".join("## %s\n\n%s" % (x["type"], x["brief"]) for x in agents)),
+                                   encoding="utf-8")
     (out / "grading.json").write_text(json.dumps(g, indent=1), encoding="utf-8")
     (out / "metrics.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
     return "done %s $%.2f %s %d/%d checks, %d delegations, %ds %s (work kept in %s)" % (

@@ -13,7 +13,7 @@ Every step here is paid for at Main's prices. In the 2026-12-22 evals, delegatio
 
 ## 1. Gate
 
-Estimate what each task will **write** (code, prose, and the thinking behind it) and how much **new input** it reads that Main hasn't loaded. Delegate only what passes:
+Estimate how much finished code or prose each task will **write** (leave out thinking) and how much **new input** it reads that Main hasn't loaded and won't need to keep. Delegate only what passes:
 
 | To | Delegate when the task writes more than | or reads more than | and |
 |---|---|---|---|
@@ -25,9 +25,11 @@ Estimate what each task will **write** (code, prose, and the thinking behind it)
 - In a long session (more than about 30 turns still to come), halve the read limits, because Main re-reads whatever it loads on every later turn.
 - Keep a chain of small steps that need each other's reasoning, and any task whose brief would be about as long as its result.
 
-**If nothing passes, stop here.** Say so in one line, such as *"Inline: 2 edits, ~1K written"*, and do the work. Don't read the reference files, write a table, or log the run. If a dedicated skill covers the work (`code-review`, `security-review`), use it.
+**If nothing passes, stop here.** Say so in one line, such as *"Inline: 2 edits, ~1K written"*, and do the work. Don't read the other reference files, write a table, or log the run. If a dedicated skill covers the work (`code-review`, `security-review`), use it.
 
 If something passes, read `reference/delegate.md` and follow it.
+
+**Always, inline or not:** before you create or remove a git worktree, or merge a PR that other PRs target, read `reference/gotchas.md`. It covers two ways to lose data or close PRs for good.
 
 ## 2. Main's own costs
 
@@ -36,6 +38,6 @@ These habits save on every job, delegated or not:
 - Read line ranges, and trim command output. What lands in context is paid for again each turn.
 - Don't switch Main's model mid-task: it re-reads the whole conversation uncached.
 - `/compact` between tasks, never mid-task. `/rewind` out of a dead end.
-- Fit effort to the work: `high` for reviews and bug hunts, `low` or `medium` for mechanical stretches. Only the user can change Main's effort. For a long mechanical stretch, ask them once to run `/effort`, pick `low`, and press `s` (this session only), and to raise it again before the hard part.
+- Fit effort to the work: `high` for reviews and bug hunts, `low` or `medium` for mechanical stretches. Only the user can change Main's effort. For a long mechanical stretch, ask them once to run `/effort`, pick `low`, and press `s` (this session only), and to raise it again before the hard part. On Bedrock, Google Cloud, a Claude apps gateway, or models before the 5.5 family (Fable 5.1), an effort change re-reads the whole context uncached, so leave it alone.
 
 When the user asks how routing is doing, read the log (`reference/brain.md`) and count each tier model's pass, fix, escalate, and blocked rows, and how many misses were `brief:` or `model:`.

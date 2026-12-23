@@ -52,18 +52,25 @@ dollars, but the ratios still hold.
   Main on Opus. Against that, each 1K output tokens moved from Opus saves $0.01 on
   Sonnet or almost $0.02 on Haiku, and each 1K of new input saves about $0.005
   or $0.008 (Main writes a 1-hour cache at $8/MTok, a subagent a 5-minute one).
-  That gives the gate in `SKILL.md`: about 10K to 15K written or 25K read for
-  Sonnet, 3K or 8K for Haiku. Re-reads in a long session lower the read limits.
-- **What the evals showed (2026-12-22, version 1.10.0, 18 runs).** The skill
-  cost more than Opus alone on all three jobs, and every run passed. Loading it
+  So Sonnet pays from about 15K output tokens or 25K read, and Haiku from about
+  3K or 8K. The gate counts finished text only. Total output, with thinking and
+  checks, ran at two to three times the finished text in the evals, so 10K
+  finished is safely past Sonnet's 15K. The overhead figures are estimates, not
+  measurements. Re-reads in a long session lower the read limits.
+- **What the evals showed (2026-12-22, version 1.10.0, 18 runs).** On
+  average, the skill cost more than Opus alone on all three jobs, and every run
+  passed. Loading it
   and logging cost about $0.16 with no delegation. On 24K tokens of extraction,
   Haiku cost $0.01 to $0.03 but Main still spent as much as doing it alone,
   because it rechecked every fact. On a coding job, Sonnet cost $0.33 and Main
   still spent $0.84 to $0.97 against $1.03 alone. See `evals/tokenomics/`.
 - **Retest (2026-12-23, version 1.11.0, 9 runs).** Cheaper than 1.10.0 on every
-  job, and close to Opus alone. Haiku extraction with a sample check averaged
-  $0.48 against $0.53, with overlapping runs. No case passed the Sonnet gate,
-  so that gate is still an estimate.
+  job, and close to Opus alone. Haiku extraction averaged $0.48
+  against $0.53, with overlapping runs. Two of those three runs still checked
+  every fact; the one that sampled cost $0.37. The coding runs judged themselves
+  under the Sonnet gate (about 6K to 7K of finished code) and stayed inline, so
+  that gate is still an estimate. The gate's wording and the "stop if the sample
+  is clean" rule were tightened after these runs.
 - **Minimum cacheable prefix** is 512 tokens on Fable 5.2, Opus 5.5 and 5.6,
   Sonnet 5.5 and 5.6, and Haiku 5.5. Shorter prefixes silently don't cache.
 - **Effort is Main's cheapest lever.** Thinking tokens bill as output at Main's

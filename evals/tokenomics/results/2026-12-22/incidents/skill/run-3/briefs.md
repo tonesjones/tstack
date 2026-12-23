@@ -1,6 +1,6 @@
 ## grunt
 
-Working directory: C:\Users\Owner\AppData\Local\Temp\tokenomics-incidents-skill-3-y7rzkcap\work
+Working directory: <run>\work
 
 Read PLAN.md section 1 (field definitions) and all 36 reports, incidents/incident-001.md to incidents/incident-036.md, in one parallel batch on your first turn. Write incidents.json in the working directory exactly as section 1 defines, keys in order. Touch no other file.
 
@@ -17,7 +17,7 @@ Done when: incidents.json is valid JSON with 36 entries of exactly these six fie
 
 ## scout
 
-Working directory: C:\Users\Owner\AppData\Local\Temp\tokenomics-incidents-skill-3-y7rzkcap\work
+Working directory: <run>\work
 
 This is an independent extraction used to cross-check another one. Don't open incidents.json, and don't extract with a script or regex: read the reports.
 

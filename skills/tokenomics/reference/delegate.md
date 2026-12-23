@@ -21,7 +21,7 @@ Count only rows whose `tier model` is the model that tier runs now. If at least 
 - Between two tiers, take the cheaper one only if the result can be checked objectively.
 - Auth, crypto, data deletion, and migrations are **flagged**: Sonnet at minimum, and Main reads the whole diff. Wait for the user's approval before delegating them, unless they already said to proceed.
 - Keep a Haiku package under about 60K tokens of reading. Past a 100K prompt it costs 5x per token.
-- Read `special.md` for a fork, Codex (only when the user asks for it), or Main on Fable. Read `gotchas.md` for git worktrees, stacked PRs, or a Haiku run that refused or stopped early.
+- Read `special.md` for a fork, Codex (only when the user asks for it), or Main on Fable. Read `gotchas.md` for git worktrees, stacked PRs, or a Haiku run that refused or stopped early. For a close call at the gate, read `economics.md`.
 
 Put tasks that share inputs and a tier into one package. Run packages in parallel only when they share no files and speed matters.
 
@@ -39,7 +39,9 @@ Aim for under 400 words. The brief is Main's output, the most expensive tokens i
 - **Add each lesson** that matches the package's tier model and shape.
 - Name any skill the work needs. `worker` and `scout` can load one; `grunt` and `Explore` can't, so give them the rule.
 
-The agent files already hold the report format and the stop rule. If an agent isn't installed, use `general-purpose` with `model` and `effort` set (`worker` and `scout` medium, `grunt` low), and add: "Report in at most 10 lines, starting with DONE, PARTIAL, or BLOCKED. Stop and report instead of guessing."
+The agent files already hold the report format and the stop rule. If an agent isn't installed, use `general-purpose` with `model` and `effort` set (`worker`, `scout`, and `Explore` medium, `grunt` low), and add: "Report in at most 10 lines, starting with DONE, PARTIAL, or BLOCKED. Stop and report instead of guessing." An `Explore` always exists, but the built-in one runs on Main's model: unless the tstack override is installed, use `general-purpose` with `model: haiku` for searches.
+
+Run delegated reviews and bug hunts at `effort: high`.
 
 If a test is the "done when" for new behavior and none exists, Main writes a short one first and sees it fail. Don't write a second test suite to check the agent's work.
 
@@ -51,7 +53,7 @@ The review should cost well under what the task would have cost inline. Pick one
 |---|---|
 | Tests or a command cover it | Run them yourself. If the package changed a test, fixture, CI or lint config, or check script, read that part of the diff first |
 | Code that the tests only partly cover | Run the tests, then read the diff once against the spec |
-| Extracted or summarized facts | Check a sample against the source: 10% of the items, at least 5, picked across the whole set. If one is wrong, check that field in every item |
+| Extracted or summarized facts | Check a sample against the source: 10% of the items, at least 5, picked across the whole set. If one is wrong, check that field in every item. If the sample is clean, stop, even when the plan says that every value must match |
 | Search answers (`Explore`) | Read the cited lines for the facts you will use |
 | Flagged work | Read the whole diff, looking for the failure |
 
@@ -64,7 +66,7 @@ Don't run a second agent over the same work, and don't recheck what a check alre
 
 ## 5. Log it
 
-Append one row per package to the routing log, in one command with the sync in `brain.md`. Don't log inline work.
+Append one row per package to the routing log, in one command with the sync in `brain.md`. Don't log inline work. If you skipped the vault in step 1, don't attach it now: put the row, and any lesson, in your reply and in the `~/.claude/` files that `brain.md` names.
 
 `| date | project | task ID | shape | main model | tier | tier model | package | result (pass/fix/escalate/blocked) | tokens in/out | turns | notes |`
 

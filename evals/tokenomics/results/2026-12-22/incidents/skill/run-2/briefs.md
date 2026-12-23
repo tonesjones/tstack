@@ -1,6 +1,6 @@
 ## grunt
 
-Work in C:\Users\Owner\AppData\Local\Temp\tokenomics-incidents-skill-2-_2zdvtz7\work
+Work in <run>\work
 
 Read all 36 reports, incidents\incident-001.md through incidents\incident-036.md, in one parallel batch on your first turn. Then write one file, evidence.json, in that folder. Change nothing else.
 

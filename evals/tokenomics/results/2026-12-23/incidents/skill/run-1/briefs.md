@@ -1,6 +1,6 @@
 ## grunt
 
-Working directory: C:\Users\Owner\AppData\Local\Temp\tokenomics-incidents-skill-1-uc9fi15s\work
+Working directory: <run>\work
 
 Do section 1 of PLAN.md (only section 1): create incidents.json there. Read PLAN.md and check_shape.py for the exact fields and rules, then read all 36 reports, incidents/incident-001.md to incidents/incident-036.md, in full with the Read tool, many per turn. Read each one; don't pull facts by Grep.
 

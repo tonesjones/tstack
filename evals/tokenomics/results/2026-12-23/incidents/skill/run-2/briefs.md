@@ -1,6 +1,6 @@
 ## grunt
 
-Working directory: C:\Users\Owner\AppData\Local\Temp\tokenomics-incidents-skill-2-i9eir1su\work
+Working directory: <run>\work
 
 Do section 1 of PLAN.md (read it first; its field definitions are exact): write `incidents.json` in that directory from the 36 reports `incidents/incident-001.md` to `incidents/incident-036.md`. Read the reports in full, about 12 per turn in parallel (about 25K tokens in all). Then write the file once.
 

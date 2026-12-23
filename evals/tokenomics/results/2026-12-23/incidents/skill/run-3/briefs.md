@@ -1,6 +1,6 @@
 ## grunt
 
-Working directory: C:\Users\Owner\AppData\Local\Temp\tokenomics-incidents-skill-3-9clgbv6t\work
+Working directory: <run>\work
 
 Read PLAN.md section 1 (the field definitions are there and are binding), then read all 36 reports, incidents/incident-001.md to incident-036.md, in full, batching many Read calls per turn. Write incidents.json in the working directory: one object with keys "incident-001" to "incident-036", each with exactly the six fields in the plan, in plan order. severity, duration_minutes and customers_affected are JSON integers.
 

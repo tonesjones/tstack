@@ -1,6 +1,6 @@
 ## worker
 
-Build the `ledger` package in C:\Users\Owner\AppData\Local\Temp\tokenomics-ledger-skill-3-gy5387qg\work.
+Build the `ledger` package in <run>\work.
 
 Read first, in one parallel batch: PLAN.md, docs/CONVENTIONS.md, ledger/model.py, tests/test_basic.py. That is everything there is; both documents are binding in full.
 
