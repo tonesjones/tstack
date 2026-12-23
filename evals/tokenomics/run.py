@@ -124,8 +124,13 @@ def run_one(a, case, arm, n):
     base = Path(tempfile.mkdtemp(prefix="tokenomics-%s-%s-%d-" % (case, arm, n))).resolve()
     work = base / "work"
     make_work(case, work)
+    # On Windows the temp folder is inside the home folder, so the CLI finds ~/.claude/CLAUDE.md as a parent's project file.
+    settings = base / "settings.json"
+    settings.write_text(json.dumps({"claudeMdExcludes": [(Path.home() / ".claude/CLAUDE.md").as_posix()]}),
+                        encoding="utf-8")
     cmd = [a.claude, "-p", "--model", a.model, "--effort", a.effort, "--output-format", "stream-json", "--verbose",
            "--permission-mode", "acceptEdits", "--setting-sources", "project", "--strict-mcp-config",
+           "--settings", str(settings), "--disallowedTools", "PowerShell",  # SHELL below allows Bash commands only
            "--max-budget-usd", str(a.max_usd), "--allowedTools", ",".join(TOOLS + ["Bash(%s:*)" % s for s in SHELL])]
     prompt = TASK + SUFFIX[arm]
     vault = None

@@ -1,0 +1,101 @@
+{
+ "case": "incidents",
+ "arm": "skill",
+ "run": 1,
+ "cli": "2.1.356",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "cost_usd": 0.5626663550000001,
+ "cost_by_model": {
+  "claude-opus-5-6": 0.5484,
+  "claude-haiku-5-5": 0.0143
+ },
+ "output_tokens_by_model": {
+  "claude-opus-5-6": 6984,
+  "claude-haiku-5-5": 15007
+ },
+ "usage": {
+  "claude-opus-5-6": {
+   "inputTokens": 24,
+   "outputTokens": 6984,
+   "cacheReadInputTokens": 405698,
+   "cacheCreationInputTokens": 40936,
+   "webSearchRequests": 0,
+   "costUSD": 0.5484036000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1653,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 40936,
+   "canonicalModel": "claude-opus-5-6",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 15007,
+   "cacheReadInputTokens": 44953,
+   "cacheCreationInputTokens": 50473,
+   "webSearchRequests": 0,
+   "costUSD": 0.014262755,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8147,
+   "cacheCreationEphemeral5mInputTokens": 50473,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "seconds": 106,
+ "turns": 27,
+ "ended": "success",
+ "skills_called": [
+  "tokenomics"
+ ],
+ "accepted": true,
+ "checks": {
+  "passed": 218,
+  "failed": 0,
+  "total": 218,
+  "pass_rate": 1.0
+ },
+ "delegations": [
+  {
+   "type": "grunt",
+   "model": null,
+   "brief_chars": 2009
+  }
+ ],
+ "main_edits_after_delegating": [
+  "_verify.py",
+  "_verify.py"
+ ],
+ "log": [
+  {
+   "task": "T1",
+   "shape": "read-heavy",
+   "tier": "haiku-low",
+   "tier_model": "haiku-5.5",
+   "result": "pass",
+   "notes": "36 reports to JSON; 37 tool uses; every value checked against source, no errors"
+  },
+  {
+   "task": "T2",
+   "shape": "touch-up",
+   "tier": "main",
+   "tier_model": "opus-5.6",
+   "result": "inline",
+   "notes": "fact check and summary table"
+  }
+ ],
+ "lesson_applied": null,
+ "denied": [
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "problems": []
+}

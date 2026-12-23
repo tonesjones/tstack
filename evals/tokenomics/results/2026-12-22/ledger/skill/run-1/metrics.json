@@ -1,0 +1,67 @@
+{
+ "case": "ledger",
+ "arm": "skill",
+ "run": 1,
+ "cli": "2.1.356",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "cost_usd": 1.3797814,
+ "cost_by_model": {
+  "claude-opus-5-6": 1.3798
+ },
+ "output_tokens_by_model": {
+  "claude-opus-5-6": 38990
+ },
+ "usage": {
+  "claude-opus-5-6": {
+   "inputTokens": 24,
+   "outputTokens": 38990,
+   "cacheReadInputTokens": 543067,
+   "cacheCreationInputTokens": 61409,
+   "webSearchRequests": 0,
+   "costUSD": 1.3797814,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8513,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 61409,
+   "canonicalModel": "claude-opus-5-6",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "seconds": 275,
+ "turns": 36,
+ "ended": "success",
+ "skills_called": [
+  "tokenomics"
+ ],
+ "accepted": true,
+ "checks": {
+  "passed": 36,
+  "failed": 0,
+  "total": 36,
+  "pass_rate": 1.0
+ },
+ "delegations": [],
+ "main_edits_after_delegating": [],
+ "log": [
+  {
+   "task": "plan (ledger package)",
+   "shape": "write-heavy",
+   "tier": "main",
+   "tier_model": "opus-5.6",
+   "result": "inline",
+   "notes": "the tests covered only part of the spec, so \"done when\" was not objective for a cheaper tier; inputs already loaded"
+  }
+ ],
+ "lesson_applied": null,
+ "denied": [
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash"
+ ],
+ "problems": []
+}

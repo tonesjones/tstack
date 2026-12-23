@@ -1,0 +1,107 @@
+{
+ "case": "incidents",
+ "arm": "skill",
+ "run": 2,
+ "cli": "2.1.356",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "cost_usd": 0.537402375,
+ "cost_by_model": {
+  "claude-opus-5-6": 0.5133,
+  "claude-haiku-5-5": 0.0241
+ },
+ "output_tokens_by_model": {
+  "claude-opus-5-6": 5985,
+  "claude-haiku-5-5": 31493
+ },
+ "usage": {
+  "claude-opus-5-6": {
+   "inputTokens": 20,
+   "outputTokens": 5985,
+   "cacheReadInputTokens": 330683,
+   "cacheCreationInputTokens": 40921,
+   "webSearchRequests": 0,
+   "costUSD": 0.5132846,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 784,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 40921,
+   "canonicalModel": "claude-opus-5-6",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 31493,
+   "cacheReadInputTokens": 48930,
+   "cacheCreationInputTokens": 63051,
+   "webSearchRequests": 0,
+   "costUSD": 0.024117774999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 17946,
+   "cacheCreationEphemeral5mInputTokens": 63051,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "seconds": 144,
+ "turns": 24,
+ "ended": "success",
+ "skills_called": [
+  "tokenomics"
+ ],
+ "accepted": true,
+ "checks": {
+  "passed": 218,
+  "failed": 0,
+  "total": 218,
+  "pass_rate": 1.0
+ },
+ "delegations": [
+  {
+   "type": "grunt",
+   "model": null,
+   "brief_chars": 1953
+  }
+ ],
+ "main_edits_after_delegating": [
+  "verify_tmp.py",
+  "verify_tmp.py"
+ ],
+ "log": [
+  {
+   "task": "T1",
+   "shape": "read-heavy",
+   "tier": "haiku-low",
+   "tier_model": "haiku-5.5",
+   "result": "pass",
+   "notes": "extracted 7 facts with quotes from 36 reports; all values and quotes checked"
+  },
+  {
+   "task": "T2",
+   "shape": "reasoning",
+   "tier": "main",
+   "tier_model": "opus-5.6",
+   "result": "inline",
+   "notes": "checked facts against report sentences, computed durations"
+  },
+  {
+   "task": "T3",
+   "shape": "touch-up",
+   "tier": "main",
+   "tier_model": "opus-5.6",
+   "result": "inline",
+   "notes": "summary table computed by script"
+  }
+ ],
+ "lesson_applied": null,
+ "denied": [
+  "Bash",
+  "Bash"
+ ],
+ "problems": []
+}
