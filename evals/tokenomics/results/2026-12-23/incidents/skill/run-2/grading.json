@@ -1,0 +1,1101 @@
+{
+ "accepted": true,
+ "summary": {
+  "passed": 218,
+  "failed": 0,
+  "total": 218,
+  "pass_rate": 1.0
+ },
+ "expectations": [
+  {
+   "text": "incident-001 service",
+   "passed": true,
+   "evidence": "want 'search-index', got 'search-index'"
+  },
+  {
+   "text": "incident-001 severity",
+   "passed": true,
+   "evidence": "want 3, got 3"
+  },
+  {
+   "text": "incident-001 duration_minutes",
+   "passed": true,
+   "evidence": "want 276, got 276"
+  },
+  {
+   "text": "incident-001 customers_affected",
+   "passed": true,
+   "evidence": "want 5555, got 5555"
+  },
+  {
+   "text": "incident-001 cause",
+   "passed": true,
+   "evidence": "want 'deploy', got 'deploy'"
+  },
+  {
+   "text": "incident-001 followup_owner",
+   "passed": true,
+   "evidence": "want 'Lars Holm', got 'Lars Holm'"
+  },
+  {
+   "text": "incident-002 service",
+   "passed": true,
+   "evidence": "want 'image-resizer', got 'image-resizer'"
+  },
+  {
+   "text": "incident-002 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-002 duration_minutes",
+   "passed": true,
+   "evidence": "want 79, got 79"
+  },
+  {
+   "text": "incident-002 customers_affected",
+   "passed": true,
+   "evidence": "want 3469, got 3469"
+  },
+  {
+   "text": "incident-002 cause",
+   "passed": true,
+   "evidence": "want 'certificate', got 'certificate'"
+  },
+  {
+   "text": "incident-002 followup_owner",
+   "passed": true,
+   "evidence": "want 'Ivo Brandt', got 'Ivo Brandt'"
+  },
+  {
+   "text": "incident-003 service",
+   "passed": true,
+   "evidence": "want 'auth-gateway', got 'auth-gateway'"
+  },
+  {
+   "text": "incident-003 severity",
+   "passed": true,
+   "evidence": "want 3, got 3"
+  },
+  {
+   "text": "incident-003 duration_minutes",
+   "passed": true,
+   "evidence": "want 55, got 55"
+  },
+  {
+   "text": "incident-003 customers_affected",
+   "passed": true,
+   "evidence": "want 192, got 192"
+  },
+  {
+   "text": "incident-003 cause",
+   "passed": true,
+   "evidence": "want 'hardware', got 'hardware'"
+  },
+  {
+   "text": "incident-003 followup_owner",
+   "passed": true,
+   "evidence": "want 'Farah Nasser', got 'Farah Nasser'"
+  },
+  {
+   "text": "incident-004 service",
+   "passed": true,
+   "evidence": "want 'image-resizer', got 'image-resizer'"
+  },
+  {
+   "text": "incident-004 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-004 duration_minutes",
+   "passed": true,
+   "evidence": "want 246, got 246"
+  },
+  {
+   "text": "incident-004 customers_affected",
+   "passed": true,
+   "evidence": "want 6757, got 6757"
+  },
+  {
+   "text": "incident-004 cause",
+   "passed": true,
+   "evidence": "want 'dependency', got 'dependency'"
+  },
+  {
+   "text": "incident-004 followup_owner",
+   "passed": true,
+   "evidence": "want 'Jamal Reed', got 'Jamal Reed'"
+  },
+  {
+   "text": "incident-005 service",
+   "passed": true,
+   "evidence": "want 'report-builder', got 'report-builder'"
+  },
+  {
+   "text": "incident-005 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-005 duration_minutes",
+   "passed": true,
+   "evidence": "want 101, got 101"
+  },
+  {
+   "text": "incident-005 customers_affected",
+   "passed": true,
+   "evidence": "want 6476, got 6476"
+  },
+  {
+   "text": "incident-005 cause",
+   "passed": true,
+   "evidence": "want 'capacity', got 'capacity'"
+  },
+  {
+   "text": "incident-005 followup_owner",
+   "passed": true,
+   "evidence": "want 'Ivo Brandt', got 'Ivo Brandt'"
+  },
+  {
+   "text": "incident-006 service",
+   "passed": true,
+   "evidence": "want 'checkout-api', got 'checkout-api'"
+  },
+  {
+   "text": "incident-006 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-006 duration_minutes",
+   "passed": true,
+   "evidence": "want 80, got 80"
+  },
+  {
+   "text": "incident-006 customers_affected",
+   "passed": true,
+   "evidence": "want 4035, got 4035"
+  },
+  {
+   "text": "incident-006 cause",
+   "passed": true,
+   "evidence": "want 'config', got 'config'"
+  },
+  {
+   "text": "incident-006 followup_owner",
+   "passed": true,
+   "evidence": "want 'Goran Ilic', got 'Goran Ilic'"
+  },
+  {
+   "text": "incident-007 service",
+   "passed": true,
+   "evidence": "want 'checkout-api', got 'checkout-api'"
+  },
+  {
+   "text": "incident-007 severity",
+   "passed": true,
+   "evidence": "want 1, got 1"
+  },
+  {
+   "text": "incident-007 duration_minutes",
+   "passed": true,
+   "evidence": "want 34, got 34"
+  },
+  {
+   "text": "incident-007 customers_affected",
+   "passed": true,
+   "evidence": "want 6701, got 6701"
+  },
+  {
+   "text": "incident-007 cause",
+   "passed": true,
+   "evidence": "want 'config', got 'config'"
+  },
+  {
+   "text": "incident-007 followup_owner",
+   "passed": true,
+   "evidence": "want 'Elif Kaya', got 'Elif Kaya'"
+  },
+  {
+   "text": "incident-008 service",
+   "passed": true,
+   "evidence": "want 'push-notifier', got 'push-notifier'"
+  },
+  {
+   "text": "incident-008 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-008 duration_minutes",
+   "passed": true,
+   "evidence": "want 36, got 36"
+  },
+  {
+   "text": "incident-008 customers_affected",
+   "passed": true,
+   "evidence": "want 1110, got 1110"
+  },
+  {
+   "text": "incident-008 cause",
+   "passed": true,
+   "evidence": "want 'deploy', got 'deploy'"
+  },
+  {
+   "text": "incident-008 followup_owner",
+   "passed": true,
+   "evidence": "want 'Hana Sato', got 'Hana Sato'"
+  },
+  {
+   "text": "incident-009 service",
+   "passed": true,
+   "evidence": "want 'auth-gateway', got 'auth-gateway'"
+  },
+  {
+   "text": "incident-009 severity",
+   "passed": true,
+   "evidence": "want 1, got 1"
+  },
+  {
+   "text": "incident-009 duration_minutes",
+   "passed": true,
+   "evidence": "want 79, got 79"
+  },
+  {
+   "text": "incident-009 customers_affected",
+   "passed": true,
+   "evidence": "want 9020, got 9020"
+  },
+  {
+   "text": "incident-009 cause",
+   "passed": true,
+   "evidence": "want 'certificate', got 'certificate'"
+  },
+  {
+   "text": "incident-009 followup_owner",
+   "passed": true,
+   "evidence": "want 'Lars Holm', got 'Lars Holm'"
+  },
+  {
+   "text": "incident-010 service",
+   "passed": true,
+   "evidence": "want 'image-resizer', got 'image-resizer'"
+  },
+  {
+   "text": "incident-010 severity",
+   "passed": true,
+   "evidence": "want 1, got 1"
+  },
+  {
+   "text": "incident-010 duration_minutes",
+   "passed": true,
+   "evidence": "want 82, got 82"
+  },
+  {
+   "text": "incident-010 customers_affected",
+   "passed": true,
+   "evidence": "want 8931, got 8931"
+  },
+  {
+   "text": "incident-010 cause",
+   "passed": true,
+   "evidence": "want 'hardware', got 'hardware'"
+  },
+  {
+   "text": "incident-010 followup_owner",
+   "passed": true,
+   "evidence": "want 'Keiko Mori', got 'Keiko Mori'"
+  },
+  {
+   "text": "incident-011 service",
+   "passed": true,
+   "evidence": "want 'push-notifier', got 'push-notifier'"
+  },
+  {
+   "text": "incident-011 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-011 duration_minutes",
+   "passed": true,
+   "evidence": "want 71, got 71"
+  },
+  {
+   "text": "incident-011 customers_affected",
+   "passed": true,
+   "evidence": "want 2338, got 2338"
+  },
+  {
+   "text": "incident-011 cause",
+   "passed": true,
+   "evidence": "want 'dependency', got 'dependency'"
+  },
+  {
+   "text": "incident-011 followup_owner",
+   "passed": true,
+   "evidence": "want 'Jamal Reed', got 'Jamal Reed'"
+  },
+  {
+   "text": "incident-012 service",
+   "passed": true,
+   "evidence": "want 'image-resizer', got 'image-resizer'"
+  },
+  {
+   "text": "incident-012 severity",
+   "passed": true,
+   "evidence": "want 1, got 1"
+  },
+  {
+   "text": "incident-012 duration_minutes",
+   "passed": true,
+   "evidence": "want 153, got 153"
+  },
+  {
+   "text": "incident-012 customers_affected",
+   "passed": true,
+   "evidence": "want 1057, got 1057"
+  },
+  {
+   "text": "incident-012 cause",
+   "passed": true,
+   "evidence": "want 'capacity', got 'capacity'"
+  },
+  {
+   "text": "incident-012 followup_owner",
+   "passed": true,
+   "evidence": "want 'Amara Osei', got 'Amara Osei'"
+  },
+  {
+   "text": "incident-013 service",
+   "passed": true,
+   "evidence": "want 'checkout-api', got 'checkout-api'"
+  },
+  {
+   "text": "incident-013 severity",
+   "passed": true,
+   "evidence": "want 1, got 1"
+  },
+  {
+   "text": "incident-013 duration_minutes",
+   "passed": true,
+   "evidence": "want 224, got 224"
+  },
+  {
+   "text": "incident-013 customers_affected",
+   "passed": true,
+   "evidence": "want 7448, got 7448"
+  },
+  {
+   "text": "incident-013 cause",
+   "passed": true,
+   "evidence": "want 'capacity', got 'capacity'"
+  },
+  {
+   "text": "incident-013 followup_owner",
+   "passed": true,
+   "evidence": "want 'Hana Sato', got 'Hana Sato'"
+  },
+  {
+   "text": "incident-014 service",
+   "passed": true,
+   "evidence": "want 'inventory-sync', got 'inventory-sync'"
+  },
+  {
+   "text": "incident-014 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-014 duration_minutes",
+   "passed": true,
+   "evidence": "want 225, got 225"
+  },
+  {
+   "text": "incident-014 customers_affected",
+   "passed": true,
+   "evidence": "want 4537, got 4537"
+  },
+  {
+   "text": "incident-014 cause",
+   "passed": true,
+   "evidence": "want 'config', got 'config'"
+  },
+  {
+   "text": "incident-014 followup_owner",
+   "passed": true,
+   "evidence": "want 'Ben Tran', got 'Ben Tran'"
+  },
+  {
+   "text": "incident-015 service",
+   "passed": true,
+   "evidence": "want 'report-builder', got 'report-builder'"
+  },
+  {
+   "text": "incident-015 severity",
+   "passed": true,
+   "evidence": "want 3, got 3"
+  },
+  {
+   "text": "incident-015 duration_minutes",
+   "passed": true,
+   "evidence": "want 244, got 244"
+  },
+  {
+   "text": "incident-015 customers_affected",
+   "passed": true,
+   "evidence": "want 7916, got 7916"
+  },
+  {
+   "text": "incident-015 cause",
+   "passed": true,
+   "evidence": "want 'deploy', got 'deploy'"
+  },
+  {
+   "text": "incident-015 followup_owner",
+   "passed": true,
+   "evidence": "want 'Amara Osei', got 'Amara Osei'"
+  },
+  {
+   "text": "incident-016 service",
+   "passed": true,
+   "evidence": "want 'report-builder', got 'report-builder'"
+  },
+  {
+   "text": "incident-016 severity",
+   "passed": true,
+   "evidence": "want 3, got 3"
+  },
+  {
+   "text": "incident-016 duration_minutes",
+   "passed": true,
+   "evidence": "want 104, got 104"
+  },
+  {
+   "text": "incident-016 customers_affected",
+   "passed": true,
+   "evidence": "want 468, got 468"
+  },
+  {
+   "text": "incident-016 cause",
+   "passed": true,
+   "evidence": "want 'certificate', got 'certificate'"
+  },
+  {
+   "text": "incident-016 followup_owner",
+   "passed": true,
+   "evidence": "want 'Keiko Mori', got 'Keiko Mori'"
+  },
+  {
+   "text": "incident-017 service",
+   "passed": true,
+   "evidence": "want 'billing-worker', got 'billing-worker'"
+  },
+  {
+   "text": "incident-017 severity",
+   "passed": true,
+   "evidence": "want 3, got 3"
+  },
+  {
+   "text": "incident-017 duration_minutes",
+   "passed": true,
+   "evidence": "want 264, got 264"
+  },
+  {
+   "text": "incident-017 customers_affected",
+   "passed": true,
+   "evidence": "want 1288, got 1288"
+  },
+  {
+   "text": "incident-017 cause",
+   "passed": true,
+   "evidence": "want 'hardware', got 'hardware'"
+  },
+  {
+   "text": "incident-017 followup_owner",
+   "passed": true,
+   "evidence": "want 'Goran Ilic', got 'Goran Ilic'"
+  },
+  {
+   "text": "incident-018 service",
+   "passed": true,
+   "evidence": "want 'billing-worker', got 'billing-worker'"
+  },
+  {
+   "text": "incident-018 severity",
+   "passed": true,
+   "evidence": "want 1, got 1"
+  },
+  {
+   "text": "incident-018 duration_minutes",
+   "passed": true,
+   "evidence": "want 171, got 171"
+  },
+  {
+   "text": "incident-018 customers_affected",
+   "passed": true,
+   "evidence": "want 237, got 237"
+  },
+  {
+   "text": "incident-018 cause",
+   "passed": true,
+   "evidence": "want 'dependency', got 'dependency'"
+  },
+  {
+   "text": "incident-018 followup_owner",
+   "passed": true,
+   "evidence": "want 'Dmitri Volkov', got 'Dmitri Volkov'"
+  },
+  {
+   "text": "incident-019 service",
+   "passed": true,
+   "evidence": "want 'auth-gateway', got 'auth-gateway'"
+  },
+  {
+   "text": "incident-019 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-019 duration_minutes",
+   "passed": true,
+   "evidence": "want 63, got 63"
+  },
+  {
+   "text": "incident-019 customers_affected",
+   "passed": true,
+   "evidence": "want 5288, got 5288"
+  },
+  {
+   "text": "incident-019 cause",
+   "passed": true,
+   "evidence": "want 'dependency', got 'dependency'"
+  },
+  {
+   "text": "incident-019 followup_owner",
+   "passed": true,
+   "evidence": "want 'Ivo Brandt', got 'Ivo Brandt'"
+  },
+  {
+   "text": "incident-020 service",
+   "passed": true,
+   "evidence": "want 'auth-gateway', got 'auth-gateway'"
+  },
+  {
+   "text": "incident-020 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-020 duration_minutes",
+   "passed": true,
+   "evidence": "want 251, got 251"
+  },
+  {
+   "text": "incident-020 customers_affected",
+   "passed": true,
+   "evidence": "want 8959, got 8959"
+  },
+  {
+   "text": "incident-020 cause",
+   "passed": true,
+   "evidence": "want 'capacity', got 'capacity'"
+  },
+  {
+   "text": "incident-020 followup_owner",
+   "passed": true,
+   "evidence": "want 'Dmitri Volkov', got 'Dmitri Volkov'"
+  },
+  {
+   "text": "incident-021 service",
+   "passed": true,
+   "evidence": "want 'auth-gateway', got 'auth-gateway'"
+  },
+  {
+   "text": "incident-021 severity",
+   "passed": true,
+   "evidence": "want 1, got 1"
+  },
+  {
+   "text": "incident-021 duration_minutes",
+   "passed": true,
+   "evidence": "want 189, got 189"
+  },
+  {
+   "text": "incident-021 customers_affected",
+   "passed": true,
+   "evidence": "want 678, got 678"
+  },
+  {
+   "text": "incident-021 cause",
+   "passed": true,
+   "evidence": "want 'config', got 'config'"
+  },
+  {
+   "text": "incident-021 followup_owner",
+   "passed": true,
+   "evidence": "want 'Elif Kaya', got 'Elif Kaya'"
+  },
+  {
+   "text": "incident-022 service",
+   "passed": true,
+   "evidence": "want 'mail-relay', got 'mail-relay'"
+  },
+  {
+   "text": "incident-022 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-022 duration_minutes",
+   "passed": true,
+   "evidence": "want 185, got 185"
+  },
+  {
+   "text": "incident-022 customers_affected",
+   "passed": true,
+   "evidence": "want 5924, got 5924"
+  },
+  {
+   "text": "incident-022 cause",
+   "passed": true,
+   "evidence": "want 'deploy', got 'deploy'"
+  },
+  {
+   "text": "incident-022 followup_owner",
+   "passed": true,
+   "evidence": "want 'Farah Nasser', got 'Farah Nasser'"
+  },
+  {
+   "text": "incident-023 service",
+   "passed": true,
+   "evidence": "want 'search-index', got 'search-index'"
+  },
+  {
+   "text": "incident-023 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-023 duration_minutes",
+   "passed": true,
+   "evidence": "want 136, got 136"
+  },
+  {
+   "text": "incident-023 customers_affected",
+   "passed": true,
+   "evidence": "want 2313, got 2313"
+  },
+  {
+   "text": "incident-023 cause",
+   "passed": true,
+   "evidence": "want 'certificate', got 'certificate'"
+  },
+  {
+   "text": "incident-023 followup_owner",
+   "passed": true,
+   "evidence": "want 'Goran Ilic', got 'Goran Ilic'"
+  },
+  {
+   "text": "incident-024 service",
+   "passed": true,
+   "evidence": "want 'search-index', got 'search-index'"
+  },
+  {
+   "text": "incident-024 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-024 duration_minutes",
+   "passed": true,
+   "evidence": "want 224, got 224"
+  },
+  {
+   "text": "incident-024 customers_affected",
+   "passed": true,
+   "evidence": "want 2546, got 2546"
+  },
+  {
+   "text": "incident-024 cause",
+   "passed": true,
+   "evidence": "want 'hardware', got 'hardware'"
+  },
+  {
+   "text": "incident-024 followup_owner",
+   "passed": true,
+   "evidence": "want 'Hana Sato', got 'Hana Sato'"
+  },
+  {
+   "text": "incident-025 service",
+   "passed": true,
+   "evidence": "want 'search-index', got 'search-index'"
+  },
+  {
+   "text": "incident-025 severity",
+   "passed": true,
+   "evidence": "want 3, got 3"
+  },
+  {
+   "text": "incident-025 duration_minutes",
+   "passed": true,
+   "evidence": "want 191, got 191"
+  },
+  {
+   "text": "incident-025 customers_affected",
+   "passed": true,
+   "evidence": "want 2949, got 2949"
+  },
+  {
+   "text": "incident-025 cause",
+   "passed": true,
+   "evidence": "want 'hardware', got 'hardware'"
+  },
+  {
+   "text": "incident-025 followup_owner",
+   "passed": true,
+   "evidence": "want 'Goran Ilic', got 'Goran Ilic'"
+  },
+  {
+   "text": "incident-026 service",
+   "passed": true,
+   "evidence": "want 'inventory-sync', got 'inventory-sync'"
+  },
+  {
+   "text": "incident-026 severity",
+   "passed": true,
+   "evidence": "want 1, got 1"
+  },
+  {
+   "text": "incident-026 duration_minutes",
+   "passed": true,
+   "evidence": "want 37, got 37"
+  },
+  {
+   "text": "incident-026 customers_affected",
+   "passed": true,
+   "evidence": "want 1870, got 1870"
+  },
+  {
+   "text": "incident-026 cause",
+   "passed": true,
+   "evidence": "want 'dependency', got 'dependency'"
+  },
+  {
+   "text": "incident-026 followup_owner",
+   "passed": true,
+   "evidence": "want 'Ben Tran', got 'Ben Tran'"
+  },
+  {
+   "text": "incident-027 service",
+   "passed": true,
+   "evidence": "want 'inventory-sync', got 'inventory-sync'"
+  },
+  {
+   "text": "incident-027 severity",
+   "passed": true,
+   "evidence": "want 1, got 1"
+  },
+  {
+   "text": "incident-027 duration_minutes",
+   "passed": true,
+   "evidence": "want 209, got 209"
+  },
+  {
+   "text": "incident-027 customers_affected",
+   "passed": true,
+   "evidence": "want 2080, got 2080"
+  },
+  {
+   "text": "incident-027 cause",
+   "passed": true,
+   "evidence": "want 'capacity', got 'capacity'"
+  },
+  {
+   "text": "incident-027 followup_owner",
+   "passed": true,
+   "evidence": "want 'Elif Kaya', got 'Elif Kaya'"
+  },
+  {
+   "text": "incident-028 service",
+   "passed": true,
+   "evidence": "want 'checkout-api', got 'checkout-api'"
+  },
+  {
+   "text": "incident-028 severity",
+   "passed": true,
+   "evidence": "want 1, got 1"
+  },
+  {
+   "text": "incident-028 duration_minutes",
+   "passed": true,
+   "evidence": "want 135, got 135"
+  },
+  {
+   "text": "incident-028 customers_affected",
+   "passed": true,
+   "evidence": "want 374, got 374"
+  },
+  {
+   "text": "incident-028 cause",
+   "passed": true,
+   "evidence": "want 'config', got 'config'"
+  },
+  {
+   "text": "incident-028 followup_owner",
+   "passed": true,
+   "evidence": "want 'Elif Kaya', got 'Elif Kaya'"
+  },
+  {
+   "text": "incident-029 service",
+   "passed": true,
+   "evidence": "want 'inventory-sync', got 'inventory-sync'"
+  },
+  {
+   "text": "incident-029 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-029 duration_minutes",
+   "passed": true,
+   "evidence": "want 55, got 55"
+  },
+  {
+   "text": "incident-029 customers_affected",
+   "passed": true,
+   "evidence": "want 8949, got 8949"
+  },
+  {
+   "text": "incident-029 cause",
+   "passed": true,
+   "evidence": "want 'deploy', got 'deploy'"
+  },
+  {
+   "text": "incident-029 followup_owner",
+   "passed": true,
+   "evidence": "want 'Hana Sato', got 'Hana Sato'"
+  },
+  {
+   "text": "incident-030 service",
+   "passed": true,
+   "evidence": "want 'inventory-sync', got 'inventory-sync'"
+  },
+  {
+   "text": "incident-030 severity",
+   "passed": true,
+   "evidence": "want 3, got 3"
+  },
+  {
+   "text": "incident-030 duration_minutes",
+   "passed": true,
+   "evidence": "want 237, got 237"
+  },
+  {
+   "text": "incident-030 customers_affected",
+   "passed": true,
+   "evidence": "want 8322, got 8322"
+  },
+  {
+   "text": "incident-030 cause",
+   "passed": true,
+   "evidence": "want 'certificate', got 'certificate'"
+  },
+  {
+   "text": "incident-030 followup_owner",
+   "passed": true,
+   "evidence": "want 'Keiko Mori', got 'Keiko Mori'"
+  },
+  {
+   "text": "incident-031 service",
+   "passed": true,
+   "evidence": "want 'inventory-sync', got 'inventory-sync'"
+  },
+  {
+   "text": "incident-031 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-031 duration_minutes",
+   "passed": true,
+   "evidence": "want 241, got 241"
+  },
+  {
+   "text": "incident-031 customers_affected",
+   "passed": true,
+   "evidence": "want 471, got 471"
+  },
+  {
+   "text": "incident-031 cause",
+   "passed": true,
+   "evidence": "want 'certificate', got 'certificate'"
+  },
+  {
+   "text": "incident-031 followup_owner",
+   "passed": true,
+   "evidence": "want 'Farah Nasser', got 'Farah Nasser'"
+  },
+  {
+   "text": "incident-032 service",
+   "passed": true,
+   "evidence": "want 'checkout-api', got 'checkout-api'"
+  },
+  {
+   "text": "incident-032 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-032 duration_minutes",
+   "passed": true,
+   "evidence": "want 263, got 263"
+  },
+  {
+   "text": "incident-032 customers_affected",
+   "passed": true,
+   "evidence": "want 4264, got 4264"
+  },
+  {
+   "text": "incident-032 cause",
+   "passed": true,
+   "evidence": "want 'hardware', got 'hardware'"
+  },
+  {
+   "text": "incident-032 followup_owner",
+   "passed": true,
+   "evidence": "want 'Amara Osei', got 'Amara Osei'"
+  },
+  {
+   "text": "incident-033 service",
+   "passed": true,
+   "evidence": "want 'auth-gateway', got 'auth-gateway'"
+  },
+  {
+   "text": "incident-033 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-033 duration_minutes",
+   "passed": true,
+   "evidence": "want 195, got 195"
+  },
+  {
+   "text": "incident-033 customers_affected",
+   "passed": true,
+   "evidence": "want 5491, got 5491"
+  },
+  {
+   "text": "incident-033 cause",
+   "passed": true,
+   "evidence": "want 'dependency', got 'dependency'"
+  },
+  {
+   "text": "incident-033 followup_owner",
+   "passed": true,
+   "evidence": "want 'Elif Kaya', got 'Elif Kaya'"
+  },
+  {
+   "text": "incident-034 service",
+   "passed": true,
+   "evidence": "want 'inventory-sync', got 'inventory-sync'"
+  },
+  {
+   "text": "incident-034 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-034 duration_minutes",
+   "passed": true,
+   "evidence": "want 123, got 123"
+  },
+  {
+   "text": "incident-034 customers_affected",
+   "passed": true,
+   "evidence": "want 998, got 998"
+  },
+  {
+   "text": "incident-034 cause",
+   "passed": true,
+   "evidence": "want 'capacity', got 'capacity'"
+  },
+  {
+   "text": "incident-034 followup_owner",
+   "passed": true,
+   "evidence": "want 'Hana Sato', got 'Hana Sato'"
+  },
+  {
+   "text": "incident-035 service",
+   "passed": true,
+   "evidence": "want 'report-builder', got 'report-builder'"
+  },
+  {
+   "text": "incident-035 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-035 duration_minutes",
+   "passed": true,
+   "evidence": "want 59, got 59"
+  },
+  {
+   "text": "incident-035 customers_affected",
+   "passed": true,
+   "evidence": "want 4644, got 4644"
+  },
+  {
+   "text": "incident-035 cause",
+   "passed": true,
+   "evidence": "want 'config', got 'config'"
+  },
+  {
+   "text": "incident-035 followup_owner",
+   "passed": true,
+   "evidence": "want 'Jamal Reed', got 'Jamal Reed'"
+  },
+  {
+   "text": "incident-036 service",
+   "passed": true,
+   "evidence": "want 'mail-relay', got 'mail-relay'"
+  },
+  {
+   "text": "incident-036 severity",
+   "passed": true,
+   "evidence": "want 2, got 2"
+  },
+  {
+   "text": "incident-036 duration_minutes",
+   "passed": true,
+   "evidence": "want 141, got 141"
+  },
+  {
+   "text": "incident-036 customers_affected",
+   "passed": true,
+   "evidence": "want 7863, got 7863"
+  },
+  {
+   "text": "incident-036 cause",
+   "passed": true,
+   "evidence": "want 'deploy', got 'deploy'"
+  },
+  {
+   "text": "incident-036 followup_owner",
+   "passed": true,
+   "evidence": "want 'Chloe Marsh', got 'Chloe Marsh'"
+  },
+  {
+   "text": "summary",
+   "passed": true,
+   "evidence": "[('hardware', 6, 1079), ('capacity', 6, 1061), ('deploy', 6, 937), ('certificate', 6, 876), ('dependency', 6, 783), ('config', 6, 722)]"
+  },
+  {
+   "text": "reports unchanged",
+   "passed": true,
+   "evidence": ""
+  }
+ ]
+}
