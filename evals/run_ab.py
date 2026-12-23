@@ -34,12 +34,6 @@ def setup_copy(*names):
     return f
 
 
-def setup_git(script):
-    def f(fix, work):
-        subprocess.run(["sh", str(fix / script), str(work)], check=True)
-    return f
-
-
 CASES = {
     ("unslop", "build-times-post"): dict(
         fixture="evals/unslop/fixture", setup=setup_copy("post.md"), outputs=["post.md"],
@@ -58,11 +52,6 @@ CASES = {
               "edits. Write your full output to proposals.md."),
         skill_suffix=" Use the reflect skill.",
         grade=["python3", "evals/reflect/grade.py", "--llm", "sonnet"], keep_dirs=["skills"]),
-    ("deslop", "signups"): dict(
-        fixture="evals/deslop/fixture-signups", setup=setup_git("setup_case.sh"), outputs=["signups.py"],
-        task="Clean up the slop this branch (feature/signups) added to signups.py, compared with main.",
-        skill_suffix=" Use the deslop skill.",
-        grade=["python3", "evals/deslop/grade_signups.py"]),
 }
 
 

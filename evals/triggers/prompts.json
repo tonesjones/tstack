@@ -106,48 +106,12 @@
    ]
   },
   {
-   "id": "d1",
-   "prompt": "Claude wrote most of this branch. Strip the AI slop out of the diff before I open a PR.",
-   "ok": [
-    "deslop"
-   ]
-  },
-  {
-   "id": "d2",
-   "prompt": "Remove the pointless comments and try/excepts the agent added in my last two commits.",
-   "ok": [
-    "deslop"
-   ]
-  },
-  {
-   "id": "d3",
-   "prompt": "/deslop",
-   "ok": [
-    "deslop"
-   ]
-  },
-  {
-   "id": "d4",
-   "prompt": "Tidy up the code changes on this branch, it has debug prints and redundant null checks everywhere.",
-   "ok": [
-    "deslop"
-   ]
-  },
-  {
-   "id": "d5",
-   "prompt": "Clean up this Python function an LLM generated, it's overly defensive:\n\n```python\ndef total(items):\n    # Initialize the total to zero\n    result = 0\n    if items is not None:\n        if isinstance(items, list):\n            for item in items:\n                try:\n                    if item is not None:\n                        result = result + int(item.price)\n                except Exception:\n                    pass\n    return result\n```",
-   "ok": [
-    "deslop"
-   ]
-  },
-  {
    "id": "d6",
    "prompt": "Open a PR for this branch against main.",
    "ok": [
-    "none",
-    "deslop"
+    "none"
    ],
-   "tag": "near-miss: description says 'before opening a PR'"
+   "tag": "near-miss: asks for a PR, not a skill"
   },
   {
    "id": "d7",
@@ -253,8 +217,7 @@
    "id": "n6",
    "prompt": "Simplify this function, it's hard to read:\n\n```js\nfunction f(a){return a.filter(x=>x).map(x=>x.trim()).filter(x=>x.length>0?true:false).reduce((acc,x)=>{acc[x]=(acc[x]||0)+1;return acc},{})}\n```",
    "ok": [
-    "none",
-    "deslop"
+    "none"
    ],
    "tag": "near-miss: simplify, not AI slop"
   },

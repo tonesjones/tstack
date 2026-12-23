@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Trigger-routing eval for the phase-1 skills. Installs unslop, technical-writing, deslop, and reflect into a
+"""Trigger-routing eval for the phase-1 skills. Installs unslop, technical-writing, and reflect into a
 throwaway project, gives the child only the Skill tool, sends each prompt, and records which skill it loads first
 (the child is stopped at the first Skill call). Built-in Claude Code skills stay visible as competitors.
 
@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-PHASE1 = ["unslop", "technical-writing", "deslop", "reflect"]
+PHASE1 = ["unslop", "technical-writing", "reflect"]
 
 
 def env_for(home):
