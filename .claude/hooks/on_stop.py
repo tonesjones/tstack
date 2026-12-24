@@ -11,7 +11,8 @@ import sys
 from pathlib import Path
 
 MAX_TRIES = 3
-BRIDGE = ("skills/codex-delegate/", "tests/codex_bridge/")
+BRIDGES = (("skills/codex-delegate/", "tests/codex_bridge/"),        # about 30 seconds
+           ("skills/antigravity-delegate/", "tests/agy_bridge/"))    # about 12 seconds
 VALIDATED = ("skills/", "scripts/validate_skills.py", "CHANGELOG.md")
 
 
@@ -42,8 +43,9 @@ def checks_for(files):
     checks = []
     if any(f.startswith(VALIDATED) for f in files):
         checks.append(["scripts/validate_skills.py"])
-    if any(f.startswith(BRIDGE) for f in files):  # about 30 seconds
-        checks.append(["-m", "unittest", "discover", "-s", "tests/codex_bridge"])
+    for bridge in BRIDGES:
+        if any(f.startswith(bridge) for f in files):
+            checks.append(["-m", "unittest", "discover", "-s", bridge[1].rstrip("/")])
     return checks
 
 

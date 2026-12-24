@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.21.0 (2026-12-24)
+
+- Add antigravity-delegate 0.1.0, a draft. It gets a read-only second opinion from Google Antigravity through its CLI, `agy`, using the person's own sign-in. No live review has succeeded yet, because the weekly quota ran out during testing. The skill lists what is left to test.
+  - `scripts/agy_bridge.py` runs `agy` in a throwaway copy of the repository, because headless `agy` edits files without asking in its default mode. There is no write mode.
+  - The bridge checks the remaining quota without a model call, refuses to run at 0%, and reports the quota before and after each run.
+  - An empty answer, or one cut off by a blocked tool, exits with 4. `agy` reports both as `SUCCESS`.
+  - Files with secret-looking names stay out of the copy and the diff.
+  - The skill triggers only when the person names Antigravity, agy, or Gemini.
+  - New tests: `tests/agy_bridge/`, which run the bridge against a fake `agy`. CI, the release workflow, and the Stop hook run them.
+
 ## 1.20.0 (2026-12-23)
 
 - reflect 2.0.0: about half the length, with the same output sections, the approval stop, and the Enforce rules.
