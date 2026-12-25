@@ -12,7 +12,7 @@ Personal Claude skills, versioned in one repo and released as uploadable zips.
 | [tokenomics](skills/tokenomics/SKILL.md) | Route a plan's tasks to the main session's model, a cheaper tier, a fork, or Codex, and keep the main session's own costs down. |
 | [scope-audit](skills/scope-audit/SKILL.md) | Audit a drifting project against its goal and recommend what to keep, cut, or park. |
 | [codex-delegate](skills/codex-delegate/SKILL.md) | Hand bounded tasks or diff reviews to the Codex CLI (Luna or Sol tier) and review the results. |
-| [antigravity-delegate](skills/antigravity-delegate/SKILL.md) | Draft, not yet live-tested. Get a read-only diff review or answer from Google Antigravity's CLI, and check the results. |
+| [antigravity-delegate](skills/antigravity-delegate/SKILL.md) | Get a read-only diff review or answer from Google Antigravity's CLI, and check the results. The weekly quota allows about eight medium-sized reviews. |
 | [create-verification-skill](skills/create-verification-skill/SKILL.md) | Generate a project-local `verify-<app>` skill that launches the app, drives it like a user, and captures evidence. |
 | [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md) | Audit a verification skill's feature map against source and a live run, and ship one PR of proven fixes. |
 | [shutdown-when-done](skills/shutdown-when-done/SKILL.md) | On Windows, finish the session's work after you go to sleep, then start a 10-minute cancellable shutdown. Runs only from `/shutdown-when-done <duration>`. |

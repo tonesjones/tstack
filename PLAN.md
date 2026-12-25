@@ -28,8 +28,8 @@ Source: a second review of every skill and agent on 2026-11-14, run on Fable 5.2
 - Done: tokenomics 1.10.0 reads the routing log and keeps lessons for later briefs, shared through the `claude-brain` vault (2026-12-22). Release as `v1.17.0` and upload its tokenomics zip. Not yet tried on a real run.
 - Done: tokenomics 1.11.0 cuts the skill's own overhead, after the new `evals/tokenomics` suite showed 1.10.0 costing more than Opus alone (2026-12-23). Release as `v1.18.0` and upload its tokenomics zip.
 - Done: removed deslop, because the built-in `/simplify` covers it (2026-12-23). After the release, turn deslop off in the desktop app and drop its step from the global `CLAUDE.md`.
-- Drafted: antigravity-delegate 0.1.0, tested only against a fake CLI (2026-12-24).
-- Next: after the Antigravity quota resets on 2026-12-26 (evening, local time), run the steps in "Finish the live test" in its `SKILL.md`, then decide whether the quota makes the skill worth keeping.
+- Done: antigravity-delegate 1.0.0, live-tested on 2026-12-24. A 53,000-character diff used 12.5% of the weekly quota.
+- Next: decide whether to merge PR 45.
 - Next: add an eval case big enough for the Sonnet gate, and tell both arms to write files with the Write tool.
 
 ## Later (from the same audit)

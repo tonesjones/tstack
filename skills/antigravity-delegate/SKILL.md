@@ -5,9 +5,7 @@ description: Get a read-only second opinion from Google Antigravity (Gemini, on 
 
 # Antigravity delegate
 
-Version: 0.1.0 (2026-12-24)
-
-**Draft.** The bridge passes its tests against a fake `agy`, but no real review has succeeded through it yet. Until one has, tell the person this when you use the skill. "Finish the live test" below lists what to check.
+Version: 1.0.0 (2026-12-24)
 
 You send one bounded, read-only question to Antigravity, check what comes back, and own the result. Everything goes through `scripts/agy_bridge.py` in this skill's directory (`$BRIDGE` below). Run it with `python` on Windows and `python3` elsewhere.
 
@@ -23,7 +21,14 @@ python $BRIDGE status   # installed? signed in? how much quota is left? Makes no
 
 ## 2. Decide whether to send it
 
-Quota is the main limit. On the first day of use, a one-word answer used about 12,000 tokens, and a handful of small prompts reached the weekly limit. Send one well-scoped request, not several small ones, and don't run requests in parallel.
+Quota is the main limit. These runs were measured on one account on 2026-12-24, with `agy`'s default model and effort:
+
+| Run | Tokens | Share of the weekly quota | Time |
+|---|---|---|---|
+| Review of a 2-line change in one 11-line file | 18,000 | about 2% | 21 seconds |
+| Review of an 11-file, 53,000-character diff | 98,000 | 12.5% | 108 seconds |
+
+Plan on about eight reviews of the larger size a week. Even a one-word answer uses about 12,000 tokens, so send one well-scoped request, not several small ones, and don't run requests in parallel.
 
 Google may use what you send to improve its products, and its staff and contractors may read it. The person can opt out of the first in Antigravity's settings. Before the first run on a repository, make sure the person knows that its code goes to Google. If the project marks its code or data as private or not for models, don't send it.
 
@@ -40,6 +45,7 @@ The bridge copies the repository's files to a temporary folder, runs `agy` there
 
 - `run` and `--uncommitted` copy the working files, without ignored ones. `--base` and `--commit` copy the files of the commit under review.
 - The copy and the diff leave out files with secret-looking names, such as `.env` and `*.pem`. The copy also leaves out links, files over 2 MB, and `agy`'s own config folders, such as `.gemini/`. The receipt's `left_out` lists them. The bridge checks names, not contents, so look for secrets inside ordinary files yourself.
+- In the live tests, `agy` read files by path but said it had no tool to list or search them. If a finding could depend on files that the diff doesn't mention, name those files in `--focus` or in the question.
 - The bridge puts the diff in the prompt, because `agy` can't run `git` in headless mode. It refuses a diff over 100,000 characters. Narrow a large diff with `--path` before you raise `--max-diff`.
 - `--model` takes a slug from `agy models`. `--effort` takes `low` to `max`. A cheaper model or a lower effort makes the quota last longer.
 - The default time limit is 600 seconds (`--timeout`). For a review that takes more than a minute or two, run the bridge in the background.
@@ -60,7 +66,7 @@ The bridge prints the answer, then one `--- agy receipt:` JSON line. Check `exit
 
 If the quota is at 0% before the run, the bridge exits with 3 and prints no receipt.
 
-- Compare `quota_before` with `quota_after`, and tell the person what the run cost.
+- Compare `quota_before` with `quota_after`, and tell the person what the run cost. The report can lag: one run's share rose from 1.7% to 2.1% after its receipt.
 - `requested_model` is what the bridge asked for. `agy` doesn't report which model answered.
 - If `copy_files_changed` isn't empty, `agy` edited the throwaway copy. The checkout is unaffected, but the answer may describe the edited files.
 
@@ -68,18 +74,9 @@ If the quota is at 0% before the run, the bridge exits with 3 and prints no rece
 
 Treat the answer as a draft. Open each file and line it cites, and drop what doesn't hold. A finding that you and Antigravity reach independently is the strongest kind. Tell the person what you sent, what you confirmed, and what you rejected.
 
-## Finish the live test
-
-Do these after the quota resets, starting with one run. Stop if a run uses a large share of the quota.
-
-1. Review a small throwaway repository with two planted bugs. The run must exit with 0 and name both.
-2. Confirm that the `result` event in the log has `response`, `usage`, and, after a blocked tool, `denied_actions`. The fake CLI assumes this for `stream-json`. Only the quota error was recorded in that format.
-3. Work out from `quota_before` and `quota_after` how many reviews a week the plan allows, and put the number in step 2 of this file.
-4. Update the draft note at the top, and set the version to 1.0.0.
-
 ## Gotchas
 
 - **Default mode edits files.** Without `--mode plan`, `agy -p` changed files with no prompt (1.6.4). Never call `agy -p` in a real checkout, and never pass `--dangerously-skip-permissions`.
-- **Plan mode isn't proven read-only.** In the one test, a blocked shell command stopped the edit. A direct edit with the file tool is untested, so the throwaway copy is the protection.
+- **Plan mode isn't read-only.** It blocks shell commands, but when a prompt asked for a direct file edit, `agy` made it (1.6.4). The throwaway copy is the protection.
 - **The copy isn't a sandbox.** Nothing tested stops `agy` from reading other files on the computer by absolute path. Don't point it at a repository you don't trust.
 - **Older versions hang.** Users reported `agy -p` hanging or printing nothing when another program starts it, most recently on 1.4.10. Version 1.6.4 answered through a pipe and a redirect. If it comes back, the bridge stops `agy` at the time limit.

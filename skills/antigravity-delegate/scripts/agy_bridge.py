@@ -14,18 +14,18 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
-import io
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
 import sys
-import tarfile
 import tempfile
 import threading
 import time
 from pathlib import Path, PurePosixPath
+from urllib.parse import unquote
 
 BRIDGE_HOME = Path(os.environ.get("AGY_BRIDGE_HOME", str(Path.home() / ".agy-bridge")))
 # About 2K tokens: the orchestrator re-reads whatever is printed on every later turn.
@@ -70,8 +70,9 @@ def find_agy() -> str | None:
     if found:
         return found
     # The Windows installer's default folder, which isn't on PATH until a new terminal starts.
-    default = Path(os.environ.get("LOCALAPPDATA", "")) / "agy" / "bin" / "agy.exe"
-    return str(default) if os.name == "nt" and default.exists() else None
+    local = os.environ.get("LOCALAPPDATA")
+    default = Path(local or ".") / "agy" / "bin" / "agy.exe"
+    return str(default) if os.name == "nt" and local and default.exists() else None
 
 
 def agy_query(exe: str, *args: str, timeout: int = 45) -> tuple[int, str]:
@@ -139,13 +140,16 @@ def withheld(path: str) -> bool:
 def copy_working_files(repo: Path, dest: Path) -> list[str]:
     """Copy tracked and untracked files, but not ignored ones. Returns the paths left out."""
     left_out = []
+    root = repo.resolve()
     listed = git(repo, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
     for rel in sorted(set(os.fsdecode(listed).split("\0")) - {""}):
         src = repo / rel
         if not src.is_symlink() and not src.exists():
             continue  # deleted but still in the index
-        # A link can point outside the repository, and a folder here is a submodule or nested repository.
-        if withheld(rel) or src.is_symlink() or not src.is_file() or src.stat().st_size > MAX_FILE_BYTES:
+        # A link, or a file under a linked folder, can be outside the repository. A folder here is a
+        # submodule or nested repository.
+        if (withheld(rel) or src.is_symlink() or not src.resolve().is_relative_to(root) or not src.is_file()
+                or src.stat().st_size > MAX_FILE_BYTES):
             left_out.append(rel)
             continue
         target = dest / rel
@@ -155,19 +159,31 @@ def copy_working_files(repo: Path, dest: Path) -> list[str]:
 
 
 def copy_commit_files(repo: Path, sha: str, dest: Path) -> list[str]:
-    """Copy the files of one commit. Returns the paths left out."""
+    """Copy the files of one commit. Returns the paths left out.
+
+    Reads the stored blobs, because `git archive` skips or rewrites files that .gitattributes marks for export.
+    """
     left_out = []
-    with tarfile.open(fileobj=io.BytesIO(git(repo, "archive", "--format=tar", sha))) as tar:
-        for member in tar:
-            if member.isdir():
+    root = dest.resolve()
+    listed = os.fsdecode(git(repo, "ls-tree", "-r", "-z", "--long", "--full-tree", sha))
+    with subprocess.Popen(["git", "-C", str(repo), "cat-file", "--batch"], stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE) as blobs:
+        for entry in listed.split("\0")[:-1]:
+            meta, rel = entry.split("\t", 1)
+            mode, _, oid, size = meta.split()
+            target = dest / rel
+            # Mode 100xxx is a regular file. The others are links and submodules.
+            if (withheld(rel) or not mode.startswith("100") or int(size) > MAX_FILE_BYTES
+                    or not target.resolve().is_relative_to(root)):
+                left_out.append(rel)
                 continue
-            if withheld(member.name) or not member.isfile() or member.size > MAX_FILE_BYTES:
-                left_out.append(member.name)
-                continue
-            target = dest / member.name
+            blobs.stdin.write(oid.encode() + b"\n")
+            blobs.stdin.flush()
+            if blobs.stdout.readline().split()[-1:] != [size.encode()]:
+                sys.exit(f"git could not read {rel} at {sha}")
+            data = blobs.stdout.read(int(size) + 1)[:-1]  # a newline follows each blob
             target.parent.mkdir(parents=True, exist_ok=True)
-            with tar.extractfile(member) as src, open(target, "wb") as out:
-                shutil.copyfileobj(src, out)
+            target.write_bytes(data)
     return left_out
 
 
@@ -263,17 +279,17 @@ def parse_events(stdout: str) -> tuple[dict, list[str]]:
     """The final result event and the names of the tools agy called."""
     result: dict = {}
     tools: dict = {}
-    for line in stdout.splitlines():
+    for line in stdout.split("\n"):  # splitlines() also splits on characters that JSON strings may hold
         try:
             event = json.loads(line)
         except ValueError:
             continue
         if not isinstance(event, dict):
             continue
-        if event.get("event") == "result":
-            result = event.get("result") or {}
-        step = event.get("step_update") or {}
-        if step.get("step_type") == "tool":
+        if event.get("event") == "result" and isinstance(event.get("result"), dict):
+            result = event["result"]
+        step = event.get("step_update")
+        if isinstance(step, dict) and step.get("step_type") == "tool":
             tools[step.get("step_index")] = step.get("tool_name", "?")
     return result, list(tools.values())
 
@@ -286,7 +302,8 @@ def judge(code: int, result: dict, stderr: str) -> tuple[int, str | None]:
     if code == EXIT_TIMEOUT:
         return EXIT_TIMEOUT, "timed out"
     if code != 0 or result.get("status") != "SUCCESS":
-        return code or 1, error or f"agy exited {code} with status {result.get('status')}"
+        # agy's own 3, 4 or 124 must not read as one of the bridge's.
+        return (1 if code in (0, EXIT_QUOTA, EXIT_INCOMPLETE, EXIT_TIMEOUT) else code), error or f"agy exited {code} with status {result.get('status')}"
     denied = [d.get("display_name") or d.get("action") or "?" if isinstance(d, dict) else str(d)
               for d in result.get("denied_actions") or []]
     if denied:
@@ -294,6 +311,27 @@ def judge(code: int, result: dict, stderr: str) -> tuple[int, str | None]:
     if not str(result.get("response") or "").strip():
         return EXIT_INCOMPLETE, "agy returned an empty answer"
     return 0, None
+
+
+def plain_paths(text: str, roots: set[str]) -> str:
+    """Rewrite links and absolute paths into the deleted copy as repository paths, such as `src/app.py:5`."""
+    root = "|".join(re.escape(r).replace("/", r"[\\/]+").replace(r"\ ", "(?: |%20)")
+                    for r in sorted(roots, key=len, reverse=True))
+    root = rf"(?:file:/{{2,3}})?(?:{root})"
+    flags = re.IGNORECASE if os.name == "nt" else 0
+
+    def location(m: re.Match) -> str:
+        label, path, first, last = m[1].strip("` "), unquote(m[2]).replace("\\", "/"), m[3], m[4]
+        line = f":{first}" + (f"-{last}" if last else "") if first else ""
+        name = label.split(":")[0]
+        if name and path.endswith(name):
+            return path + (line or label[len(name):])
+        return f"{label} ({path}{line})" if label else path + line
+
+    # The path may hold one level of parentheses, such as app/(auth)/page.tsx.
+    text = re.sub(rf"\[([^\]\n]*)\]\({root}[\\/]+((?:[^()\n#]|\([^()\n]*\))+)(?:#L(\d+)(?:-L?(\d+))?)?\)",
+                  location, text, flags=flags)
+    return re.sub(root, ".", re.sub(root + r"[\\/]+", "", text, flags=flags), flags=flags)
 
 
 def clip(text: str, limit: int, full_path: Path) -> str:
@@ -329,6 +367,7 @@ def execute(args: argparse.Namespace, label: str, repo: Path, sha: str | None, p
         copy.mkdir()
         left_out = copy_commit_files(repo, sha, copy) if sha else copy_working_files(repo, copy)
         files = snapshot(copy)
+        roots = {copy.as_posix(), copy.resolve().as_posix()}
         started = time.time()
         # agy gets its own time limit first, so it can still report a result.
         code, stdout, stderr = run_agy(argv, message, args.timeout + 15, copy)
@@ -339,7 +378,7 @@ def execute(args: argparse.Namespace, label: str, repo: Path, sha: str | None, p
 
     result, tools = parse_events(stdout)
     code, problem = judge(code, result, stderr)
-    answer = str(result.get("response") or "").strip()
+    answer = plain_paths(str(result.get("response") or "").strip(), roots)
 
     logs = BRIDGE_HOME / "logs"
     logs.mkdir(parents=True, exist_ok=True)
@@ -350,6 +389,7 @@ def execute(args: argparse.Namespace, label: str, repo: Path, sha: str | None, p
     log = Path(name)
     final = log.with_suffix(".final.md")
     if answer:
+        final.touch(mode=0o600)
         final.write_text(answer + "\n", encoding="utf-8")
         print(clip(answer, args.max_output, final))
     receipt = {

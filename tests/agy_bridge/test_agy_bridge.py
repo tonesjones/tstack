@@ -103,13 +103,40 @@ class BridgeTest(unittest.TestCase):
         self.assertNotIn("finding 99", r.stdout)
         self.assertIn("finding 99", Path(receipt["final"]).read_text(encoding="utf-8"))
 
+    def test_paths_into_the_deleted_copy_become_repository_paths(self):
+        url = "file://{cwd}" if os.name != "nt" else "file:///{cwd}"
+        cases = {
+            f"[app.py:2]({url}/app.py#L2), high": "app.py:2, high",
+            f"[`app.py`]({url}/src/app.py#L2-L4)": "src/app.py:2-4",
+            f"[app.py:7]({url}/src/app.py)": "src/app.py:7",
+            f"[the loader]({url}/src/my%20app.py#L2)": "the loader (src/my app.py:2)",
+            f"[page.tsx]({url}/app/(auth)/page.tsx#L9)": "app/(auth)/page.tsx:9",
+            f"see {{native}}{os.sep}app.py line 2": "see app.py line 2",
+            "in {cwd}": "in .",
+            "[docs](https://example.com/a#L1)": "[docs](https://example.com/a#L1)",
+        }
+        r, receipt = self.bridge("run", "--prompt", "x", FAKE_AGY_TEXT="\n".join(cases))
+        self.assertEqual(r.stdout.splitlines()[:len(cases)], list(cases.values()))
+        self.assertEqual(Path(receipt["final"]).read_text(encoding="utf-8").splitlines(), list(cases.values()))
+
     def test_unusable_answers_are_never_a_success(self):
-        for mode, code in (("denied", 4), ("denied-partial", 4), ("empty", 4), ("quota-mid-run", 3), ("error", 1)):
+        for mode, code in (("denied", 4), ("denied-partial", 4), ("empty", 4), ("quota-mid-run", 3), ("error", 1),
+                           ("error-exit-4", 1)):
             with self.subTest(mode):
                 r, receipt = self.bridge("run", "--prompt", "x", FAKE_AGY_MODE=mode)
                 self.assertEqual(r.returncode, code)
                 self.assertEqual(receipt["exit"], code)
                 self.assertIn("NOT A COMPLETE ANSWER", r.stderr)
+
+    def test_unusual_events_do_not_lose_the_answer(self):
+        r, _ = self.bridge("run", "--prompt", "x", FAKE_AGY_MODE="odd-events", FAKE_AGY_TEXT="a\u0085b\u2028c")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("a\u0085b\u2028c", r.stdout)
+
+    @unittest.skipIf(os.name == "nt", "POSIX permissions")
+    def test_saved_answer_is_private(self):
+        _, receipt = self.bridge("run", "--prompt", "x")
+        self.assertEqual(Path(receipt["final"]).stat().st_mode & 0o077, 0)
 
     def test_no_quota_sends_nothing(self):
         r, receipt = self.bridge("run", "--prompt", "x", FAKE_AGY_MODE="no-quota")
@@ -156,6 +183,35 @@ class BridgeTest(unittest.TestCase):
         self.assertEqual(sorted(self.call()["files"]), [".env.example", ".gitignore", "app.py", "new.py"])
         self.assertEqual(receipt["left_out"], [".env", ".gemini/settings.json", "deploy/prod.pem",
                                                "sub/.agents/hooks.json"])
+
+    def test_copy_does_not_follow_a_linked_folder_out_of_the_repository(self):
+        self.write("sub/notes.txt", "tracked\n")
+        self.commit("add sub")
+        shutil.rmtree(self.repo / "sub")
+        outside = self.tmp / "outside"
+        outside.mkdir()
+        (outside / "notes.txt").write_text("PRIVATE")
+        if os.name == "nt":
+            subprocess.run(["cmd", "/c", "mklink", "/J", str(self.repo / "sub"), str(outside)], check=True,
+                           capture_output=True)
+        else:
+            (self.repo / "sub").symlink_to(outside, target_is_directory=True)
+        _, receipt = self.bridge("run", "--prompt", "x")
+        self.assertNotIn("PRIVATE", json.dumps(self.call()))
+        self.assertIn("sub/notes.txt", receipt["left_out"])
+
+    def test_commit_copy_has_files_marked_export_ignore(self):
+        self.write(".gitattributes", "tests/ export-ignore\nversion.txt export-subst\n")
+        self.write("tests/test_app.py", "test\n")
+        self.write("version.txt", "$Format:%H$\n")
+        self.write("deploy/prod.pem", "SECRET")
+        self.commit("attributes")
+        _, receipt = self.bridge("review", "--commit", "HEAD")
+        files = self.call()["files"]
+        self.assertEqual(files["tests/test_app.py"], "test\n")
+        self.assertEqual(files["version.txt"], "$Format:%H$\n")
+        self.assertNotIn("deploy/prod.pem", files)
+        self.assertEqual(receipt["left_out"], ["deploy/prod.pem"])
 
     # review
 

@@ -2,9 +2,8 @@
 """Stand-in for the Antigravity CLI. Records each model call to $FAKE_AGY_CALLS.
 
 The output shapes were recorded from agy 1.6.4 on 2026-12-24: the usage report, the init, step_update and
-quota-error events, and an empty answer marked SUCCESS with denied_actions. That denial was recorded in
-`json` output; the fake assumes the stream-json result event carries the same fields. A successful
-stream-json answer was not recorded, so its shape is also assumed from the `json` envelope.
+result events of a successful run, the quota error, and an empty answer marked SUCCESS with denied_actions.
+In FAKE_AGY_TEXT, {cwd} and {native} stand for the working directory with forward or native slashes.
 """
 import json
 import os
@@ -45,7 +44,8 @@ with open(os.environ["FAKE_AGY_CALLS"], "a", encoding="utf-8") as f:
 
 
 def emit(event, **body):
-    print(json.dumps({"event": event, event: body}), flush=True)
+    sys.stdout.buffer.write((json.dumps({"event": event, event: body}, ensure_ascii=False) + "\n").encode())
+    sys.stdout.flush()
 
 
 def finish(status="SUCCESS", response="", code=0, **extra):
@@ -70,6 +70,11 @@ if mode == "quota-mid-run":
     finish("ERROR", error="Individual quota reached. Resets in 56h17m30s.", code=3)
 if mode == "error":
     finish("ERROR", error="unknown model", code=1)
+if mode == "error-exit-4":
+    finish("ERROR", error="something else", code=4)
+if mode == "odd-events":
+    print(json.dumps({"event": "step_update", "step_update": ["new shape"]}), flush=True)
 if mode == "edits":
     Path("app.py").write_text("changed by agy\n", encoding="utf-8")
-finish(response=os.environ.get("FAKE_AGY_TEXT", "app.py:2 high: wrong ✓") + "\n")
+text = os.environ.get("FAKE_AGY_TEXT", "app.py:2 high: wrong ✓")
+finish(response=text.replace("{cwd}", Path.cwd().as_posix()).replace("{native}", os.getcwd()) + "\n")
