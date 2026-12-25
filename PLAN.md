@@ -29,7 +29,7 @@ Source: a second review of every skill and agent on 2026-11-14, run on Fable 5.2
 - Done: tokenomics 1.11.0 cuts the skill's own overhead, after the new `evals/tokenomics` suite showed 1.10.0 costing more than Opus alone (2026-12-23). Release as `v1.18.0` and upload its tokenomics zip.
 - Done: removed deslop, because the built-in `/simplify` covers it (2026-12-23). After the release, turn deslop off in the desktop app and drop its step from the global `CLAUDE.md`.
 - Done: antigravity-delegate 1.0.0, live-tested on 2026-12-24. A 53,000-character diff used 12.5% of the weekly quota.
-- Done: PR 45 merged (2026-12-24). Next: release it as `v1.21.0`.
+- Done: PR 45 merged and released as `v1.21.0` (2026-12-24).
 - Next: add an eval case big enough for the Sonnet gate, and tell both arms to write files with the Write tool.
 
 ## Later (from the same audit)
