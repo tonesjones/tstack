@@ -58,9 +58,15 @@ ln -s "$PWD/agents/explore.md" ~/.claude/agents/explore.md
 
 ## Install
 
-### As a plugin (updates itself)
+### As a plugin
 
-On claude.ai, open [Customize > Plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, enter `tonesjones/tstack`, add **tstack**, and turn on **Sync automatically**. Merged changes to `main` then reach your account without a release or a zip. Claude Code picks them up in new sessions.
+On claude.ai, open [Customize > Plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, enter `tonesjones/tstack`, and add **tstack**. Changes merged to `main` need no release or zip, but you may have to update the plugin yourself:
+
+1. In **Customize > Plugins**, choose **Add > Manage marketplaces**.
+2. On the `tonesjones/tstack` marketplace, select **Check for updates**.
+3. Start a new Claude Code session, which loads the updated skills.
+
+[Anthropic's docs](https://claude.com/docs/plugins/overview) also describe a **Sync automatically** option for marketplaces you add from GitHub. If you see it, turn it on to skip steps 1 and 2.
 
 The manifests in `.claude-plugin/` set no `version`, so every commit counts as a new version. Don't add one.
 
@@ -77,7 +83,7 @@ Each uploaded skill updates separately. Every release attaches all the zips, but
 
 `codex-delegate` needs Python 3.9+ and the Codex CLI with a ChatGPT login. Its `scripts/codex_bridge.py` installs the CLI if it is missing; run `python3 scripts/codex_bridge.py status` to check.
 
-`antigravity-delegate` needs Python 3.9+, git, and the [Antigravity CLI](https://antigravity.google/docs/getting-started) (`agy`), signed in. Run `python3 scripts/agy_bridge.py status` to check the sign-in and the remaining weekly quota.
+`antigravity-delegate` needs Python 3.9+, git, and the [Antigravity CLI](https://antigravity.google/docs/getting-started) (`agy`), signed in. Run `python3 scripts/agy_bridge.py status` to check the sign-in and the remaining weekly quota. It uses Gemini Helium at high effort (`gemini-helium-high`), which `agy`'s own transcripts recorded for every live test on 2026-12-24. That is `agy`'s default, not a setting in the skill, so a new `agy` version can change it. To choose another, pass `--model` with a name from `agy models`, or `--effort`.
 
 `create-verification-skill` and `maintain-verification-skill` need Claude Code, since they launch and drive the app from a shell. Both run only when you invoke them.
 
