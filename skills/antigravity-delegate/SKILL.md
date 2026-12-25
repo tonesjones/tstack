@@ -5,7 +5,7 @@ description: Get a read-only second opinion from Google Antigravity (Gemini, on 
 
 # Antigravity delegate
 
-Version: 1.0.0 (2026-12-24)
+Version: 1.1.0 (2026-12-24)
 
 You send one bounded, read-only question to Antigravity, check what comes back, and own the result. Everything goes through `scripts/agy_bridge.py` in this skill's directory (`$BRIDGE` below). Run it with `python` on Windows and `python3` elsewhere.
 
@@ -21,7 +21,7 @@ python $BRIDGE status   # installed? signed in? how much quota is left? Makes no
 
 ## 2. Decide whether to send it
 
-Quota is the main limit. These runs were measured on one account on 2026-12-24, with `agy`'s default model and effort:
+Quota is the main limit. These runs were measured on one account on 2026-12-24, with `agy`'s default at the time, Gemini Helium at high effort (`gemini-helium-high`):
 
 | Run | Tokens | Share of the weekly quota | Time |
 |---|---|---|---|
@@ -67,7 +67,8 @@ The bridge prints the answer, then one `--- agy receipt:` JSON line. Check `exit
 If the quota is at 0% before the run, the bridge exits with 3 and prints no receipt.
 
 - Compare `quota_before` with `quota_after`, and tell the person what the run cost. The report can lag: one run's share rose from 1.7% to 2.1% after its receipt.
-- `requested_model` is what the bridge asked for. `agy` doesn't report which model answered.
+- `models_used` lists the models that answered, with the effort in the name, such as `gemini-helium-high`. The bridge reads it from `agy`'s local transcript. An empty list means that the transcript is missing or its format changed. `requested_model` is only what you passed with `--model`.
+- If you didn't pass `--model` or `--effort` and `models_used` names a model other than `gemini-helium-high`, `agy`'s default has changed. Tell the person, because the costs in step 2 may no longer hold.
 - If `copy_files_changed` isn't empty, `agy` edited the throwaway copy. The checkout is unaffected, but the answer may describe the edited files.
 
 ## 5. Check every finding

@@ -83,7 +83,7 @@ Each uploaded skill updates separately. Every release attaches all the zips, but
 
 `codex-delegate` needs Python 3.9+ and the Codex CLI with a ChatGPT login. Its `scripts/codex_bridge.py` installs the CLI if it is missing; run `python3 scripts/codex_bridge.py status` to check.
 
-`antigravity-delegate` needs Python 3.9+, git, and the [Antigravity CLI](https://antigravity.google/docs/getting-started) (`agy`), signed in. Run `python3 scripts/agy_bridge.py status` to check the sign-in and the remaining weekly quota. It uses Gemini Helium at high effort (`gemini-helium-high`), which `agy`'s own transcripts recorded for every live test on 2026-12-24. That is `agy`'s default, not a setting in the skill, so a new `agy` version can change it. To choose another, pass `--model` with a name from `agy models`, or `--effort`.
+`antigravity-delegate` needs Python 3.9+, git, and the [Antigravity CLI](https://antigravity.google/docs/getting-started) (`agy`), signed in. Run `python3 scripts/agy_bridge.py status` to check the sign-in and the remaining weekly quota. It uses Gemini Helium at high effort (`gemini-helium-high`), which `agy`'s own transcripts recorded for every live test on 2026-12-24. That is `agy`'s default, not a setting in the skill, so a new `agy` version can change it. Each receipt's `models_used` names the model that answered. To choose another, pass `--model` with a name from `agy models`, or `--effort`.
 
 `create-verification-skill` and `maintain-verification-skill` need Claude Code, since they launch and drive the app from a shell. Both run only when you invoke them.
 

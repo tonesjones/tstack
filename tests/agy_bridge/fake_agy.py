@@ -2,7 +2,8 @@
 """Stand-in for the Antigravity CLI. Records each model call to $FAKE_AGY_CALLS.
 
 The output shapes were recorded from agy 1.6.4 on 2026-12-24: the usage report, the init, step_update and
-result events of a successful run, the quota error, and an empty answer marked SUCCESS with denied_actions.
+result events of a successful run, the quota error, an empty answer marked SUCCESS with denied_actions, and
+the transcript that agy keeps under the home directory.
 In FAKE_AGY_TEXT, {cwd} and {native} stand for the working directory with forward or native slashes.
 """
 import json
@@ -44,7 +45,8 @@ with open(os.environ["FAKE_AGY_CALLS"], "a", encoding="utf-8") as f:
 
 
 def emit(event, **body):
-    sys.stdout.buffer.write((json.dumps({"event": event, event: body}, ensure_ascii=False) + "\n").encode())
+    line = {"event": event, "conversation_id": "fake-conversation", event: body}
+    sys.stdout.buffer.write((json.dumps(line, ensure_ascii=False) + "\n").encode())
     sys.stdout.flush()
 
 
@@ -52,6 +54,14 @@ def finish(status="SUCCESS", response="", code=0, **extra):
     emit("result", status=status, response=response, usage={"total_tokens": 12639}, **extra)
     sys.exit(code)
 
+
+if mode != "no-transcript":
+    logs = Path.home() / ".gemini/antigravity-cli/brain/fake-conversation/.system_generated/logs"
+    logs.mkdir(parents=True, exist_ok=True)
+    rows = [{"source": "USER_EXPLICIT", "type": "USER_INPUT", "content": "gemini-not-this-one"}]
+    rows += [{"source": "MODEL", "type": "PLANNER_RESPONSE", "model": m}
+             for m in ("gemini-helium-high", "gemini-helium-high", "gemini-other-low")]
+    (logs / "transcript_full.jsonl").write_text("\n".join(map(json.dumps, rows)) + "\nnot json\n", encoding="utf-8")
 
 emit("init", cwd=os.getcwd(), tools=["read_file"], permission_mode="request-review")
 if mode == "hang":

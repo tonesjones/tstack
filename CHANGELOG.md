@@ -1,8 +1,9 @@
 # Changelog
 
-## 1.21.1 (2026-12-24)
+## 1.22.0 (2026-12-24)
 
-- `scripts/validate_skills.py` compares uncommitted edits made right after a release with that release's tag. It used the tag before it, so it failed skills you hadn't touched, and passed a skill edited without a new version. `release_notes.py` had the same problem in a local preview. No skill changed.
+- antigravity-delegate 1.1.0: the receipt's `models_used` names the models that answered, read from `agy`'s local transcript. The skill said `agy` doesn't report this. It now also names the default behind its measured costs, `gemini-helium-high`, and says what to do if that default changes.
+- `scripts/validate_skills.py` compares uncommitted edits made right after a release with that release's tag. It used the tag before it, so it failed skills you hadn't touched, and passed a skill edited without a new version. `release_notes.py` had the same problem in a local preview.
 
 ## 1.21.0 (2026-12-24)
 

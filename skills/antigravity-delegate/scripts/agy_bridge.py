@@ -275,9 +275,10 @@ def run_agy(argv: list[str], message: str, timeout: int, cwd: Path) -> tuple[int
     return code, "".join(list(out)), "".join(list(err))
 
 
-def parse_events(stdout: str) -> tuple[dict, list[str]]:
-    """The final result event and the names of the tools agy called."""
+def parse_events(stdout: str) -> tuple[dict, list[str], str]:
+    """The final result event, the names of the tools agy called, and the conversation id."""
     result: dict = {}
+    conversation = ""
     tools: dict = {}
     for line in stdout.split("\n"):  # splitlines() also splits on characters that JSON strings may hold
         try:
@@ -286,12 +287,34 @@ def parse_events(stdout: str) -> tuple[dict, list[str]]:
             continue
         if not isinstance(event, dict):
             continue
+        conversation = conversation or str(event.get("conversation_id") or "")
         if event.get("event") == "result" and isinstance(event.get("result"), dict):
             result = event["result"]
         step = event.get("step_update")
         if isinstance(step, dict) and step.get("step_type") == "tool":
             tools[step.get("step_index")] = step.get("tool_name", "?")
-    return result, list(tools.values())
+    return result, list(tools.values()), conversation
+
+
+def models_used(conversation: str) -> list[str]:
+    """The models that answered, from agy's own transcript, or [] if it isn't there in the known shape."""
+    if not re.fullmatch(r"[\w-]+", conversation):
+        return []
+    transcript = (Path.home() / ".gemini" / "antigravity-cli" / "brain" / conversation / ".system_generated"
+                  / "logs" / "transcript_full.jsonl")
+    try:
+        lines = transcript.read_text(encoding="utf-8", errors="replace").split("\n")
+    except OSError:
+        return []
+    models = set()
+    for line in lines:
+        try:
+            step = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(step, dict) and step.get("source") == "MODEL" and step.get("model"):
+            models.add(str(step["model"]))
+    return sorted(models)
 
 
 def judge(code: int, result: dict, stderr: str) -> tuple[int, str | None]:
@@ -376,7 +399,7 @@ def execute(args: argparse.Namespace, label: str, repo: Path, sha: str | None, p
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
-    result, tools = parse_events(stdout)
+    result, tools, conversation = parse_events(stdout)
     code, problem = judge(code, result, stderr)
     answer = plain_paths(str(result.get("response") or "").strip(), roots)
 
@@ -396,6 +419,7 @@ def execute(args: argparse.Namespace, label: str, repo: Path, sha: str | None, p
         "exit": code,
         "problem": problem,
         "requested_model": args.model,
+        "models_used": models_used(conversation),
         "seconds": seconds,
         "usage": result.get("usage"),
         "quota_before": before,
