@@ -28,9 +28,11 @@ class BridgeTest(unittest.TestCase):
             launcher.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{FAKE}" "$@"\n')
             launcher.chmod(0o755)
         self.calls = self.tmp / "calls.jsonl"
+        home = self.tmp / "user"
+        home.mkdir()
         clean = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "FAKE_AGY_"))}
         self.env = dict(clean, AGY_BIN=str(launcher), AGY_BRIDGE_HOME=str(self.tmp / "home"),
-                        FAKE_AGY_CALLS=str(self.calls), PYTHONUTF8="1")
+                        FAKE_AGY_CALLS=str(self.calls), PYTHONUTF8="1", HOME=str(home), USERPROFILE=str(home))
         self.repo = self.tmp / "repo"
         self.repo.mkdir()
         self.git("init", "-q", "-b", "main")
@@ -95,6 +97,16 @@ class BridgeTest(unittest.TestCase):
         self.assertEqual(argv[argv.index("--mode") + 1], "plan")
         self.assertEqual(argv[argv.index("--model") + 1], "m1")
         self.assertIn("what is this?", self.call()["prompt"])
+
+    def test_receipt_names_the_models_that_answered(self):
+        _, receipt = self.bridge("run", "--prompt", "x")
+        self.assertEqual(receipt["models_used"], ["gemini-helium-high", "gemini-other-low"])
+        self.assertIsNone(receipt["requested_model"])
+
+    def test_a_missing_transcript_does_not_fail_the_run(self):
+        r, receipt = self.bridge("run", "--prompt", "x", FAKE_AGY_MODE="no-transcript")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(receipt["models_used"], [])
 
     def test_long_answer_is_clipped_and_saved(self):
         text = "\n".join(f"finding {i}" for i in range(100))
