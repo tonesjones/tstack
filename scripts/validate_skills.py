@@ -43,8 +43,13 @@ def git(*args):
 
 
 def previous_tag():
-    """The newest v* tag below HEAD (ignoring tags on HEAD itself), or None."""
-    at_head = set(git("tag", "--points-at", "HEAD") or [])
+    """The newest v* tag to compare the skills with, or None.
+
+    A release run has its own tag on HEAD, so that tag is skipped. With uncommitted edits, a tag on
+    HEAD is the last release, so it counts. Untracked files don't count as edits.
+    """
+    edited = git("diff", "--name-only", "HEAD", "--", "skills", "CHANGELOG.md")
+    at_head = set() if edited else set(git("tag", "--points-at", "HEAD") or [])
     tags = git("tag", "--merged", "HEAD", "--sort=-v:refname", "v*") or []
     return next((t for t in tags if t not in at_head), None)
 
@@ -60,7 +65,7 @@ def tagged_version(tag, name):
 
 
 def changed_skills():
-    """Skill folders changed since the last v* tag below HEAD, or None if git can't tell."""
+    """Skill folders changed since previous_tag(), or None if git can't tell."""
     prev = previous_tag()
     if prev is None:
         return None
