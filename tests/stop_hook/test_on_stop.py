@@ -75,6 +75,11 @@ class OnStop(unittest.TestCase):
         self.write("README.md", "x")
         self.assertEqual(self.stop().returncode, 0)
 
+    def test_bridge_change_runs_that_bridge_s_tests(self):
+        self.write("tests/agy_bridge/test_x.py",
+                   "import unittest\nclass T(unittest.TestCase):\n    def test_x(self):\n        self.fail('agy broke')\n")
+        self.assertIn("agy broke", self.stop().stderr)
+
     def test_gives_up_after_three_tries_then_starts_over(self):
         self.write("skills/broken", "x")
         self.assertEqual(self.stop(stop_hook_active=False).returncode, 2)

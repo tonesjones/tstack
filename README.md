@@ -12,6 +12,7 @@ Personal Claude skills, versioned in one repo and released as uploadable zips.
 | [tokenomics](skills/tokenomics/SKILL.md) | Route a plan's tasks to the main session's model, a cheaper tier, a fork, or Codex, and keep the main session's own costs down. |
 | [scope-audit](skills/scope-audit/SKILL.md) | Audit a drifting project against its goal and recommend what to keep, cut, or park. |
 | [codex-delegate](skills/codex-delegate/SKILL.md) | Hand bounded tasks or diff reviews to the Codex CLI (Luna or Sol tier) and review the results. |
+| [antigravity-delegate](skills/antigravity-delegate/SKILL.md) | Get a read-only diff review or answer from Google Antigravity's CLI, and check the results. The weekly quota allows about eight medium-sized reviews. |
 | [create-verification-skill](skills/create-verification-skill/SKILL.md) | Generate a project-local `verify-<app>` skill that launches the app, drives it like a user, and captures evidence. |
 | [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md) | Audit a verification skill's feature map against source and a live run, and ship one PR of proven fixes. |
 | [shutdown-when-done](skills/shutdown-when-done/SKILL.md) | On Windows, finish the session's work after you go to sleep, then start a 10-minute cancellable shutdown. Runs only from `/shutdown-when-done <duration>`. |
@@ -76,6 +77,8 @@ Each uploaded skill updates separately. Every release attaches all the zips, but
 
 `codex-delegate` needs Python 3.9+ and the Codex CLI with a ChatGPT login. Its `scripts/codex_bridge.py` installs the CLI if it is missing; run `python3 scripts/codex_bridge.py status` to check.
 
+`antigravity-delegate` needs Python 3.9+, git, and the [Antigravity CLI](https://antigravity.google/docs/getting-started) (`agy`), signed in. Run `python3 scripts/agy_bridge.py status` to check the sign-in and the remaining weekly quota.
+
 `create-verification-skill` and `maintain-verification-skill` need Claude Code, since they launch and drive the app from a shell. Both run only when you invoke them.
 
 `shutdown-when-done` needs Python 3.9+ and the hook in its `reference/install.md`. Without the hook it can't arm.
@@ -85,14 +88,14 @@ Each uploaded skill updates separately. Every release attaches all the zips, but
 ## Release
 
 1. Bump the `Version:` line in each changed `SKILL.md` and add an entry to [CHANGELOG.md](CHANGELOG.md) that names each one as `<skill> X.Y.Z`.
-2. Run `python scripts/validate_skills.py` and, if `codex_bridge.py` changed, the bridge tests. The CI workflow runs both on every pull request to `main`. It fails a skill that changed since the previous tag but kept the same `Version:`.
+2. Run `python scripts/validate_skills.py` and, if `codex_bridge.py` or `agy_bridge.py` changed, that bridge's tests. The CI workflow runs all of them on every pull request to `main`. It fails a skill that changed since the previous tag but kept the same `Version:`.
 3. Push a tag such as `v1.3.0`. The release workflow validates the skills, zips each one, and attaches the zips to a GitHub release. `scripts/release_notes.py` writes the top of the release notes: which skills changed since the previous tag and need a re-upload. Run it locally to preview.
 
 ## Stop hook
 
-`.claude/settings.json` runs `.claude/hooks/on_stop.py` each time Claude finishes a turn in this repo. If the branch changed a skill, the changelog, or the validator, it runs `scripts/validate_skills.py`. If `codex-delegate` or its tests changed, it also runs the bridge tests, which take about 30 seconds. A failure sends Claude back to fix it, up to three times per turn. After that Claude can stop, and you see a warning.
+`.claude/settings.json` runs `.claude/hooks/on_stop.py` each time Claude finishes a turn in this repo. If the branch changed a skill, the changelog, or the validator, it runs `scripts/validate_skills.py`. If `codex-delegate` or its tests changed, it also runs that bridge's tests, which take about 30 seconds. It does the same for `antigravity-delegate`, in about 12 seconds. A failure sends Claude back to fix it, up to three times per turn. After that Claude can stop, and you see a warning.
 
-It needs Python 3.9+ and, on Windows, Git Bash. It doesn't replace CI, which runs both checks on every pull request.
+It needs Python 3.9+ and, on Windows, Git Bash. It doesn't replace CI, which runs the same checks on every pull request.
 
 ## Scripts
 
@@ -100,3 +103,4 @@ It needs Python 3.9+ and, on Windows, Git Bash. It doesn't replace CI, which run
 - `scripts/measure_session.py` totals a Claude Code session's tokens per model and compares the cost with an all-Opus baseline.
 - `tests/stop_hook/` tests the Stop hook: `python3 -m unittest discover -s tests/stop_hook`.
 - `tests/codex_bridge/` tests `codex_bridge.py` against a fake Codex CLI: `python3 -m unittest discover -s tests/codex_bridge`.
+- `tests/agy_bridge/` tests `agy_bridge.py` against a fake `agy`: `python3 -m unittest discover -s tests/agy_bridge`.

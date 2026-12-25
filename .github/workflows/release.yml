@@ -33,6 +33,9 @@ jobs:
       - name: Test the Codex bridge
         run: python3 -m unittest discover -s tests/codex_bridge
 
+      - name: Test the Antigravity bridge
+        run: python3 -m unittest discover -s tests/agy_bridge
+
       - name: Package skills
         run: |
           set -euo pipefail
