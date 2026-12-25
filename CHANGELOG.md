@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21.1 (2026-12-24)
+
+- `scripts/validate_skills.py` compares uncommitted edits made right after a release with that release's tag. It used the tag before it, so it failed skills you hadn't touched, and passed a skill edited without a new version. `release_notes.py` had the same problem in a local preview. No skill changed.
+
 ## 1.21.0 (2026-12-24)
 
 - Add antigravity-delegate 1.0.0. It gets a read-only second opinion from Google Antigravity through its CLI, `agy`, using the person's own sign-in. In live tests it found both bugs planted in a small repository. Its review of this change found real bugs in the bridge, which are fixed here. That 53,000-character diff used 12.5% of the weekly quota.

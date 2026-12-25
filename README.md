@@ -101,6 +101,7 @@ It needs Python 3.9+ and, on Windows, Git Bash. It doesn't replace CI, which run
 
 - `scripts/validate_skills.py` checks frontmatter, folder names, version lines, and Cursor-specific leftovers. For each skill changed since the last `v*` tag, it also checks that the newest CHANGELOG entry names the skill's version, as `<skill> X.Y.Z`.
 - `scripts/measure_session.py` totals a Claude Code session's tokens per model and compares the cost with an all-Opus baseline.
+- `tests/validate_skills/` tests which release tag `validate_skills.py` and `release_notes.py` compare with: `python3 -m unittest discover -s tests/validate_skills`.
 - `tests/stop_hook/` tests the Stop hook: `python3 -m unittest discover -s tests/stop_hook`.
 - `tests/codex_bridge/` tests `codex_bridge.py` against a fake Codex CLI: `python3 -m unittest discover -s tests/codex_bridge`.
 - `tests/agy_bridge/` tests `agy_bridge.py` against a fake `agy`: `python3 -m unittest discover -s tests/agy_bridge`.
