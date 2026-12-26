@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.23.0 (2026-12-26)
+
+- antigravity-delegate 1.2.0: a diff review's report ends by answering three questions to read before approving: what would be hardest to undo, what was checked, and what wasn't.
+
 ## 1.22.0 (2026-12-24)
 
 - antigravity-delegate 1.1.0: the receipt's `models_used` names the models that answered, read from `agy`'s local transcript. The skill said `agy` doesn't report this. It now also names the default behind its measured costs, `gemini-helium-high`, and says what to do if that default changes.

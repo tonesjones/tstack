@@ -5,7 +5,7 @@ description: Get a read-only second opinion from Google Antigravity (Gemini, on 
 
 # Antigravity delegate
 
-Version: 1.1.0 (2026-12-24)
+Version: 1.2.0 (2026-12-26)
 
 You send one bounded, read-only question to Antigravity, check what comes back, and own the result. Everything goes through `scripts/agy_bridge.py` in this skill's directory (`$BRIDGE` below). Run it with `python` on Windows and `python3` elsewhere.
 
@@ -74,6 +74,12 @@ If the quota is at 0% before the run, the bridge exits with 3 and prints no rece
 ## 5. Check every finding
 
 Treat the answer as a draft. Open each file and line it cites, and drop what doesn't hold. A finding that you and Antigravity reach independently is the strongest kind. Tell the person what you sent, what you confirmed, and what you rejected.
+
+After a diff review (`review`), end your report with these three answers, so the person can decide whether to approve the change. Give them even when nothing was found. Answer for the whole change, and keep each to a sentence or two.
+
+- **What would be hardest to undo?** Name the part of the change that reverting the code wouldn't fix, such as a data migration, deleted data, a published release or a message sent. If a revert undoes all of it, say so.
+- **What did you check?** Say which findings and files you checked yourself and which tests you ran. List apart anything that only Antigravity looked at.
+- **What didn't you check?** Include what the receipt's `left_out` lists, what `--path` narrowed out, what Antigravity said it couldn't verify, and behavior that nobody ran.
 
 ## Gotchas
 
