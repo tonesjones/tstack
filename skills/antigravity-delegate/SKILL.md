@@ -5,7 +5,7 @@ description: Get a read-only second opinion from Google Antigravity (Gemini, on 
 
 # Antigravity delegate
 
-Version: 1.1.0 (2026-12-24)
+Version: 1.2.0 (2026-12-26)
 
 You send one bounded, read-only question to Antigravity, check what comes back, and own the result. Everything goes through `scripts/agy_bridge.py` in this skill's directory (`$BRIDGE` below). Run it with `python` on Windows and `python3` elsewhere.
 
@@ -44,7 +44,7 @@ python $BRIDGE run --cd <repo> --prompt-file question.md
 The bridge copies the repository's files to a temporary folder, runs `agy` there in plan mode, and deletes the folder afterwards.
 
 - `run` and `--uncommitted` copy the working files, without ignored ones. `--base` and `--commit` copy the files of the commit under review.
-- The copy and the diff leave out files with secret-looking names, such as `.env` and `*.pem`. The copy also leaves out links, files over 2 MB, and `agy`'s own config folders, such as `.gemini/`. The receipt's `left_out` lists them. The bridge checks names, not contents, so look for secrets inside ordinary files yourself.
+- The copy and the diff leave out files with secret-looking names, such as `.env` and `*.pem`, and `agy`'s own config folders, such as `.gemini/`. The copy also leaves out links and files over 2 MB. The receipt's `left_out` lists them. The bridge checks names, not contents, so look for secrets inside ordinary files yourself.
 - In the live tests, `agy` read files by path but said it had no tool to list or search them. If a finding could depend on files that the diff doesn't mention, name those files in `--focus` or in the question.
 - The bridge puts the diff in the prompt, because `agy` can't run `git` in headless mode. It refuses a diff over 100,000 characters. Narrow a large diff with `--path` before you raise `--max-diff`.
 - `--model` takes a slug from `agy models`. `--effort` takes `low` to `max`. A cheaper model or a lower effort makes the quota last longer.
@@ -74,6 +74,12 @@ If the quota is at 0% before the run, the bridge exits with 3 and prints no rece
 ## 5. Check every finding
 
 Treat the answer as a draft. Open each file and line it cites, and drop what doesn't hold. A finding that you and Antigravity reach independently is the strongest kind. Tell the person what you sent, what you confirmed, and what you rejected.
+
+After a diff review (`review`), end your report with these three answers, so the person can decide whether to approve the change. Give them even when nothing was found. If the run didn't exit 0, say first that Antigravity didn't complete the review. Answer for the whole change, and keep each to a sentence or two.
+
+- **What would be hardest to undo?** Name the part of the change that reverting the code wouldn't fix, such as a data migration, deleted data, a published release or a message sent. If a revert undoes all of it, say so.
+- **What did you check?** Say which findings and files you checked yourself and which tests you ran, or that you ran none. List apart any claim that rests only on Antigravity's word.
+- **What didn't you check?** Include changed files that Antigravity didn't get, because the receipt's `left_out` lists them or `--path` narrowed them out. Include what it said it couldn't verify, which comes at the end of its answer, so read the `final` file if the printed answer was cut. Include behavior that nobody ran.
 
 ## Gotchas
 
