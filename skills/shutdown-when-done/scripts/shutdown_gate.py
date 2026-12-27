@@ -59,13 +59,16 @@ def has_power_word(text: str) -> bool:
 
 
 # A command may mention "shutdown" as a search term, path, branch name, method name, or prose. It counts as a
-# mention only if none of these signs that it could run is present. Anything unclear stays blocked.
+# mention only if none of these signs that it could run is present. It catches mistakes, not
+# every deliberate evasion: a script or a `make` target that turns the PC off isn't visible here.
 RUN_FLAG = r"(?:s|sg|r|g|h|l|p|i|o|f|t|hybrid|fw)"
 WORD = r"(?:[^\s;&|'\"]*[\\/])?shutdown(?:\.exe)?(?![\w-])"
 SAME_COMMAND = r"(?:[^;&|\n]|[\\`]\r?\n)*?"  # up to the end of this command, across line continuations
 MAX_CHECKED = 20_000  # longer commands get the plain word check, so a slow match can't outlast the hook's timeout
 RUN_SIGNS_RE = re.compile("|".join((
-    r"(?:^|[;&|\n({`]|\$\()\s*(?:\w+=\S*\s+)*['\"]?" + WORD,  # first word
+    r"(?:^|[;&|\n({`]|\$\()[ \t\r]*(?:\w+=\S*[ \t]+)*['\"]?" + WORD,  # first word
+    r"shutdown\.exe",  # naming the program itself, such as copying it
+    r"\b(?:command\s+-v|type\s+-\w|which|gcm|get-command)\s+['\"]?" + WORD,  # looking up its path
     r"(?:\b(?:then|else|elif|do|if|while|until|time|command|builtin|in)|\s--|!|<<<)\s+['\"]?" + WORD,  # after a shell keyword
     r"(?<![\w-])\w+\s*=\s*(?:['\"][^'\"\n]*[\\/]|['\"])?" + WORD,  # c=shutdown, or a path to it
     r"shutdown(?:\.exe)?['\"\s,)\]]*[/-]" + RUN_FLAG + r"(?![\w-])",  # shutdown -s, 'shutdown', '/s'
@@ -73,7 +76,7 @@ RUN_SIGNS_RE = re.compile("|".join((
     r"shutdown(?:\.exe)?['\"]?\s+['\"]?[$%`@]",  # shutdown $FLAGS
     r"(?<![\w/.:~*-])//?" + RUN_FLAG + r"(?![\w/.-])",  # a /s or //s anywhere, such as f=/s
     r"\b(?:start-process|start|call|cmd|iex|invoke-\w+|eval|exec\w*|xargs|nohup|sudo|env|timeout|winpty|runas|ssh"
-    r"|schtasks|wmic|wscript|cscript|subprocess|popen|spawn\w*|system|ctypes|set-alias|sal|saps|gwmi|gcim|mshta)\b",
+    r"|schtasks|wmic|wscript|cscript|subprocess|popen|spawn\w*|system|ctypes|set-alias|sal|new-alias|nal|saps|gwmi|gcim|mshta|nice|startfile|create_subprocess\w*|cygpath)\b",
     r"win32|shutdownwindows|cim_|wmiobject|ciminstance|psshutdown|initiate\w*shutdown|ntshutdown|printf\s+-v",
 )), re.I)
 SHELL_NAME = r"(?:powershell|pwsh)(?:\.exe)?"
@@ -81,7 +84,8 @@ LONG_E_RE = re.compile(r"(?<![\w-])-(?:ec|en|enc|enco|encod|encode|encoded|encod
 BARE_E_RE = re.compile(r"[\s'\",]-e(?![\w-])", re.I)
 BARE_E_PAYLOAD_RE = re.compile(r"[\s'\",]-e['\",\s]+[A-Za-z0-9+/]{16,}={0,2}(?![\w-])", re.I)
 SHELL_THEN_E_RE = re.compile(SHELL_NAME + r"(?![\w-])" + SAME_COMMAND + BARE_E_RE.pattern, re.I)
-SHELL_IN_VAR_RE = re.compile(r"=\s*['\"]?" + SHELL_NAME + r"(?![\w-])", re.I)
+SHELL_IN_VAR_RE = re.compile(r"=\s*['\"]?(?:[^\s;&|'\"]*[\\/])?" + SHELL_NAME + r"(?![\w-])", re.I)
+QUOTED_E_RE = re.compile(r"['\"]-e['\"]", re.I)  # an argument in a list
 
 
 def runs_encoded(command: str) -> bool:
@@ -89,7 +93,7 @@ def runs_encoded(command: str) -> bool:
     if not re.search(r"powershell|pwsh", command, re.I) or not ENCODED_RE.search(command):
         return False
     return bool(len(command) > MAX_CHECKED or LONG_E_RE.search(command) or BARE_E_PAYLOAD_RE.search(command)
-                or SHELL_THEN_E_RE.search(command) or (SHELL_IN_VAR_RE.search(command) and BARE_E_RE.search(command)))
+                or QUOTED_E_RE.search(command) or SHELL_THEN_E_RE.search(command) or (SHELL_IN_VAR_RE.search(command) and BARE_E_RE.search(command)))
 
 
 def mention_only(command: str) -> bool:

@@ -2,6 +2,7 @@
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -402,6 +403,22 @@ NOT_MENTIONS = [
     "Start-Process pwsh -ArgumentList '-NoProfile','-e',$enc",
     'powershell -NoProfile \\\n -EncodedCommand "$b64"',
     'powershell -NoProfile \\\n -e "$b64"',
+    # rarer forms from the second review: a looked-up path, another prefix, a copy, a bare -e in a list
+    "C=$(command -v shutdown); $C -s",
+    "C=$(which shutdown); $C -s",
+    "C=$(type -p shutdown); $C -s",
+    "C=$(cygpath -S)/shutdown; $C -s",
+    "$exe = gcm shutdown; & $exe -s",
+    "$exe = Get-Command shutdown; & $exe -s",
+    "New-Alias off shutdown; off -s",
+    'nice shutdown -c "a; b" -s',
+    "nice shutdown &>/dev/null -s",
+    "python -c \"import os; os.startfile(r'C:\\Windows\\System32\\shutdown.exe', arguments='-s')\"",
+    "python - <<'E'\nawait asyncio.create_subprocess_shell('shutdown ' + flags)\nE",
+    "cp /c/Windows/System32/shutdown.exe off.exe && ./off.exe -s",
+    'PS=/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe; "$PS" -e "$enc"',
+    "python - <<'E'\nimport subprocess\nsubprocess.run([\n  'powershell',\n  '-e',\n  enc])\nE",
+    "Start-Process -ArgumentList '-e',$x -FilePath pwsh",
 ]
 
 
@@ -426,6 +443,12 @@ def test_long_commands_get_the_plain_word_check():
     assert denied(gate.pre_tool_use(bash("grep -i shutdown notes.md" + pad)))
     assert denied(gate.pre_tool_use(bash("grep -E 'a|b' log.txt; pwsh -File x.ps1" + pad)))
     assert gate.pre_tool_use(bash("grep -i power notes.md" + pad)) is None
+
+
+def test_checking_blank_lines_is_fast():
+    start = time.perf_counter()
+    gate.pre_tool_use(bash("echo a" + "\n" * 19000 + "echo about shutdown"))
+    assert time.perf_counter() - start < 3  # the hook's timeout is 10 seconds
 
 
 @pytest.mark.parametrize("command", BYPASSES)
