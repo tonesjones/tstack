@@ -76,6 +76,6 @@ state over finishing.
   shutdown.
 - **The gate can still block text that isn't a command.** It passes a command
   that only mentions the word, such as a search, a path, or a branch name. It
-  blocks anything unclear, such as text that also has a `/p` flag or `subprocess`.
+  blocks most unclear ones, such as text that also has a `/p` flag or `subprocess`.
   Rename the file, or write the text with the Write tool, rather than retrying the
   command.
