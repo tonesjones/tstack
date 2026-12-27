@@ -61,26 +61,40 @@ def has_power_word(text: str) -> bool:
 # A command may mention "shutdown" as a search term, path, branch name, method name, or prose. It counts as a
 # mention only if none of these signs that it could run is present. Anything unclear stays blocked.
 RUN_FLAG = r"(?:s|sg|r|g|h|l|p|i|o|f|t|hybrid|fw)"
+WORD = r"(?:[^\s;&|'\"]*[\\/])?shutdown(?:\.exe)?(?![\w-])"
+SAME_COMMAND = r"(?:[^;&|\n]|[\\`]\r?\n)*?"  # up to the end of this command, across line continuations
+MAX_CHECKED = 20_000  # longer commands get the plain word check, so a slow match can't outlast the hook's timeout
 RUN_SIGNS_RE = re.compile("|".join((
-    r"(?:^|[;&|\n({`]|\$\()\s*(?:\w+=\S*\s+)*['\"]?(?:[^\s;&|'\"]*[\\/])?shutdown(?:\.exe)?(?![\w-])",  # first word
-    r"(?<![\w-])\w+\s*=\s*['\"]?shutdown(?:\.exe)?(?![\w-])",  # c=shutdown
+    r"(?:^|[;&|\n({`]|\$\()\s*(?:\w+=\S*\s+)*['\"]?" + WORD,  # first word
+    r"(?:\b(?:then|else|elif|do|if|while|until|time|command|builtin|in)|\s--|!|<<<)\s+['\"]?" + WORD,  # after a shell keyword
+    r"(?<![\w-])\w+\s*=\s*(?:['\"][^'\"\n]*[\\/]|['\"])?" + WORD,  # c=shutdown, or a path to it
     r"shutdown(?:\.exe)?['\"\s,)\]]*[/-]" + RUN_FLAG + r"(?![\w-])",  # shutdown -s, 'shutdown', '/s'
-    r"shutdown(?:\.exe)?['\"]?\s+['\"]?[$%`]",  # shutdown $FLAGS
-    r"(?<![\w/.:~*-])/" + RUN_FLAG + r"(?![\w/.-])",  # a /s anywhere, such as f=/s
+    r"shutdown(?:\.exe)?(?![\w-])" + SAME_COMMAND + r"\s['\"]?-" + RUN_FLAG + r"(?![\w-])",  # shutdown -c "x" -s
+    r"shutdown(?:\.exe)?['\"]?\s+['\"]?[$%`@]",  # shutdown $FLAGS
+    r"(?<![\w/.:~*-])//?" + RUN_FLAG + r"(?![\w/.-])",  # a /s or //s anywhere, such as f=/s
     r"\b(?:start-process|start|call|cmd|iex|invoke-\w+|eval|exec\w*|xargs|nohup|sudo|env|timeout|winpty|runas|ssh"
-    r"|schtasks|wmic|wscript|cscript|subprocess|popen|spawn\w*|system|ctypes)\b",
-    r"win32|initiate\w*shutdown|ntshutdown",
+    r"|schtasks|wmic|wscript|cscript|subprocess|popen|spawn\w*|system|ctypes|set-alias|sal|saps|gwmi|gcim|mshta)\b",
+    r"win32|shutdownwindows|cim_|wmiobject|ciminstance|psshutdown|initiate\w*shutdown|ntshutdown|printf\s+-v",
 )), re.I)
 SHELL_NAME = r"(?:powershell|pwsh)(?:\.exe)?"
-E_FLAG = r"\s-(?:e|ec|en|enc|enco|encod|encode|encoded|encodedc\w*)(?![\w-])"
-ENCODED_RUN_RE = re.compile("|".join((
-    SHELL_NAME + r"['\"]?(?![\w-])[^;&|\n]*?" + E_FLAG,  # PowerShell's own flag
-    r"=\s*['\"]?" + SHELL_NAME + r"(?![\w-])[\s\S]*" + E_FLAG,  # p=powershell; $p -e ...
-    E_FLAG + r"\s+['\"]?[A-Za-z0-9+/]{16,}={0,2}(?![\w-])",  # a base64 payload
-)), re.I)
+LONG_E_RE = re.compile(r"(?<![\w-])-(?:ec|en|enc|enco|encod|encode|encoded|encodedc\w*)(?![\w-])", re.I)
+BARE_E_RE = re.compile(r"[\s'\",]-e(?![\w-])", re.I)
+BARE_E_PAYLOAD_RE = re.compile(r"[\s'\",]-e['\",\s]+[A-Za-z0-9+/]{16,}={0,2}(?![\w-])", re.I)
+SHELL_THEN_E_RE = re.compile(SHELL_NAME + r"(?![\w-])" + SAME_COMMAND + BARE_E_RE.pattern, re.I)
+SHELL_IN_VAR_RE = re.compile(r"=\s*['\"]?" + SHELL_NAME + r"(?![\w-])", re.I)
+
+
+def runs_encoded(command: str) -> bool:
+    """True for PowerShell's -EncodedCommand. A bare -e can belong to grep or git, so it needs a second sign."""
+    if not re.search(r"powershell|pwsh", command, re.I) or not ENCODED_RE.search(command):
+        return False
+    return bool(len(command) > MAX_CHECKED or LONG_E_RE.search(command) or BARE_E_PAYLOAD_RE.search(command)
+                or SHELL_THEN_E_RE.search(command) or (SHELL_IN_VAR_RE.search(command) and BARE_E_RE.search(command)))
 
 
 def mention_only(command: str) -> bool:
+    if len(command) > MAX_CHECKED:
+        return False
     text = SAFE_NAMES_RE.sub(" ", command)
     rest = re.sub("shutdown", " ", text, flags=re.I)
     # Another power word, or one that shows up only once the text is squashed, isn't a plain mention.
@@ -145,7 +159,7 @@ def pre_tool_use(event: dict) -> dict | None:
         return None
     if ARM_CMD_RE.search(command):
         return deny("only the user's typed /shutdown-when-done arms it. Use `arm.py status` or `arm.py disarm`.")
-    if re.search(r"powershell|pwsh", command, re.I) and ENCODED_RUN_RE.search(command):
+    if runs_encoded(command):
         return deny("encoded PowerShell commands are blocked while this skill is installed.")
     if not has_power_word(command) or mention_only(command):
         return None

@@ -374,6 +374,34 @@ NOT_MENTIONS = [
     "p=powershell; $p -e $payload",
     "pwsh -NoProfile -e UwB0AG8AcAA=",
     "s=pwsh.exe\n$s -enc UwB0AG8AcAAtAEMAbwBtAHAAdQB0AGUAcgA=",
+    # found by an independent review of the check: shell keywords, Git Bash // flags, a later flag
+    'if pytest -q; then shutdown //s //t 600 //c "done"; fi',
+    "for i in 1; do shutdown //s //t 60; done",
+    'bash -c "shutdown //s //t 0"',
+    "f=//s; time shutdown $f",
+    'if true; then shutdown -c "done" -s -t 600; fi',
+    "time shutdown \\\n -s -t 0",
+    "command shutdown -m localhost -s",
+    "if make; then shutdown \"${ARGS[@]}\"; fi",
+    "if make; then shutdown @a; fi",
+    # a path held in a variable, an alias, or a loop variable
+    "$exe = 'C:\\Windows\\System32\\shutdown.exe'; & $exe -s -t 0",
+    "$exe = 'C:\\Windows\\System32\\shutdown.exe'; & $exe @a",
+    "Set-Alias off shutdown; off -s",
+    "for c in shutdown; do $c -s; done",
+    "read c <<< shutdown; $c -s",
+    "printf -v c shutdown; $c -s",
+    "set -- shutdown; $1 -s",
+    "(gwmi CIM_OperatingSystem).shutdown()",
+    "(New-Object -ComObject Shell.Application).ShutdownWindows()",
+    "$a='-s'; saps shutdown -Args $a",
+    "psshutdown -d -t 0",
+    # encoded PowerShell as a quoted argument, or after a line continuation
+    "python -c \"import subprocess; subprocess.run(['powershell','-EncodedCommand',b64])\"",
+    "Start-Process pwsh -Verb RunAs -ArgumentList '-NoProfile','-EncodedCommand',$enc",
+    "Start-Process pwsh -ArgumentList '-NoProfile','-e',$enc",
+    'powershell -NoProfile \\\n -EncodedCommand "$b64"',
+    'powershell -NoProfile \\\n -e "$b64"',
 ]
 
 
@@ -391,6 +419,13 @@ def test_commands_that_look_like_mentions_blocked(command, armed):
     if armed:
         arm.arm(SID, "4h")
     assert denied(gate.pre_tool_use(bash(command)))
+
+
+def test_long_commands_get_the_plain_word_check():
+    pad = " # note" * 4000
+    assert denied(gate.pre_tool_use(bash("grep -i shutdown notes.md" + pad)))
+    assert denied(gate.pre_tool_use(bash("grep -E 'a|b' log.txt; pwsh -File x.ps1" + pad)))
+    assert gate.pre_tool_use(bash("grep -i power notes.md" + pad)) is None
 
 
 @pytest.mark.parametrize("command", BYPASSES)

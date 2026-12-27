@@ -3,7 +3,7 @@
 ## 1.24.0 (2026-12-27)
 
 - tokenomics 1.15.0: a brief keeps long commands with Main. An agent's cache expires after 5 minutes, so it stops before a command that may run longer than about 4 minutes and reports it. In one real job, a Sonnet `worker` waiting on long commands rewrote its cache twice, about $0.84 of its $1.68 input cost. Not A/B tested.
-- shutdown-when-done 1.2.1: the hook no longer blocks a command that only mentions the word, such as a search, a path, or a branch name, or a `grep -E` in a command that also runs PowerShell. Replayed against 23 real false blocks, it passes 16. Anything unclear stays blocked. Copy the new folder over the one your hook runs from.
+- shutdown-when-done 1.2.1: the hook no longer blocks a command that only mentions the word, such as a search, a path, or a branch name, or a `grep -E` in a command that also runs PowerShell. Replayed against 23 real false blocks, it passes 15. Anything unclear stays blocked, and so does any command over 20,000 characters that contains the word. Copy the new folder over the one your hook runs from.
 - `scout` removes code, messages, and doc lines that its own change makes unreachable or wrong. On a job rebuilt from a real failure, Haiku passed 10 of 10 runs with the new sentence and 5 of 10 without it.
 - Regression evals built from real failures, and a `candidate` arm in `run_ab.py` and the tokenomics runner. Results: `evals/results-2026-12-27.md`.
 - scope-audit 1.2.0 and tokenomics 1.16.0: three small rules. Not A/B tested.
