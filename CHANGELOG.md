@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.24.0 (2026-12-27)
+
+- tokenomics 1.15.0: a brief keeps long commands with Main. An agent's cache expires after 5 minutes, so it stops before a command that may run longer than about 4 minutes and reports it. In one real job, a Sonnet `worker` waiting on long commands rewrote its cache twice, about $0.84 of its $1.68 input cost. Not A/B tested.
+
 ## 1.23.0 (2026-12-26)
 
 - antigravity-delegate 1.2.0: a diff review's report ends by answering three questions to read before approving: what would be hardest to undo, what was checked, and what wasn't.
