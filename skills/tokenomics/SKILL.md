@@ -5,7 +5,7 @@ description: After a plan is drafted, decide whether delegation pays, map each t
 
 # Tokenomics
 
-Version: 1.14.0 (2026-12-26)
+Version: 1.15.0 (2026-12-27)
 
 Decide whether handing work to a cheaper model pays, then do it with little overhead. **Main** is the main session's model. Only tiers below it are worth delegating to: Fable > Opus > Sonnet > Haiku.
 
