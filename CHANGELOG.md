@@ -7,6 +7,14 @@
   - Smaller work still leaves no line, and the routing log still holds only delegated work. The gate's limits haven't changed.
   - The file stays on one computer. Cloud sessions give the reason in their reply instead.
   - Not A/B tested yet. An eval run on a job that size adds a line to the real file, with the project `work`.
+- tokenomics 1.13.0: fixes from a review by Claude and Antigravity.
+  - A clean sample no longer overrides a plan that needs every value to be right. If only reading can check such a task, Main keeps it. With 5 wrong facts in 216, the old sample missed all of them 58% of the time.
+  - Briefs for `scout`, `grunt`, and `Explore` give the project rules they need, because those agents start without `CLAUDE.md`.
+  - The read limits say that they assume a 1-hour cache, and give higher ones for a 5-minute cache (API key, cloud provider, or usage credits). The worked examples now use 1-hour prices.
+  - The skill knows the plugin's agent names, such as `tstack:worker`.
+  - It says what to do when a Haiku agent stops at its 25-turn limit.
+  - The stacked-PR steps run `git fetch origin` before the rebase.
+  - Not A/B tested. The sampling change may keep the `incidents` eval job inline.
 
 ## 1.22.0 (2026-12-24)
 
