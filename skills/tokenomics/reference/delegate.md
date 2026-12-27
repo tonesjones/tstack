@@ -66,7 +66,7 @@ Don't run a second agent over the same work, and don't recheck what a check alre
 
 ## 5. Log it
 
-Append one row per package to the routing log, in one command with the sync in `brain.md`. Don't log inline work. If you skipped the vault in step 1, don't attach it now: put the row, and any lesson, in your reply and in the `~/.claude/` files that `brain.md` names.
+Append one row per package to the routing log, in one command with the sync in `brain.md`. Don't log inline work here. If you skipped the vault in step 1, don't attach it now: put the row, and any lesson, in your reply and in the `~/.claude/` files that `brain.md` names.
 
 `| date | project | task ID | shape | main model | tier | tier model | package | result (pass/fix/escalate/blocked) | tokens in/out | turns | notes |`
 

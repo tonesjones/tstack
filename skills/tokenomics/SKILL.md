@@ -5,7 +5,7 @@ description: After a plan is drafted, decide whether delegation pays, map each t
 
 # Tokenomics
 
-Version: 1.11.0 (2026-12-23)
+Version: 1.12.0 (2026-12-26)
 
 Decide whether handing work to a cheaper model pays, then do it with little overhead. **Main** is the main session's model. Only tiers below it are worth delegating to: Fable > Opus > Sonnet > Haiku.
 
@@ -25,7 +25,15 @@ Estimate how much finished code or prose each task will **write** (leave out thi
 - In a long session (more than about 30 turns still to come), halve the read limits, because Main re-reads whatever it loads on every later turn.
 - Keep a chain of small steps that need each other's reasoning, and any task whose brief would be about as long as its result.
 
-**If nothing passes, stop here.** Say so in one line, such as *"Inline: 2 edits, ~1K written"*, and do the work. Don't read the other reference files, write a table, or log the run. If a dedicated skill covers the work (`code-review`, `security-review`), use it.
+**If nothing passes, stop here.** Say so in one line, such as *"Inline: 2 edits, ~1K written"*, and do the work. Don't read the other reference files, write a table, or add to the routing log. If a dedicated skill covers the work (`code-review`, `security-review`), use it.
+
+**Record a near miss.** If a task you kept is over either Haiku size limit, append one line to `~/.claude/routing-declined.md`, in the same turn as your next tool call. Never add a turn, sync, or attach a repository for it. Smaller work gets no line.
+
+```
+echo "2026-12-26 | <project> | <task> | ~6K written | ~2K read | <reason>" >> ~/.claude/routing-declined.md
+```
+
+The reason is one of `under Sonnet limit` (too hard for Haiku, too small for Sonnet), `approach open`, `no cheap check`, `chain`, or `brief too long`. In a cloud session the file doesn't last, so put the reason in the *"Inline: ..."* line instead.
 
 If something passes, read `reference/delegate.md` and follow it.
 
@@ -40,4 +48,4 @@ These habits save on every job, delegated or not:
 - `/compact` between tasks, never mid-task. `/rewind` out of a dead end.
 - Fit effort to the work: `high` for reviews and bug hunts, `low` or `medium` for mechanical stretches. Only the user can change Main's effort. For a long mechanical stretch, ask them once to run `/effort`, pick `low`, and press `s` (this session only), and to raise it again before the hard part. On Bedrock, Google Cloud, a Claude apps gateway, or models before the 5.5 family (Fable 5.1), an effort change re-reads the whole context uncached, so leave it alone.
 
-When the user asks how routing is doing, read the log (`reference/brain.md`) and count each tier model's pass, fix, escalate, and blocked rows, and how many misses were `brief:` or `model:`.
+When the user asks how routing is doing, read the log (`reference/brain.md`) and count each tier model's pass, fix, escalate, and blocked rows, and how many misses were `brief:` or `model:`. Then count `~/.claude/routing-declined.md` by reason. A large change with a line in neither file probably means the skill never loaded; check the session's transcript before you say so.

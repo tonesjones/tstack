@@ -24,7 +24,8 @@ your reply, because a cloud session's home folder doesn't last.
 For a sensitive project (one the vault keeps under `95 Private/`, or any the user
 calls sensitive), use the `~/.claude/` files, not the vault.
 
-Inline runs aren't logged, so never attach or clone a repository for one.
+Inline runs don't go in this log, so never attach or clone a repository for one. Near
+misses go in `~/.claude/routing-declined.md`, on that computer only (see `SKILL.md`).
 
 ## Create missing files
 

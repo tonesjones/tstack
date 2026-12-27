@@ -3,6 +3,10 @@
 ## 1.23.0 (2026-12-26)
 
 - antigravity-delegate 1.2.0: a diff review's report ends by answering three questions to read before approving: what would be hardest to undo, what was checked, and what wasn't.
+- tokenomics 1.12.0: a near miss leaves a trace. When Main keeps a task that is over a Haiku size limit (about 3K tokens written or 8K read), it appends one line with the reason to `~/.claude/routing-declined.md`. Before, "considered and kept" and "the skill never loaded" looked the same afterwards.
+  - Smaller work still leaves no line, and the routing log still holds only delegated work. The gate's limits haven't changed.
+  - The file stays on one computer. Cloud sessions give the reason in their reply instead.
+  - Not A/B tested yet. An eval run on a job that size adds a line to the real file, with the project `work`.
 
 ## 1.22.0 (2026-12-24)
 
