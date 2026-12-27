@@ -29,7 +29,8 @@ dollars, but the ratios still hold.
 
 - **Caches are per model and per prefix.** A subagent never reuses the main
   session's cache. It pays to write its own system prompt, tool schemas,
-  CLAUDE.md, and brief before doing any work. Count on a few thousand to ~10K
+  CLAUDE.md (`worker` only; the Haiku agents skip it), and brief before doing
+  any work. Count on a few thousand to ~10K
   tokens of fixed overhead per spawn.
 - **Switching the main session's model cold-starts everything.** The whole
   conversation is re-written to cache at the new model's write price. Use
@@ -52,8 +53,10 @@ dollars, but the ratios still hold.
   Main on Opus. Against that, each 1K output tokens moved from Opus saves $0.01 on
   Sonnet or almost $0.02 on Haiku, and each 1K of new input saves about $0.005
   or $0.008 (Main writes a 1-hour cache at $8/MTok, a subagent a 5-minute one).
-  So Sonnet pays from about 15K output tokens or 25K read, and Haiku from about
-  3K or 8K. The gate counts finished text only. Total output, with thinking and
+  So Sonnet pays from about 15K output tokens or 27K read, and Haiku from about
+  3K or 8K. With a 5-minute Main cache ($5/MTok), 1K of input saves only $0.0025
+  or $0.005, so the read break-evens rise to about 60K and 12K. The gate counts
+  finished text only. Total output, with thinking and
   checks, ran at two to three times the finished text in the evals, so 10K
   finished is safely past Sonnet's 15K. The overhead figures are estimates, not
   measurements. Re-reads in a long session lower the read limits.
@@ -109,7 +112,7 @@ Delegate when the task's **new input + output** is large compared to a
 subagent's fixed overhead (cold prefix + brief + returned summary). Keep it
 inline when the task is small or its inputs are already in the main context.
 
-Inline Opus cost ≈ new input × $4–5 + output × $20 + (growth of the main context × $0.20 × remaining turns)
+Inline Opus cost ≈ new input × $8 ($5 with a 5-minute cache) + output × $20 + (growth of the main context × $0.20 × remaining turns)
 
 Subagent cost ≈ (overhead + new input) × tier input price + output × tier output price + brief written by Opus × $20 + Opus review
 
@@ -117,8 +120,10 @@ For Haiku, multiply the subagent's token counts by about 1.3 for the tokenizer.
 
 ## Worked examples
 
+Main writes a 1-hour cache in these examples, and subagents a 5-minute one.
+
 **Bulk task: read ~40K tokens of files, write ~5K tokens.**
-- Inline Opus: ~$0.20 to read + ~$0.10 to write ≈ **$0.30**. The 45K then stays
+- Inline Opus: ~$0.32 to read + ~$0.10 to write ≈ **$0.42**. The 45K then stays
   in context: about another $0.01 per later turn, roughly $0.27 more over 30 turns.
 - Sonnet `worker`: ~50K input incl. overhead ≈ $0.10–0.13, 5K output ≈ $0.05,
   brief and ~300-token report ≈ $0.01 ≈ **$0.17**, and the main context grows by
@@ -127,21 +132,21 @@ For Haiku, multiply the subagent's token counts by about 1.3 for the tokenizer.
   its turns ≈ $0.015, ~6.5K output ≈ $0.003, brief and report ≈ $0.01 ≈
   **$0.03**. A third of that is Main's brief and report. Only if the task is
   pattern-following and objectively checkable.
-- Inline Fable 5.2: ~$0.40 to read (written to cache at $10/MTok) + ~$0.20
-  to write ≈ **$0.60**, then about $0.27 more over 30 turns. The same Sonnet
+- Inline Fable 5.2: ~$0.64 to read (written to cache at $16/MTok) + ~$0.20
+  to write ≈ **$0.84**, then about $0.27 more over 30 turns. The same Sonnet
   `worker` package costs about $0.18, because only the brief is written at
   Fable's price.
 - Codex Luna (Main on Opus): the run bills ChatGPT. Claude pays a ~300-token
   brief ≈ $0.006 and a ~1.5K-token result read once and re-read for 30 turns ≈
-  $0.017, so ≈ **$0.02** before review. Checking ten cited excerpts of about
-  300 tokens each adds about $0.03.
+  $0.021, so ≈ **$0.03** before review. Checking ten cited excerpts of about
+  300 tokens each adds about $0.04.
 
 **Search: find every caller of a function, ~12K tokens of grep output and excerpts, 5-line answer.**
-- Inline Opus: ~$0.05 to read, then the 12K stays in context: about
-  $0.07 more over 30 turns ≈ **$0.12**.
+- Inline Opus: ~$0.10 to read, then the 12K stays in context: about
+  $0.07 more over 30 turns ≈ **$0.17**.
 - Haiku `Explore`: ~26K tokens incl. overhead ≈ $0.005, ~100-token brief ≈
-  $0.002, ~150-token report re-read for 30 turns ≈ $0.001 ≈ **$0.01**. Haiku
-  wins by about 10x, and Main's context stays small.
+  $0.002, ~150-token report re-read for 30 turns ≈ $0.002 ≈ **$0.01**. Haiku
+  wins by more than 10x, and Main's context stays small.
 
 **Small task: a 20-line edit in a file already in context.**
 - Inline Opus: ~300 output tokens ≈ **$0.006**.

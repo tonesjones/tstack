@@ -10,7 +10,9 @@ Fable's output costs twice Opus's, so delegation pays sooner. These limits are e
 | Sonnet (`worker`) | ~8K tokens | ~15K tokens | the plan settles the approach |
 | Haiku | ~2K tokens | ~5K tokens | it is routine and checkable |
 
-If you can't tell Sonnet from Opus, draft the brief: one that needs more than a few lines of "if you find X, do Y" is an Opus task. An Opus agent needs the report format and stop rule in its brief. In an escalation, Opus comes after Sonnet at high effort. The built-in `Explore` runs on Opus here unless the tstack override is installed.
+The read limits assume Main's 1-hour cache. With a 5-minute cache, double them.
+
+If you can't tell Sonnet from Opus, draft the brief: one that needs more than a few lines of "if you find X, do Y" is an Opus task. An Opus agent needs the report format and stop rule in its brief. In an escalation, Opus comes after Sonnet at high effort. The built-in `Explore` doesn't run on Haiku here either; see `gotchas.md`.
 
 ## Main on Sonnet
 

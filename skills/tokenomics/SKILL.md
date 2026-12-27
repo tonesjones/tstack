@@ -5,7 +5,7 @@ description: After a plan is drafted, decide whether delegation pays, map each t
 
 # Tokenomics
 
-Version: 1.12.0 (2026-12-26)
+Version: 1.13.0 (2026-12-26)
 
 Decide whether handing work to a cheaper model pays, then do it with little overhead. **Main** is the main session's model. Only tiers below it are worth delegating to: Fable > Opus > Sonnet > Haiku.
 
@@ -22,7 +22,9 @@ Estimate how much finished code or prose each task will **write** (leave out thi
 
 - Count a group of tasks that share inputs as one. Splitting costs a brief and a cold start each time.
 - The limits are for Main on Opus. For Main on Fable or Sonnet, read `reference/special.md` first. On Haiku, stay inline.
+- The read limits assume Main's 1-hour cache, which a Claude subscription gets within plan usage. On an API key, a cloud provider, or usage credits, the cache lasts 5 minutes and loading a file costs Main less, so use ~60K for Sonnet and ~12K for Haiku.
 - In a long session (more than about 30 turns still to come), halve the read limits, because Main re-reads whatever it loads on every later turn.
+- If the plan needs every value to be right and only reading can check that, keep the task. A sample can miss errors, and a full recheck uses up the saving.
 - Keep a chain of small steps that need each other's reasoning, and any task whose brief would be about as long as its result.
 
 **If nothing passes, stop here.** Say so in one line, such as *"Inline: 2 edits, ~1K written"*, and do the work. Don't read the other reference files, write a table, or add to the routing log. If a dedicated skill covers the work (`code-review`, `security-review`), use it.

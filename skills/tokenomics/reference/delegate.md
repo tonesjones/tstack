@@ -25,6 +25,8 @@ Count only rows whose `tier model` is the model that tier runs now. If at least 
 
 Put tasks that share inputs and a tier into one package. Run packages in parallel only when they share no files and speed matters.
 
+**Agent names.** The plugin installs the agents as `tstack:worker`, `tstack:scout`, `tstack:grunt`, and `tstack:Explore`. Use whichever form your agent list shows. A bare `Explore` is the built-in one unless the tstack override is linked into `~/.claude/agents/`.
+
 Tell the user the routing in one line per package: the tasks, the tier, and how you'll check it. No table.
 
 ## 3. Write the brief
@@ -37,9 +39,10 @@ Aim for under 400 words. The brief is Main's output, the most expensive tokens i
 - **Say what is off-limits**, including the tests that check the work.
 - **Name one "done when"** the agent can run. Use the checks the project has. If they cover only part of the spec, also tell the agent to go through the spec line by line and test what they miss.
 - **Add each lesson** that matches the package's tier model and shape.
+- **Give Haiku agents the project rules they need.** `scout`, `grunt`, and `Explore` start without the user's and the project's `CLAUDE.md`. Name the exact check command, and point to the lines of `CLAUDE.md` that apply. `worker` loads those files itself.
 - Name any skill the work needs. `worker` and `scout` can load one; `grunt` and `Explore` can't, so give them the rule.
 
-The agent files already hold the report format and the stop rule. If an agent isn't installed, use `general-purpose` with `model` and `effort` set (`worker`, `scout`, and `Explore` medium, `grunt` low), and add: "Report in at most 10 lines, starting with DONE, PARTIAL, or BLOCKED. Stop and report instead of guessing." An `Explore` always exists, but the built-in one runs on Main's model: unless the tstack override is installed, use `general-purpose` with `model: haiku` for searches.
+The agent files already hold the report format and the stop rule. If an agent isn't installed under either name, use `general-purpose` with `model` and `effort` set (`worker`, `scout`, and `Explore` medium, `grunt` low), and add: "Report in at most 10 lines, starting with DONE, PARTIAL, or BLOCKED. Stop and report instead of guessing." For searches, don't fall back to the built-in `Explore`, which doesn't run on Haiku. Use `general-purpose` with `model: haiku`.
 
 Run delegated reviews and bug hunts at `effort: high`.
 
@@ -53,7 +56,7 @@ The review should cost well under what the task would have cost inline. Pick one
 |---|---|
 | Tests or a command cover it | Run them yourself. If the package changed a test, fixture, CI or lint config, or check script, read that part of the diff first |
 | Code that the tests only partly cover | Run the tests, then read the diff once against the spec |
-| Extracted or summarized facts | Check a sample against the source: 10% of the items, at least 5, picked across the whole set. If one is wrong, check that field in every item. If the sample is clean, stop, even when the plan says that every value must match |
+| Extracted or summarized facts | Check a sample against the source: 10% of the items, at least 5, picked across the whole set. If one is wrong, check that field in every item. If the sample is clean, stop. If the plan says that every value must match, a sample isn't enough: check them all, with a script where you can |
 | Search answers (`Explore`) | Read the cited lines for the facts you will use |
 | Flagged work | Read the whole diff, looking for the failure |
 
@@ -62,6 +65,7 @@ Don't run a second agent over the same work, and don't recheck what a check alre
 - **pass**: accept it.
 - **fix**: a small correction. Main makes it, or continues the same agent with SendMessage if its report is under 5 minutes old.
 - **escalate**: redo it one tier up in a fresh agent, with the brief and the failure reason: Haiku low, Haiku medium, Sonnet, Sonnet at `effort: high`, Main. Do this once; after a second failure Main does it.
+- **Turn limit**: `scout`, `grunt`, and `Explore` stop after 25 turns, and their output comes back marked as partial. Check what is finished, then continue the same agent once with SendMessage, naming what is left. If it stops at the limit again, escalate only the unfinished part.
 - A safety refusal from Haiku goes to Sonnet with the same brief, and isn't an escalation.
 
 ## 5. Log it
