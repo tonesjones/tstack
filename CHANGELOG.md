@@ -3,6 +3,10 @@
 ## 1.24.0 (2026-12-27)
 
 - tokenomics 1.15.0: a brief keeps long commands with Main. An agent's cache expires after 5 minutes, so it stops before a command that may run longer than about 4 minutes and reports it. In one real job, a Sonnet `worker` waiting on long commands rewrote its cache twice, about $0.84 of its $1.68 input cost. Not A/B tested.
+- scope-audit 1.2.0 and tokenomics 1.16.0: three small rules. Not A/B tested.
+  - scope-audit tries to disprove each cut, park, or deletion before reporting it, and records the strongest counter-evidence. If it can't settle whether an item is needed, it marks the item unknown.
+  - scope-audit stops looking for candidates after the full inventory and two passes in a row that add none that survive.
+  - tokenomics never merges a PR that touches a risky area, such as auth, data deletion, or CI, without the user's explicit approval for that PR. General permission to merge doesn't cover these.
 
 ## 1.23.0 (2026-12-26)
 
