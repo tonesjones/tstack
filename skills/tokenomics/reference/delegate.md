@@ -41,7 +41,7 @@ Aim for under 400 words. The brief is Main's output, the most expensive tokens i
 - **Add each lesson** that matches the package's tier model and shape.
 - **Give Haiku agents the project rules they need.** `scout`, `grunt`, and `Explore` start without the user's and the project's `CLAUDE.md`. Name the exact check command, and point to the lines of `CLAUDE.md` that apply. `worker` loads those files itself.
 - Name any skill the work needs. `worker` and `scout` can load one; `grunt` and `Explore` can't, so give them the rule.
-- **Keep long commands with Main.** An agent's cache expires after 5 minutes. If a command may run longer than about 4 minutes, tell the agent to stop before it and report the exact command. Main runs it and checks the result.
+- **Keep long commands with Main.** An agent's cache expires after 5 minutes. If a command may run longer than about 4 minutes, tell the agent to stop before it and report the exact command. Main runs it and checks the result, and finishes any work left after it. If the command is part of the "done when", name a shorter check for the agent and leave the long one to Main. A planned stop like this isn't `blocked`: log what Main's check shows.
 
 The agent files already hold the report format and the stop rule. If an agent isn't installed under either name, use `general-purpose` with `model` and `effort` set (`worker`, `scout`, and `Explore` medium, `grunt` low), and add: "Report in at most 10 lines, starting with DONE, PARTIAL, or BLOCKED. Stop and report instead of guessing." For searches, don't fall back to the built-in `Explore`, which doesn't run on Haiku. Use `general-purpose` with `model: haiku`.
 
