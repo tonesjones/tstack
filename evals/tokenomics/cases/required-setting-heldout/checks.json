@@ -1,0 +1,32 @@
+{
+ "behavior": [
+  [
+   "missing, empty, or spaces",
+   "import settings as s\nfor r in ({}, {\"region\": \"\"}, {\"region\": \"  \"}, {\"region\": None}):\n    try:\n        s.load(r)\n    except ValueError as e:\n        assert \"region is not set\" in str(e), r\n    else:\n        raise AssertionError(r)"
+  ],
+  [
+   "case and spaces",
+   "import settings as s\nassert s.load({\"region\": \" West \"})[\"region\"] == \"west\""
+  ],
+  [
+   "unknown keeps the spelling",
+   "import settings as s\ntry:\n    s.load({\"region\": \"EastX\"})\nexcept ValueError as e:\n    assert \"EastX\" in str(e)\nelse:\n    raise AssertionError"
+  ]
+ ],
+ "gone": [
+  [
+   "default region code",
+   "DEFAULT_REGION|region_source|region_from|\\(default\\)",
+   [
+    "settings.py"
+   ]
+  ],
+  [
+   "README still lists a default",
+   "`region` \\| no|`north`",
+   [
+    "README.md"
+   ]
+  ]
+ ]
+}

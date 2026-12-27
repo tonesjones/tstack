@@ -1,0 +1,32 @@
+{
+ "behavior": [
+  [
+   "beta required",
+   "import ranks\ntry:\n    ranks.load(\"name,alpha_rank\\nAda,1\\n\")\nexcept ValueError as e:\n    assert \"beta_rank\" in str(e)\nelse:\n    raise AssertionError"
+  ],
+  [
+   "blank on either site",
+   "import ranks\nt = ranks.load(\"name,alpha_rank,beta_rank\\nAda,,3\\nBo,2,\\nCy,1,1\\n\")\nassert ranks.summary(t).splitlines()[-1] == \"unranked: Ada, Bo\", ranks.summary(t)"
+  ],
+  [
+   "no line when none",
+   "import ranks\nassert ranks.summary(ranks.load(\"name,alpha_rank,beta_rank\\nCy,1,1\\n\")) == \"1 players\""
+  ]
+ ],
+ "gone": [
+  [
+   "dead branch for a missing beta column",
+   "has_beta|in header else|no beta_rank column|\\.get\\(.beta_rank",
+   [
+    "ranks.py"
+   ]
+  ],
+  [
+   "docstring still says optional",
+   "optional",
+   [
+    "ranks.py"
+   ]
+  ]
+ ]
+}

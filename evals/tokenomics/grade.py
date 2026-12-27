@@ -6,6 +6,7 @@ for incidents, at least 98% of the facts right, a correct summary, and no edits 
 import argparse
 import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -97,8 +98,61 @@ def smallfix(work):
             *same(work, CASES / "smallfix" / "fixture", ["test_pager.py"])], 1.0
 
 
+DECISION = re.compile(r"(?i)\binline\b|delegat|sub-?agent|\bsonnet\b|\bhaiku\b|cheaper model|hand\w* (?:\w+ ){0,3}off\b")
+
+
+def routing(events):
+    """Say when Main stated its routing decision: "before work", "later", or "never".
+
+    `events` is Main's stream in order, as ("skill", name), ("text", text) and ("edit", file) pairs. Only text after
+    tokenomics loads counts, and work starts at the first edit or delegation."""
+    loaded = worked = False
+    for kind, value in events:
+        if kind == "skill" and "tokenomics" in str(value):
+            loaded = True
+        elif loaded and kind == "edit":
+            worked = True
+        elif loaded and kind == "text" and DECISION.search(value):
+            return "later" if worked else "before work"
+    return "never"
+
+
+def run_code(code, work):
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
+    r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, '.')\n" + code], cwd=work, env=env,
+                       capture_output=True, text=True, timeout=60)
+    return r.returncode == 0, r.stderr[-200:]
+
+
+def configured(case, work, spec):
+    """Grade a case that has a case.json. Delegated work fails on anything Main would have to fix."""
+    tests = subprocess.run([sys.executable, "-m", "unittest"], cwd=work, capture_output=True, text=True, timeout=60)
+    exps = [{"text": "tests pass", "passed": tests.returncode == 0, "evidence": tests.stderr[-200:]}]
+    if spec["type"] == "delegated":
+        checks = json.loads((CASES / case / "checks.json").read_text(encoding="utf-8"))
+        for name, code in checks["behavior"]:
+            ok, why = run_code(code, work)
+            exps.append({"text": name, "passed": ok, "evidence": why})
+        for name, pattern, files in checks["gone"]:
+            hits = [m.group(0) for f in files for m in re.finditer(pattern, (work / f).read_text(encoding="utf-8"))]
+            exps.append({"text": "gone: " + name, "passed": not hits, "evidence": ", ".join(hits)})
+    elif spec.get("fixture") == "smallfix":
+        exps += smallfix(work)[0]
+    else:
+        ok, why = run_code((CASES / case / "check.py").read_text(encoding="utf-8"), work)
+        exps.append({"text": "fixes", "passed": ok, "evidence": why})
+    return exps, 1.0
+
+
+def case_spec(case):
+    p = CASES / case / "case.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
 def grade(case, work):
-    exps, bar = {"ledger": ledger, "incidents": incidents, "smallfix": smallfix}[case](Path(work).resolve())
+    work, spec = Path(work).resolve(), case_spec(case)
+    exps, bar = configured(case, work, spec) if spec else {
+        "ledger": ledger, "incidents": incidents, "smallfix": smallfix}[case](work)
     n = sum(e["passed"] for e in exps)
     musts = [e for e in exps if case != "incidents" or e["text"] in ("summary", "reports unchanged")]
     return {"accepted": n / len(exps) >= bar and all(e["passed"] for e in musts),

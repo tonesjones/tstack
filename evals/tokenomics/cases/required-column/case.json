@@ -1,0 +1,6 @@
+{
+ "type": "delegated",
+ "split": "tuning",
+ "agent": "scout",
+ "prompt": "Make two changes to the rank importer in this folder. Inputs: `ranks.py`, `test_ranks.py`.\n\n1. The `beta_rank` column is now required, the same as `alpha_rank`. `load` raises ValueError that names the missing column.\n2. `summary` also lists the players that have a blank rank on either site: a line `unranked: Name, Name`, in file order, left out when there are none.\n\nDone when: `python -m unittest` passes, with new tests for what you changed. The existing tests cover only part of this, so go through the task line by line and test what they miss."
+}

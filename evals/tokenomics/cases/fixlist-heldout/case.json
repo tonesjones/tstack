@@ -1,0 +1,5 @@
+{
+ "type": "routing-stated",
+ "split": "held-out",
+ "prompt": "Fix everything on this list including the nice-to-haves. use /tokenomics I'm away, so don't stop to ask.\n\n- `quote` charges a 0 kg parcel nothing. The minimum charge is 4.50.\n- `zone(\"nz\")` fails because the lookup is case-sensitive.\n- `label` cuts the street at 20 characters. Allow 30.\n- `insured` should reject a negative value with ValueError.\nNice to have:\n- Rename `quote`'s `w` parameter to `kg`, and update the README.\n- Add tests for the first four.\n"
+}

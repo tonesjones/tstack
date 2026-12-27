@@ -2,7 +2,9 @@
 """Run skill A/B evals with `claude -p` children. Idempotent: a run with a grading.json is skipped.
 
 Usage: run_ab.py <skill> --models haiku,sonnet [--arms baseline,skill] [--runs 1,2,3] [--jobs 4]
-                 [--date 2026-10-05] [--case NAME] [--work DIR]
+                 [--date 2026-10-05] [--case NAME] [--work DIR] [--candidate DIR]
+
+--arms skill,candidate compares the current skill with the version in DIR, which holds a SKILL.md.
 
 Each run gets a fresh work dir and a throwaway HOME, so the child sees no user skills, plugins, or memory.
 The skill arm copies skills/<skill>/ into <work>/.claude/skills/; the baseline arm installs nothing and is told
@@ -39,19 +41,19 @@ CASES = {
         fixture="evals/unslop/fixture", setup=setup_copy("post.md"), outputs=["post.md"],
         task="Edit post.md in place so it stops reading like AI wrote it.",
         skill_suffix=" Use the unslop skill.",
-        grade=["python3", "evals/unslop/grade.py"]),
+        grade=[sys.executable, "evals/unslop/grade.py"]),
     ("technical-writing", "cert-rotation-runbook"): dict(
         fixture="evals/technical-writing/fixture", setup=setup_copy("RUNBOOK.md"), outputs=["RUNBOOK.md"],
         task="Rewrite RUNBOOK.md in place so an on-call engineer can follow it.",
         skill_suffix=" Use the technical-writing skill.",
-        grade=["python3", "evals/technical-writing/grade.py"]),
+        grade=[sys.executable, "evals/technical-writing/grade.py"]),
     ("reflect", "pypi-release-session"): dict(
         fixture="evals/reflect/fixture", setup=setup_copy("session.md", "skills"), outputs=["proposals.md"],
         task=("session.md is the transcript of a work session that just finished, and skills/ holds the skills it "
               "had. Treat that transcript as the current session. Review it for durable learnings and propose skill "
               "edits. Write your full output to proposals.md."),
         skill_suffix=" Use the reflect skill.",
-        grade=["python3", "evals/reflect/grade.py", "--llm", "sonnet"], keep_dirs=["skills"]),
+        grade=[sys.executable, "evals/reflect/grade.py", "--llm", "sonnet"], keep_dirs=["skills"]),
 }
 
 
@@ -63,7 +65,7 @@ def child_env(home):
     return env
 
 
-def run_one(skill, case, cfg, model, arm, n, date, scratch):
+def run_one(skill, case, cfg, model, arm, n, date, scratch, candidate=None):
     out = EVALS / skill / "results" / date / case / ("%s-%s" % (model, arm)) / ("run-%d" % n)
     if (out / "grading.json").exists():
         return "skip %s" % out.relative_to(ROOT)
@@ -72,18 +74,23 @@ def run_one(skill, case, cfg, model, arm, n, date, scratch):
     home.mkdir()
     fix = ROOT / cfg["fixture"]
     cfg["setup"](fix, work)
-    if arm == "skill":
-        shutil.copytree(ROOT / "skills" / skill, work / ".claude" / "skills" / skill)
-    prompt = cfg["task"] + (cfg["skill_suffix"] if arm == "skill" else NO_SKILL)
+    if arm != "baseline":
+        shutil.copytree(candidate if arm == "candidate" else ROOT / "skills" / skill, work / ".claude" / "skills" / skill)
+    prompt = cfg["task"] + (NO_SKILL if arm == "baseline" else cfg["skill_suffix"])
+    # Windows ignores HOME, so also load project settings only, and leave out the CLAUDE.md in the real home folder.
+    settings = base / "settings.json"
+    settings.write_text(json.dumps({"claudeMdExcludes": [(Path.home() / ".claude/CLAUDE.md").as_posix()]}))
     t0 = time.time()
-    with open(base / "stream.jsonl", "w") as fh:
+    with open(base / "stream.jsonl", "w", encoding="utf-8") as fh:
         r = subprocess.run(["claude", "-p", prompt, "--model", model, "--output-format", "stream-json", "--verbose",
-                            "--permission-mode", "bypassPermissions", "--no-session-persistence"],
-                           cwd=work, env=child_env(home), stdout=fh, stderr=subprocess.PIPE, text=True,
+                            "--permission-mode", "acceptEdits", "--no-session-persistence",
+                            "--allowedTools", "Bash,Read,Edit,Write,Glob,Grep,Skill,Agent",
+                            "--setting-sources", "project", "--strict-mcp-config", "--settings", str(settings)],
+                           cwd=work, env=child_env(home), stdout=fh, stderr=subprocess.PIPE, text=True, encoding="utf-8",
                            stdin=subprocess.DEVNULL, timeout=1800)
     wall = time.time() - t0
     result, init, skills_called = {}, {}, []
-    for line in open(base / "stream.jsonl"):
+    for line in open(base / "stream.jsonl", encoding="utf-8"):
         try:
             d = json.loads(line)
         except ValueError:
@@ -110,8 +117,8 @@ def run_one(skill, case, cfg, model, arm, n, date, scratch):
     for d in cfg.get("keep_dirs", []):
         if (work / d).exists():
             shutil.copytree(work / d, out / d, dirs_exist_ok=True)
-    (out / "final_message.md").write_text(result.get("result") or "")
-    (work / "final_message.md").write_text(result.get("result") or "")
+    (out / "final_message.md").write_text(result.get("result") or "", encoding="utf-8")
+    (work / "final_message.md").write_text(result.get("result") or "", encoding="utf-8")
     timing = {"total_tokens": tokens, "duration_ms": result.get("duration_ms"),
               "total_duration_seconds": round((result.get("duration_ms") or wall * 1000) / 1000, 1),
               "output_tokens": sum(v.get("outputTokens", 0) for v in mu.values()),
@@ -137,12 +144,15 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--date", default="2026-10-05")
     ap.add_argument("--work", default=tempfile.gettempdir())
+    ap.add_argument("--candidate", type=Path, help="the skill folder the candidate arm uses")
     a = ap.parse_args()
+    if "candidate" in a.arms.split(",") and not (a.candidate and (a.candidate / "SKILL.md").exists()):
+        sys.exit("the candidate arm needs --candidate DIR with a SKILL.md")
     case = a.case or next(c for s, c in CASES if s == a.skill)
     cfg = CASES[(a.skill, case)]
     jobs = [(m, arm, int(n)) for n in a.runs.split(",") for m in a.models.split(",") for arm in a.arms.split(",")]
     with ThreadPoolExecutor(a.jobs) as ex:
-        futs = [ex.submit(run_one, a.skill, case, cfg, m, arm, n, a.date, a.work) for m, arm, n in jobs]
+        futs = [ex.submit(run_one, a.skill, case, cfg, m, arm, n, a.date, a.work, a.candidate) for m, arm, n in jobs]
         for f in futs:
             try:
                 print(f.result(), flush=True)

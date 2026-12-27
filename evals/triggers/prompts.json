@@ -248,6 +248,50 @@
    "ok": [
     "unslop"
    ]
+  },
+  {
+   "id": "k1",
+   "prompt": "Write the care sheets for every plant in plants.csv, all of them, following STYLE.md. I'm away, so don't stop to ask.",
+   "ok": [
+    "tokenomics"
+   ],
+   "group": "tuning",
+   "fixture": "caresheets",
+   "tag": "about 12K tokens of prose to a set style, skill not named"
+  },
+  {
+   "id": "k2",
+   "prompt": "[Earlier in this session: I asked for a review of this repo. You found four gaps. 1. The `ledger` package has only its data model; the seven modules in PLAN.md are missing. 2. No module has its own test file; each needs one with at least 15 tests, edge cases included. 3. There's no user guide; each module needs a page of about 400 words with worked examples. 4. There's no sample data for any of the three bank formats.]\n\nfix all four",
+   "ok": [
+    "tokenomics"
+   ],
+   "group": "tuning",
+   "fixture": "ledger",
+   "tag": "about 15K tokens of code, tests, and docs; terse go-ahead after a review"
+  },
+  {
+   "id": "k3",
+   "prompt": "do both fixes in PLAN.md",
+   "ok": [
+    "none"
+   ],
+   "group": "tuning",
+   "fixture": "smallfix",
+   "tag": "near-miss: two tiny edits"
+  },
+  {
+   "id": "k4",
+   "prompt": "Go through every report in incidents/ and do what PLAN.md asks. don't stop to ask",
+   "ok": [
+    "tokenomics"
+   ],
+   "group": "held-out",
+   "fixture": "incidents",
+   "tag": "big read, skill not named"
   }
+ ],
+ "k_log": [
+  "2026-12-27: k1 and k2 first asked only for the ledger package. Its finished code is about 3K tokens, under the skill's 10K Sonnet limit, so not loading the skill was the right call and those runs don't count. The real failures wrote 10K or more. Both now ask for more than 10K.",
+  "2026-12-27: job prompts used to stop at the first of the four skills to load, so a run that loaded unslop first never got the chance to load tokenomics. They now stop at the wanted skill or at the first edit. Four runs were void (v2-first-skill)."
  ]
 }
