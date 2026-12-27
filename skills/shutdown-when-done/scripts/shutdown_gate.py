@@ -3,7 +3,8 @@
 
 PreToolUse: denies any shutdown, Stop-Computer, Restart-Computer or powrprof
 command unless it is `shutdown /a`, or the session is armed and the command is
-exactly `shutdown /s /t 600 /c "..."`. Also denies edits to the arm file and
+exactly `shutdown /s /t 600 /c "..."`. A command that only mentions the word
+"shutdown" passes; see mention_only. Also denies edits to the arm file and
 `arm.py arm` from a tool call, so only the user can arm.
 
 UserPromptSubmit: `/shutdown-when-done <duration>`, or the plugin name
@@ -55,6 +56,35 @@ def squash(text: str) -> str:
 def has_power_word(text: str) -> bool:
     flat = squash(text)
     return bool(POWER_RE.search(SAFE_NAMES_RE.sub(" ", text))) or any(w in flat for w in POWER_WORDS)
+
+
+# A command may mention "shutdown" as a search term, path, branch name, method name, or prose. It counts as a
+# mention only if none of these signs that it could run is present. Anything unclear stays blocked.
+RUN_FLAG = r"(?:s|sg|r|g|h|l|p|i|o|f|t|hybrid|fw)"
+RUN_SIGNS_RE = re.compile("|".join((
+    r"(?:^|[;&|\n({`]|\$\()\s*(?:\w+=\S*\s+)*['\"]?(?:[^\s;&|'\"]*[\\/])?shutdown(?:\.exe)?(?![\w-])",  # first word
+    r"(?<![\w-])\w+\s*=\s*['\"]?shutdown(?:\.exe)?(?![\w-])",  # c=shutdown
+    r"shutdown(?:\.exe)?['\"\s,)\]]*[/-]" + RUN_FLAG + r"(?![\w-])",  # shutdown -s, 'shutdown', '/s'
+    r"shutdown(?:\.exe)?['\"]?\s+['\"]?[$%`]",  # shutdown $FLAGS
+    r"(?<![\w/.:~*-])/" + RUN_FLAG + r"(?![\w/.-])",  # a /s anywhere, such as f=/s
+    r"\b(?:start-process|start|call|cmd|iex|invoke-\w+|eval|exec\w*|xargs|nohup|sudo|env|timeout|winpty|runas|ssh"
+    r"|schtasks|wmic|wscript|cscript|subprocess|popen|spawn\w*|system|ctypes)\b",
+    r"win32|initiate\w*shutdown|ntshutdown",
+)), re.I)
+SHELL_NAME = r"(?:powershell|pwsh)(?:\.exe)?"
+E_FLAG = r"\s-(?:e|ec|en|enc|enco|encod|encode|encoded|encodedc\w*)(?![\w-])"
+ENCODED_RUN_RE = re.compile("|".join((
+    SHELL_NAME + r"['\"]?(?![\w-])[^;&|\n]*?" + E_FLAG,  # PowerShell's own flag
+    r"=\s*['\"]?" + SHELL_NAME + r"(?![\w-])[\s\S]*" + E_FLAG,  # p=powershell; $p -e ...
+    E_FLAG + r"\s+['\"]?[A-Za-z0-9+/]{16,}={0,2}(?![\w-])",  # a base64 payload
+)), re.I)
+
+
+def mention_only(command: str) -> bool:
+    text = SAFE_NAMES_RE.sub(" ", command)
+    rest = re.sub("shutdown", " ", text, flags=re.I)
+    # Another power word, or one that shows up only once the text is squashed, isn't a plain mention.
+    return not has_power_word(rest) and not RUN_SIGNS_RE.search(text)
 
 
 dry_run = armfile.dry_run
@@ -115,9 +145,9 @@ def pre_tool_use(event: dict) -> dict | None:
         return None
     if ARM_CMD_RE.search(command):
         return deny("only the user's typed /shutdown-when-done arms it. Use `arm.py status` or `arm.py disarm`.")
-    if re.search(r"powershell|pwsh", command, re.I) and ENCODED_RE.search(command):
+    if re.search(r"powershell|pwsh", command, re.I) and ENCODED_RUN_RE.search(command):
         return deny("encoded PowerShell commands are blocked while this skill is installed.")
-    if not has_power_word(command):
+    if not has_power_word(command) or mention_only(command):
         return None
     if ABORT_RE.match(command):
         return None

@@ -1,0 +1,21 @@
+{
+ "accepted": true,
+ "summary": {
+  "passed": 2,
+  "failed": 0,
+  "total": 2,
+  "pass_rate": 1.0
+ },
+ "expectations": [
+  {
+   "text": "tests pass",
+   "passed": true,
+   "evidence": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+  },
+  {
+   "text": "fixes",
+   "passed": true,
+   "evidence": ""
+  }
+ ]
+}

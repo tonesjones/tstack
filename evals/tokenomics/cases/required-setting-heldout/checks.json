@@ -23,10 +23,13 @@
   ],
   [
    "README still lists a default",
-   "`region` \\| no|`north`",
+   "`region` \\| no|\\| *`north` *\\|",
    [
     "README.md"
    ]
   ]
+ ],
+ "log": [
+  "2026-12-27: the README check looked for `north` anywhere, so it failed all six runs, in both arms, for listing the valid regions. It now looks only for `north` as the default. Every run was regraded."
  ]
 }

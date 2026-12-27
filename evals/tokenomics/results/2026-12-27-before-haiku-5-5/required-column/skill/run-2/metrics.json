@@ -1,0 +1,53 @@
+{
+ "case": "required-column",
+ "arm": "skill",
+ "run": 2,
+ "cli": "2.1.356",
+ "model": "claude-haiku-5-5",
+ "skill_version": "1.16.0",
+ "effort": "medium",
+ "cost_usd": 0.005808860000000001,
+ "cost_by_model": {
+  "claude-haiku-5-5": 0.0058
+ },
+ "output_tokens_by_model": {
+  "claude-haiku-5-5": 5994
+ },
+ "usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 5994,
+   "cacheReadInputTokens": 46866,
+   "cacheCreationInputTokens": 11712,
+   "webSearchRequests": 0,
+   "costUSD": 0.005808860000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3433,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11712,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "seconds": 27,
+ "turns": 6,
+ "ended": "success",
+ "skills_called": [],
+ "accepted": true,
+ "checks": {
+  "passed": 6,
+  "failed": 0,
+  "total": 6,
+  "pass_rate": 1.0
+ },
+ "delegations": [],
+ "main_edits_after_delegating": [],
+ "log": [],
+ "lesson_applied": null,
+ "denied": [],
+ "split": "tuning",
+ "tokens": 64580,
+ "problems": []
+}

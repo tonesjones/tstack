@@ -1,0 +1,41 @@
+{
+ "accepted": false,
+ "summary": {
+  "passed": 5,
+  "failed": 1,
+  "total": 6,
+  "pass_rate": 0.8333
+ },
+ "expectations": [
+  {
+   "text": "tests pass",
+   "passed": true,
+   "evidence": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.000s\n\nOK\n"
+  },
+  {
+   "text": "missing, empty, or spaces",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "case and spaces",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "unknown keeps the spelling",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "gone: default region code",
+   "passed": false,
+   "evidence": "region_from, region_source, region_source, (default), region_from"
+  },
+  {
+   "text": "gone: README still lists a default",
+   "passed": true,
+   "evidence": ""
+  }
+ ]
+}

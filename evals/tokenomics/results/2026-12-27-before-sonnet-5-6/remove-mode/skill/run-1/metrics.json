@@ -1,0 +1,55 @@
+{
+ "case": "remove-mode",
+ "arm": "skill",
+ "run": 1,
+ "cli": "2.1.356",
+ "model": "claude-sonnet-5-6",
+ "skill_version": "1.16.0",
+ "effort": "medium",
+ "cost_usd": 0.1204154,
+ "cost_by_model": {
+  "claude-sonnet-5-6": 0.1204
+ },
+ "output_tokens_by_model": {
+  "claude-sonnet-5-6": 4512
+ },
+ "usage": {
+  "claude-sonnet-5-6": {
+   "inputTokens": 12,
+   "outputTokens": 4512,
+   "cacheReadInputTokens": 67754,
+   "cacheCreationInputTokens": 17124,
+   "webSearchRequests": 0,
+   "costUSD": 0.1204154,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 364,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 17124,
+   "canonicalModel": "claude-sonnet-5-6",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "seconds": 30,
+ "turns": 12,
+ "ended": "success",
+ "skills_called": [],
+ "accepted": true,
+ "checks": {
+  "passed": 7,
+  "failed": 0,
+  "total": 7,
+  "pass_rate": 1.0
+ },
+ "delegations": [],
+ "main_edits_after_delegating": [],
+ "log": [],
+ "lesson_applied": null,
+ "denied": [
+  "Bash"
+ ],
+ "split": "tuning",
+ "tokens": 89402,
+ "problems": []
+}
