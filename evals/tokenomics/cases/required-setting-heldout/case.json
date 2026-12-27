@@ -1,0 +1,6 @@
+{
+ "type": "delegated",
+ "split": "held-out",
+ "agent": "scout",
+ "prompt": "Carry out the change in `CHANGE.md`. Inputs: `CHANGE.md`, `settings.py`, `test_settings.py`, `README.md`.\n\nDone when: `python -m unittest` passes, with new tests for what you changed. The existing tests cover only part of this, so go through the task line by line and test what they miss."
+}

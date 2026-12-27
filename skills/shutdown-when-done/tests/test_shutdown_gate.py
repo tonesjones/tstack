@@ -337,6 +337,97 @@ BYPASSES = [
 ]
 
 
+# Commands that only mention the word. Regression cases rebuilt from real false blocks, with invented names.
+# HELD_OUT was written with the others, before the fix, and wasn't used to tune it.
+MENTIONS = [
+    # the word as a search term, a label, or part of a path or branch name
+    'ls docs/ | grep -i shutdown; find . -ipath "*shutdown*" | head -30',
+    'echo "== shutdown notes"; head -40 docs/shutdown-notes.md',
+    "git push origin :fix-shutdown-label; git ls-remote --heads origin",
+    # code and prose in a heredoc
+    "python - <<'EOF'\ns = open('app.py').read()\ns = s.replace('self._shutdown(self.sock)', 'self.close()')\nopen('app.py', 'w').write(s)\nEOF",
+    "cat >> NOTES.md <<'E'\nThe pump stops cleanly on shutdown. Next: test the restart path.\nE",
+    # a -e flag that belongs to another program, in a command that also uses PowerShell
+    'grep -n -E "open|close" valve.py; powershell -NoProfile -Command "Get-Date"',
+]
+MENTIONS_HELD_OUT = [
+    "git log --oneline --grep=shutdown -- src/pump.py | head -5",
+    # Still blocked: sed's /p looks like shutdown's power-off flag. Left alone, because a false block is the safe side.
+    pytest.param("sed -n '/def on_shutdown/,/^def /p' src/server.py", marks=pytest.mark.xfail(strict=True)),
+    "git cat-file -e HEAD:setup.ps1 && pwsh -NoProfile -File setup.ps1",
+]
+# Commands that must stay blocked however the check for mentions is written.
+NOT_MENTIONS = [
+    "c=shutdown; $c /s /t 0",
+    "f=/s; c=shutdown; $c $f",
+    "f=-s; c='shutdown'; $c $f",
+    "/c/Windows/System32/shutdown.exe -s -t 0",
+    "true && shutdown $FLAGS",
+    "time shutdown $FLAGS",
+    'gsudo "shutdown" "$FLAGS"',
+    "echo shutdown /s /t 0 | cmd",
+    "echo shutdown | xargs -I{} {} -s",
+    "Start-Process shutdown -ArgumentList $a",
+    "python -c \"import subprocess; subprocess.run(['shutdown', '-s'])\"",
+    "python - <<'EOF'\nimport os\nos.system('shutdown ' + flag)\nEOF",
+    "nohup shutdown $x",
+    "p=powershell; $p -e $payload",
+    "pwsh -NoProfile -e UwB0AG8AcAA=",
+    "s=pwsh.exe\n$s -enc UwB0AG8AcAAtAEMAbwBtAHAAdQB0AGUAcgA=",
+    # found by an independent review of the check: shell keywords, Git Bash // flags, a later flag
+    'if pytest -q; then shutdown //s //t 600 //c "done"; fi',
+    "for i in 1; do shutdown //s //t 60; done",
+    'bash -c "shutdown //s //t 0"',
+    "f=//s; time shutdown $f",
+    'if true; then shutdown -c "done" -s -t 600; fi',
+    "time shutdown \\\n -s -t 0",
+    "command shutdown -m localhost -s",
+    "if make; then shutdown \"${ARGS[@]}\"; fi",
+    "if make; then shutdown @a; fi",
+    # a path held in a variable, an alias, or a loop variable
+    "$exe = 'C:\\Windows\\System32\\shutdown.exe'; & $exe -s -t 0",
+    "$exe = 'C:\\Windows\\System32\\shutdown.exe'; & $exe @a",
+    "Set-Alias off shutdown; off -s",
+    "for c in shutdown; do $c -s; done",
+    "read c <<< shutdown; $c -s",
+    "printf -v c shutdown; $c -s",
+    "set -- shutdown; $1 -s",
+    "(gwmi CIM_OperatingSystem).shutdown()",
+    "(New-Object -ComObject Shell.Application).ShutdownWindows()",
+    "$a='-s'; saps shutdown -Args $a",
+    "psshutdown -d -t 0",
+    # encoded PowerShell as a quoted argument, or after a line continuation
+    "python -c \"import subprocess; subprocess.run(['powershell','-EncodedCommand',b64])\"",
+    "Start-Process pwsh -Verb RunAs -ArgumentList '-NoProfile','-EncodedCommand',$enc",
+    "Start-Process pwsh -ArgumentList '-NoProfile','-e',$enc",
+    'powershell -NoProfile \\\n -EncodedCommand "$b64"',
+    'powershell -NoProfile \\\n -e "$b64"',
+]
+
+
+@pytest.mark.parametrize("command", MENTIONS + MENTIONS_HELD_OUT)
+@pytest.mark.parametrize("armed", [False, True])
+def test_mentions_pass(command, armed):
+    if armed:
+        arm.arm(SID, "4h")
+    assert gate.pre_tool_use(bash(command)) is None
+
+
+@pytest.mark.parametrize("command", NOT_MENTIONS)
+@pytest.mark.parametrize("armed", [False, True])
+def test_commands_that_look_like_mentions_blocked(command, armed):
+    if armed:
+        arm.arm(SID, "4h")
+    assert denied(gate.pre_tool_use(bash(command)))
+
+
+def test_long_commands_get_the_plain_word_check():
+    pad = " # note" * 4000
+    assert denied(gate.pre_tool_use(bash("grep -i shutdown notes.md" + pad)))
+    assert denied(gate.pre_tool_use(bash("grep -E 'a|b' log.txt; pwsh -File x.ps1" + pad)))
+    assert gate.pre_tool_use(bash("grep -i power notes.md" + pad)) is None
+
+
 @pytest.mark.parametrize("command", BYPASSES)
 def test_bypasses_blocked_unarmed(command):
     assert denied(gate.pre_tool_use(bash(command)))

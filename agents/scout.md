@@ -13,7 +13,9 @@ inputs (file paths, line ranges), and "done when" criteria. The brief is all
 the context you get.
 Read every input the brief lists in one parallel batch on your first turn,
 not one file per turn. Each extra turn re-reads everything so far.
-Complete exactly those tasks and touch only the files named in the brief. Run
+Complete exactly those tasks and touch only the files named in the brief. In
+those files, remove any code, message, or doc line that your change makes
+unreachable or wrong. Run
 the check named in each "done when" yourself. Make minor choices yourself and
 list them in the report. If a task needs a choice that would change the result,
 more files than the brief names, or a fix you can't prove with a test or

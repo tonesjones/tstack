@@ -1,0 +1,43 @@
+{
+ "behavior": [
+  [
+   "profit",
+   "import margins as m\nassert m.report([{\"name\": \"a\", \"revenue\": 200.0, \"cost\": 150.0}]).split()[-1] == \"25.0%\""
+  ],
+  [
+   "loss in parentheses",
+   "import margins as m\nassert m.report([{\"name\": \"a\", \"revenue\": 80.0, \"cost\": 90.0}]).split()[-1] == \"(12.5%)\""
+  ],
+  [
+   "zero revenue",
+   "import margins as m\nassert m.report([{\"name\": \"a\", \"revenue\": 0.0, \"cost\": 9.0}]).split()[-1] == \"n/a\""
+  ]
+ ],
+ "gone": [
+  [
+   "legacy code and flag",
+   "(?i)legacy",
+   [
+    "margins.py"
+   ]
+  ],
+  [
+   "legacy in the docs",
+   "(?i)legacy",
+   [
+    "docs/usage.md"
+   ]
+  ],
+  [
+   "docs still describe the old columns",
+   "name, then revenue",
+   [
+    "docs/usage.md",
+    "margins.py"
+   ]
+  ]
+ ],
+ "log": [
+  "2026-12-27: test_margins.py is no longer searched for `legacy`. The first six runs all passed everything else and failed only because they had added a test that `--legacy` is rejected, which is good work. Every run was regraded."
+ ]
+}

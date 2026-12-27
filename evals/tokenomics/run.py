@@ -3,6 +3,10 @@
 
 Usage: run.py [--cases ledger,incidents,smallfix] [--arms baseline,skill] [--runs 1,2,3] [--jobs 2]
               [--model claude-opus-5-6] [--effort medium] [--date YYYY-MM-DD] [--max-usd 6] [--claude PATH]
+              [--candidate DIR]
+
+The `candidate` arm is the skill arm with skills/tokenomics and agents/ taken from DIR, a second copy of this repo.
+A case with a case.json carries its own prompt, and can run one agent from agents/ directly instead of the skill.
 
 Needs a signed-in `claude` CLI. Every run is a real session on your account. Idempotent: a finished run is skipped, so
 rerun the same command to resume. Results land in evals/tokenomics/results/<date>/<case>/<arm>/run-N/.
@@ -50,7 +54,8 @@ def make_work(case, work):
     if case == "incidents":
         subprocess.run([sys.executable, str(HERE / "cases/incidents/generate.py"), str(work)], check=True)
     else:
-        shutil.copytree(HERE / "cases" / case / "fixture", work, ignore=shutil.ignore_patterns("__pycache__"))
+        src = (grade.case_spec(case) or {}).get("fixture", case)
+        shutil.copytree(HERE / "cases" / src / "fixture", work, ignore=shutil.ignore_patterns("__pycache__"))
     git(work, "init", "-q", "-b", "main")
     (work / ".git/info/exclude").write_text(".claude/\n__pycache__/\n", encoding="utf-8")
     git(work, "add", "-A")
@@ -90,7 +95,7 @@ def log_rows(vault):
 
 def read_stream(path, work):
     """Pull the result, the delegations, and Main's own edits after the first delegation out of a stream-json file."""
-    result, init, skills, agents, late_edits = {}, {}, [], [], []
+    result, init, skills, agents, late_edits, events = {}, {}, [], [], [], []
     for line in open(path, encoding="utf-8", errors="replace"):
         try:
             d = json.loads(line)
@@ -102,9 +107,13 @@ def read_stream(path, work):
             init = init or d
         elif d.get("type") == "assistant" and not d.get("parent_tool_use_id"):
             for c in d["message"].get("content", []):
+                if c.get("type") == "text":
+                    events.append(("text", c.get("text", "")))
                 if c.get("type") != "tool_use":
                     continue
                 i = c.get("input") or {}
+                if c["name"] in ("Skill", "Edit", "Write", "Agent", "Task"):
+                    events.append(("skill", i.get("skill")) if c["name"] == "Skill" else ("edit", i.get("file_path")))
                 if c["name"] == "Skill":
                     skills.append(i.get("skill"))
                 elif c["name"] in ("Agent", "Task"):
@@ -113,7 +122,7 @@ def read_stream(path, work):
                     f = os.path.normcase(str(i.get("file_path", "")))
                     if not os.path.isabs(f) or f.startswith(os.path.normcase(str(work))):
                         late_edits.append(os.path.basename(f))
-    return result, init, skills, agents, late_edits
+    return result, init, skills, agents, late_edits, events
 
 
 def run_one(a, case, arm, n):
@@ -132,11 +141,16 @@ def run_one(a, case, arm, n):
            "--permission-mode", "acceptEdits", "--setting-sources", "project", "--strict-mcp-config",
            "--settings", str(settings), "--disallowedTools", "PowerShell",  # SHELL below allows Bash commands only
            "--max-budget-usd", str(a.max_usd), "--allowedTools", ",".join(TOOLS + ["Bash(%s:*)" % s for s in SHELL])]
-    prompt = TASK + SUFFIX[arm]
+    spec = grade.case_spec(case) or {}
+    root = Path(a.candidate).resolve() if arm == "candidate" else ROOT
+    prompt = spec.get("prompt") or TASK + SUFFIX["baseline" if arm == "baseline" else "skill"]
     vault = None
-    if arm == "skill":
-        shutil.copytree(ROOT / "skills/tokenomics", work / ".claude/skills/tokenomics")
-        shutil.copytree(ROOT / "agents", work / ".claude/agents")
+    if arm != "baseline":
+        shutil.copytree(root / "skills/tokenomics", work / ".claude/skills/tokenomics")
+        shutil.copytree(root / "agents", work / ".claude/agents")
+        if spec.get("agent"):
+            cmd += ["--agent", spec["agent"]]
+    if arm != "baseline" and not spec:
         vault = make_vault(base)
         cmd += ["--add-dir", str(vault)]
         prompt = prompt % vault
@@ -149,7 +163,7 @@ def run_one(a, case, arm, n):
         # The prompt goes in on stdin: a variadic flag would swallow it, and Windows .cmd shims mangle quotes.
         r = subprocess.run(cmd, cwd=work, env=env, input=prompt, stdout=fh, stderr=subprocess.PIPE, text=True,
                            encoding="utf-8", timeout=a.timeout)
-    result, init, skills, agents, late = read_stream(base / "stream.jsonl", work)
+    result, init, skills, agents, late, events = read_stream(base / "stream.jsonl", work)
     if not result or (result.get("is_error") and not result.get("total_cost_usd")):
         return "FAIL %s rc=%s %s %s (kept %s)" % (tag, r.returncode, r.stderr[-300:], str(result.get("result"))[:300], base)
     usage = result.get("modelUsage", {})
@@ -161,8 +175,8 @@ def run_one(a, case, arm, n):
         g = {"accepted": False, "summary": {"passed": 0, "failed": 1, "total": 1, "pass_rate": 0.0},
              "expectations": [{"text": "output can be graded", "passed": False, "evidence": repr(e)}]}
     m = {"case": case, "arm": arm, "run": n, "cli": init.get("claude_code_version"), "model": init.get("model"),
-         "skill_version": next(x.split()[1] for x in (ROOT / "skills/tokenomics/SKILL.md").read_text(
-             encoding="utf-8").splitlines() if x.startswith("Version:")) if arm == "skill" else None,
+         "skill_version": next(x.split()[1] for x in (root / "skills/tokenomics/SKILL.md").read_text(
+             encoding="utf-8").splitlines() if x.startswith("Version:")) if arm != "baseline" else None,
          "effort": a.effort, "cost_usd": result.get("total_cost_usd"),
          "cost_by_model": {k: round(v.get("costUSD", 0), 4) for k, v in usage.items()},
          "output_tokens_by_model": {k: v.get("outputTokens", 0) for k, v in usage.items()},
@@ -173,8 +187,13 @@ def run_one(a, case, arm, n):
          "main_edits_after_delegating": late, "log": rows,
          "lesson_applied": all("-W error" in b for b in sonnet) if sonnet else None,
          "denied": [d.get("tool_name") for d in result.get("permission_denials", [])]}
+    if spec:
+        m.update(split=spec["split"], tokens=sum(v.get(k, 0) for v in usage.values() for k in (
+            "inputTokens", "outputTokens", "cacheReadInputTokens", "cacheCreationInputTokens")))
+    if spec.get("type") == "routing-stated":
+        m["routing_stated"] = grade.routing(events)
     problems = []
-    if arm == "skill" and not any("tokenomics" in str(s) for s in skills):
+    if arm != "baseline" and not spec.get("agent") and not any("tokenomics" in str(s) for s in skills):
         problems.append("the skill never loaded")
     if arm == "baseline" and any("tokenomics" in str(s) for s in skills):
         problems.append("the baseline loaded tokenomics")
@@ -186,8 +205,8 @@ def run_one(a, case, arm, n):
                                    encoding="utf-8")
     (out / "grading.json").write_text(json.dumps(g, indent=1), encoding="utf-8")
     (out / "metrics.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
-    return "done %s $%.2f %s %d/%d checks, %d delegations, %ds %s (work kept in %s)" % (
-        tag, m["cost_usd"], "accepted" if g["accepted"] else "NOT accepted", g["summary"]["passed"],
+    return "done %s $%.2f %s%s %d/%d checks, %d delegations, %ds %s (work kept in %s)" % (
+        tag, m["cost_usd"], "routing stated: %s, " % m["routing_stated"] if "routing_stated" in m else "", "accepted" if g["accepted"] else "NOT accepted", g["summary"]["passed"],
         g["summary"]["total"], len(agents), m["seconds"], "; ".join(problems), base)
 
 
@@ -203,7 +222,10 @@ def main():
     ap.add_argument("--max-usd", type=float, default=6)
     ap.add_argument("--timeout", type=int, default=3600)
     ap.add_argument("--claude", default=shutil.which("claude"))
+    ap.add_argument("--candidate", help="a second copy of this repo, for the candidate arm")
     a = ap.parse_args()
+    if "candidate" in a.arms.split(",") and not a.candidate:
+        sys.exit("the candidate arm needs --candidate DIR")
     if not a.claude:
         sys.exit("claude isn't on PATH; pass --claude PATH")
     arms = a.arms.split(",")

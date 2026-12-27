@@ -1,0 +1,46 @@
+{
+ "accepted": true,
+ "summary": {
+  "passed": 7,
+  "failed": 0,
+  "total": 7,
+  "pass_rate": 1.0
+ },
+ "expectations": [
+  {
+   "text": "tests pass",
+   "passed": true,
+   "evidence": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.004s\n\nOK\n"
+  },
+  {
+   "text": "profit",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "loss in parentheses",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "zero revenue",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "gone: legacy code and flag",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "gone: legacy in the docs",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "gone: docs still describe the old columns",
+   "passed": true,
+   "evidence": ""
+  }
+ ]
+}

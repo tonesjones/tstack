@@ -5,6 +5,9 @@ throwaway project, gives the child only the Skill tool, sends each prompt, and r
 
 Usage: run_triggers.py --model haiku --label current [--skills-dir skills] [--jobs 6] [--ids u1,t3]
 Writes evals/triggers/results/<date>/<label>-<model>.json.
+
+A prompt with a "fixture" tests a job in a real folder: the child also gets the file tools, and is stopped at its first
+edit or delegation, which counts as starting work without a skill. Those prompts run only when --ids or --group names them.
 """
 import argparse
 import json
@@ -12,6 +15,7 @@ import os
 import shutil
 import subprocess
 import re
+import sys
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -20,6 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 PHASE1 = ["unslop", "technical-writing", "reflect"]
+JOB_SKILLS = PHASE1 + ["tokenomics"]
+JOB_TOOLS = "Skill,Read,Glob,Grep,Edit,Write,Agent"
 
 
 def env_for(home):
@@ -34,15 +40,25 @@ def one(p, model, skills_dir):
     base = Path(tempfile.mkdtemp(prefix="trig-"))
     work, home = base / "work", base / "home"
     home.mkdir()
-    for s in PHASE1:
+    job = p.get("fixture")
+    known = JOB_SKILLS if job else PHASE1
+    if job == "incidents":
+        subprocess.run([sys.executable, str(ROOT / "evals/tokenomics/cases/incidents/generate.py"), str(work)], check=True)
+    elif job:
+        shutil.copytree(ROOT / "evals/tokenomics/cases" / job / "fixture", work)
+    for s in known:
         shutil.copytree(skills_dir / s, work / ".claude" / "skills" / s)
+    # Windows ignores HOME, and the temp folder sits inside the real one. Keep the user's own skills and CLAUDE.md out.
+    settings = base / "settings.json"
+    settings.write_text(json.dumps({"claudeMdExcludes": [(Path.home() / ".claude/CLAUDE.md").as_posix()]}))
     t0 = time.time()
     proc = subprocess.Popen(["claude", "-p", p["prompt"], "--model", model, "--output-format", "stream-json",
-                             "--verbose", "--tools", "Skill", "--permission-mode", "bypassPermissions",
-                             "--no-session-persistence"],
+                             "--verbose", "--tools", JOB_TOOLS if job else "Skill", "--permission-mode",
+                             "bypassPermissions", "--no-session-persistence", "--setting-sources", "project",
+                             "--strict-mcp-config", "--settings", str(settings)],
                             cwd=work, env=env_for(home), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                             stdin=subprocess.DEVNULL, text=True, encoding="utf-8")
-    called, err, said = [], None, ""
+    called, err, said, started, seen = [], None, "", None, None
     try:
         for line in proc.stdout:
             try:
@@ -53,6 +69,11 @@ def one(p, model, skills_dir):
                 for c in d["message"].get("content", []):
                     if c.get("type") == "tool_use" and c.get("name") == "Skill":
                         called.append(c["input"].get("skill"))
+                    elif c.get("type") == "tool_use" and c.get("name") == "Read" and re.search(
+                            r"skills[\\/][\w-]+[\\/]SKILL\.md$", str(c["input"].get("file_path"))):
+                        called.append(Path(c["input"]["file_path"]).parent.name)  # read the file instead of loading it
+                    elif c.get("type") == "tool_use" and c.get("name") in ("Edit", "Write", "Agent"):
+                        started = started or c["name"]
                     elif c.get("type") == "text":
                         said += c["text"]
             elif d.get("type") == "user" and not called:
@@ -64,11 +85,14 @@ def one(p, model, skills_dir):
                     m = re.search(r"Base directory for this skill: \S*/skills/([\w-]+)", t or "")
                     if m:
                         called.append(m.group(1))
+            if d.get("type") == "system" and d.get("subtype") == "init":
+                seen = d.get("skills")
             if d.get("type") == "result":
                 if d.get("is_error") or d.get("terminal_reason") == "api_error":
                     err = str(d.get("result"))[:200]
                 break
-            if called:
+            # A job can load several skills, so keep going until the wanted one loads or the work starts.
+            if (called and not job) or started or any(str(c).split(":")[-1] in p["ok"] for c in called):
                 break
             if time.time() - t0 > 240:
                 err = "timeout"
@@ -77,11 +101,13 @@ def one(p, model, skills_dir):
         proc.kill()
         proc.wait()
         shutil.rmtree(base, ignore_errors=True)
-    first = next((c.split(":")[-1] for c in called if c and c.split(":")[-1] in PHASE1), None)
-    other = [c for c in called if c and c.split(":")[-1] not in PHASE1]
+    wanted = [c for c in called if job and str(c).split(":")[-1] in p["ok"]]
+    first = next((c.split(":")[-1] for c in wanted or called if c and c.split(":")[-1] in known), None)
+    other = [c for c in called if c and (c.split(":")[-1] not in known or job and c.split(":")[-1] != first)]
     got = first or "none"
     return {"id": p["id"], "prompt": p["prompt"], "ok": p["ok"], "tag": p.get("tag"), "got": got,
-            "other_skills": other, "pass": got in p["ok"], "error": err, "seconds": round(time.time() - t0, 1), "said": said[:240]}
+            "other_skills": other, "pass": got in p["ok"], "error": err, "seconds": round(time.time() - t0, 1), "said": said[:240],
+            "started_with": started, "skills_listed": seen}
 
 
 def main():
@@ -91,13 +117,18 @@ def main():
     ap.add_argument("--skills-dir", default=str(ROOT / "skills"))
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--ids")
+    ap.add_argument("--group", help="run only the prompts with this group, such as tuning or held-out")
     ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--rep-start", type=int, default=1)
     ap.add_argument("--date", default="2026-10-05")
     a = ap.parse_args()
-    prompts = json.load(open(HERE / "prompts.json"))["prompts"]
+    prompts = json.load(open(HERE / "prompts.json", encoding="utf-8"))["prompts"]
     if a.ids:
         prompts = [p for p in prompts if p["id"] in a.ids.split(",")]
+    elif a.group:
+        prompts = [p for p in prompts if p.get("group") == a.group]
+    else:
+        prompts = [p for p in prompts if not p.get("fixture")]
     with ThreadPoolExecutor(a.jobs) as ex:
         rows = list(ex.map(lambda pr: dict(one(pr[0], a.model, Path(a.skills_dir)), rep=pr[1]),
                            [(p, k) for k in range(a.rep_start, a.rep_start + a.reps) for p in prompts]))

@@ -12,3 +12,5 @@ Measures whether a skill beats the same model without it. Layout follows skill-c
 - `triggers/run_triggers.py --model haiku --label current [--skills-dir DIR] [--reps N]`: trigger routing over `triggers/prompts.json`.
 
 Results and caveats: [results-2026-10-05.md](results-2026-10-05.md).
+
+Regression cases rebuilt from real failures: [results-2026-12-27.md](results-2026-12-27.md). To compare a skill with a candidate version, add `--arms skill,candidate --candidate DIR`, where DIR holds the candidate's `SKILL.md`.

@@ -80,6 +80,48 @@ class Eval(unittest.TestCase):
         (self.work / "incidents.json").write_text(json.dumps(key), encoding="utf-8")
         self.assertFalse(grade.grade("incidents", self.work)["accepted"])
 
+    def bad(self, case):
+        return [e["text"] for e in grade.grade(case, self.work)["expectations"] if not e["passed"]]
+
+    def test_delegated_cases(self):
+        """The original fails, the reference passes, and a reference with one leftover fails on that leftover."""
+        leftover = {
+            "required-column": ("ranks.py", "\nhas_beta = True\n", "gone: dead branch for a missing beta column"),
+            "remove-mode": ("docs/usage.md", "\nPass `--legacy` for the old format.\n", "gone: legacy in the docs"),
+            "required-setting-heldout": ("settings.py", '\nDEFAULT_REGION = "north"\n', "gone: default region code")}
+        for case, (name, text, check) in leftover.items():
+            with self.subTest(case):
+                shutil.rmtree(self.work, ignore_errors=True)
+                shutil.copytree(EV / "cases" / case / "fixture", self.work)
+                self.assertGreater(len(self.bad(case)), 2)
+                shutil.copytree(EV / "cases" / case / "reference", self.work, dirs_exist_ok=True)
+                self.assertEqual(self.bad(case), [])
+                with open(self.work / name, "a", encoding="utf-8") as fh:
+                    fh.write(text)
+                self.assertEqual(self.bad(case), [check])
+
+    def test_named_cases_fail_before_the_work(self):
+        for case in ("fixlist", "fixlist-heldout", "smallfix-named"):
+            src = grade.case_spec(case).get("fixture", case)
+            shutil.rmtree(self.work, ignore_errors=True)
+            shutil.copytree(EV / "cases" / src / "fixture", self.work)
+            self.assertFalse(grade.grade(case, self.work)["accepted"], case)
+            if src == case:
+                shutil.copytree(EV / "cases" / case / "reference", self.work, dirs_exist_ok=True)
+                self.assertEqual(self.bad(case), [])
+
+    def test_routing_statement(self):
+        skill, edit = ("skill", "tstack:tokenomics"), ("edit", "kiln.py")
+        line = ("text", "Inline: 7 small edits, ~1K written.")
+        for events, want in (
+                ([skill, line, edit], "before work"),
+                ([skill, ("text", "Handing the reports off to Haiku."), edit], "before work"),
+                ([skill, edit, ("text", "Tokenomics kept the work here, because delegating wouldn't pay.")], "later"),
+                ([skill, ("text", "Reading the module first."), edit, ("text", "All seven fixes are in.")], "never"),
+                ([("text", "I'll check whether to delegate."), skill, edit, ("text", "Done.")], "never"),
+                ([line, edit], "never")):
+            self.assertEqual(grade.routing(events), want, events)
+
     @unittest.skipIf(os.name == "nt", "the fake CLI is a POSIX script")
     def test_runner(self):
         fake = self.d / "claude"

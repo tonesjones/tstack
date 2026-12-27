@@ -1,0 +1,6 @@
+{
+ "type": "delegated",
+ "split": "tuning",
+ "agent": "worker",
+ "prompt": "Carry out both tasks in `TASKS.md`. Inputs: `TASKS.md`, `margins.py`, `test_margins.py`, `docs/usage.md`.\n\nDone when: `python -m unittest` passes, with new tests for what you changed. The existing tests cover only part of this, so go through the task line by line and test what they miss."
+}

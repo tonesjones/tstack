@@ -53,7 +53,7 @@ def main():
             l = [load(r / "llm_grading.json") for r in runs]
             t = [load(r / "timing.json") for r in runs]
             det = [rate([e for e in x["expectations"] if not e["text"].startswith("[LLM")]) for x in g]
-            row = "| %s | %s | %s | %s |" % (name(model, date), "skill" if arm == "skill" else "no skill",
+            row = "| %s | %s | %s | %s |" % (name(model, date), {"baseline": "no skill"}.get(arm, arm),
                                            pct(sum(det) / len(det)), ", ".join(pct(x) for x in det))
             if has_llm:
                 lv = [rate([e for e in x["expectations"] if e["text"].startswith("[LLM")]
@@ -74,7 +74,7 @@ def main():
         print("\nMisses (count of runs):\n")
         for (model, arm), f in sorted(misses.items(), key=lambda k: (ORDER.get(k[0][0], 9), k[0][1])):
             if f:
-                print("- %s %s: %s" % (name(model, date), "skill" if arm == "skill" else "no skill",
+                print("- %s %s: %s" % (name(model, date), {"baseline": "no skill"}.get(arm, arm),
                                        "; ".join("%s (%d)" % (k, v) for k, v in sorted(f.items(), key=lambda kv: -kv[1]))))
         print()
 

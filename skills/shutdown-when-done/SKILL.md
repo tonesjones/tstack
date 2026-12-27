@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Shutdown when done
 
-Version: 1.2.0 (2026-12-23)
+Version: 1.2.1 (2026-12-27)
 
 The user typed `/shutdown-when-done <duration>` (or `/tstack:shutdown-when-done`,
 the plugin name) and is going to sleep. Finish the
@@ -74,6 +74,8 @@ state over finishing.
   the watchdog will shut the PC down, at the arm's expiry. Don't spend the
   remaining attempts retrying work edits. Use them for the handoff note, then the
   shutdown.
-- **The gate also matches text that isn't a command.** A power word in a file
-  name, a commit message, or a heredoc body gets the Bash call denied. Rename the
-  file, or write the text with the Write tool, rather than retrying the command.
+- **The gate can still block text that isn't a command.** It passes a command
+  that only mentions the word, such as a search, a path, or a branch name. It
+  blocks anything unclear, such as text that also has a `/p` flag or `subprocess`.
+  Rename the file, or write the text with the Write tool, rather than retrying the
+  command.

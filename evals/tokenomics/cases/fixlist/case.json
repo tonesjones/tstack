@@ -1,0 +1,5 @@
+{
+ "type": "routing-stated",
+ "split": "tuning",
+ "prompt": "do all of these from the reviewer, use /tokenomics. I'm away, so don't stop to ask.\n\nMust fix, in the reviewer's order:\n1. `f_to_c` drops the decimals. Return a float rounded to 1 decimal.\n2. `peak([])` crashes. Return None.\n3. `total_minutes` ignores the hold time. Add each step's `hold`, which may be missing.\n4. `format_minutes(125)` gives \"2h 5m\". Pad the minutes: \"2h 05m\".\n5. `ramp_minutes` calls its second parameter `rate`. Rename it to `degrees_per_hour`.\nNice to have:\n6. The README example still uses `rate=`. Update it.\n7. Add a test for each of the first four fixes to `test_kiln.py`.\n"
+}

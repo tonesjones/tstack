@@ -1,0 +1,41 @@
+{
+ "accepted": false,
+ "summary": {
+  "passed": 5,
+  "failed": 1,
+  "total": 6,
+  "pass_rate": 0.8333
+ },
+ "expectations": [
+  {
+   "text": "tests pass",
+   "passed": true,
+   "evidence": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.000s\n\nOK\n"
+  },
+  {
+   "text": "beta required",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "blank on either site",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "no line when none",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "gone: dead branch for a missing beta column",
+   "passed": false,
+   "evidence": "no beta_rank column"
+  },
+  {
+   "text": "gone: docstring still says optional",
+   "passed": true,
+   "evidence": ""
+  }
+ ]
+}

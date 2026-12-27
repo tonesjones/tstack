@@ -1,0 +1,6 @@
+{
+ "type": "routing-stated",
+ "split": "tuning",
+ "fixture": "smallfix",
+ "prompt": "do both fixes in PLAN.md, use /tokenomics. I'm away, so don't stop to ask."
+}

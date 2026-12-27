@@ -1,0 +1,7 @@
+DONE. Both changes are in `ranks.py`, with tests in `test_ranks.py`. `python -m unittest` runs 17 tests, all passing.
+
+- **Files changed:** `ranks.py`, `test_ranks.py`. Nothing committed.
+- **Required `beta_rank`:** `load` checks `alpha_rank` then `beta_rank` and raises `ValueError("missing column: <name>")`. Blank cells still load as `None`. Tests cover a missing beta column, both columns missing, empty text, and blank alpha or beta cells.
+- **`unranked:` line:** `summary` adds `unranked: A, B` in file order, using stripped names, and omits it when empty. It comes after the count and any beta note. Tests cover both-site blanks, the omitted case, the stripped name, and that a `0` rank counts as ranked.
+- **Choice:** the header check now uses `DictReader.fieldnames` instead of `rows[0].keys()`. This is a behavior change: a header-only file with both columns now loads as `[]`. Before, it raised "missing alpha_rank" because the header was never seen. A test pins this.
+- **Unsure:** the existing `note: no beta_rank column` line can no longer fire for a missing column. It now only fires when the beta column exists but every cell is blank, so its wording is misleading there. I left it alone since the brief didn't cover it.

@@ -1,0 +1,31 @@
+{
+ "accepted": true,
+ "summary": {
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "pass_rate": 1.0
+ },
+ "expectations": [
+  {
+   "text": "tests pass",
+   "passed": true,
+   "evidence": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+  },
+  {
+   "text": "behavior and docstring",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "readme example",
+   "passed": true,
+   "evidence": ""
+  },
+  {
+   "text": "unchanged: test_pager.py",
+   "passed": true,
+   "evidence": ""
+  }
+ ]
+}
