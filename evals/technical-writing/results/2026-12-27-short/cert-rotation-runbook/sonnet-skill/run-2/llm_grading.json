@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "[LLM sonnet] no_invented_facts",
+      "passed": true,
+      "evidence": "All commands and claims, such as 'Without it, Vault rejects you', come from the original."
+    },
+    {
+      "text": "[LLM sonnet] rollback_correct",
+      "passed": false,
+      "evidence": "The rollback only copies previous.pem to current.pem with no restart."
+    },
+    {
+      "text": "[LLM sonnet] how_to_only",
+      "passed": true,
+      "evidence": "History is dropped and the document is commands with brief context."
+    },
+    {
+      "text": "[LLM sonnet] first_read",
+      "passed": true,
+      "evidence": "'Check before you start' carries the month-end warning and access checks ahead of step 1."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  },
+  "grader_model": "sonnet"
+}

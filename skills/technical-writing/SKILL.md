@@ -5,19 +5,19 @@ description: "Layered technical-writing standard (Diataxis, Google developer sty
 
 # Technical writing
 
-Version: 1.2.0 (2026-10-19)
+Version: 1.2.1 (2026-12-27)
 
 The goal is writing a tired engineer understands on the first read. Four layers get you there, one question each: what kind of document is this, how do sentences address the reader, how much does each sentence carry, and can any sentence be read two ways. Apply all four.
 
 Three rules sit above the layers:
 
-- **Cut every word that does no work.** If the sentence survives without a word, the word goes. The swaps are in unslop's Filler phrases pattern.
-- **Use the short, everyday word.** A long word has to buy its length with precision. The swaps are in unslop's Prefer the plain word pattern.
+- **Cut every word that does no work.** If the sentence survives without a word, the word goes. unslop's pattern 23 has examples.
+- **Use the short, everyday word.** A long word has to buy its length with precision. unslop's pattern 31 has examples.
 - **When a rule makes a sentence worse, fix the sentence another way or leave it alone.** The rules serve the reader. A sentence that follows every rule and sounds like a machine wrote it has failed.
 
 The codebase is the word list. Write the real symbol, file, flag, or command name, not a synonym or a description of it. If you have access to the code, look the name up instead of guessing it.
 
-Don't invent jargon. Use the words a developer would say out loud: "move", "delete", "a budget that only decreases", not "evacuate", "ratchet", or "endgame". A named pattern is fine when the doc says what it means the first time. When you find a new offender, tell the user so it can be added, with its replacement, to the Abstract metaphor nouns pattern in the `unslop` skill.
+Don't invent jargon. Use the words a developer would say out loud: "move", "delete", "a budget that only decreases", not "evacuate", "ratchet", or "endgame". A named pattern is fine when the doc says what it means the first time. When you find a new offender, tell the user so it can be added, with its replacement, to pattern 26 in the `unslop` skill.
 
 ## Vary the rhythm
 
@@ -54,7 +54,7 @@ Source: diataxis.fr.
 ## Write sentences to the reader (Google developer style)
 
 - Talk to the reader as "you", in the present tense. "Will" only for things that genuinely happen later.
-- Say who does what: "the compiler checks", not "is checked". unslop's Active voice pattern covers the exceptions.
+- Say who does what: "the compiler checks", not "is checked". unslop's pattern 29 covers the exceptions.
 - Write instructions as commands: "Click Submit." State facts plainly. Never "should be done".
 - Put the condition before the instruction: "To delete the document, click Delete." The reader skips what does not apply.
 - Put the common case first. Exceptions after.
@@ -100,7 +100,7 @@ Source: Kohl, The Global English Style Guide (SAS Press).
 
 ## Voice and repo specifics
 
-- Apply the pattern catalog in the `unslop` skill (patterns 1-33) to every doc this skill touches. Load it with the Skill tool if it isn't already loaded. The name may be namespaced. Skip its Adding soul section for reference docs, commit messages, and PR descriptions. unslop owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
+- Apply the pattern catalog in the `unslop` skill (patterns 1-33) to every doc this skill touches. Load it with the Skill tool if it isn't already loaded. The name may be namespaced. Don't add voice or opinions to reference docs, commit messages, or PR descriptions. unslop owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
 - If a docs or document-creation skill is making the file, still apply these rules to the text.
 - PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing a reviewer can read in under a minute. Don't paste agent logs, SHA lists, or metric tables. Link them. Follow the repo's existing commit convention (Conventional Commits, ticket prefixes, line length) when it has one. Check `git log` if you can.
 - Product UI strings are not documentation. Use your product's copy guidelines for those.

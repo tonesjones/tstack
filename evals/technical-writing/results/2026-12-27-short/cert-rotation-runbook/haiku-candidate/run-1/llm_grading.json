@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "[LLM sonnet] no_invented_facts",
+      "passed": false,
+      "evidence": "It adds escalation rules the original lacks, including 'Give the alert name, the step number, and the command output' and 'Do not run `billingctl resume` until #billing-oncall tells you to.'"
+    },
+    {
+      "text": "[LLM sonnet] rollback_correct",
+      "passed": true,
+      "evidence": "The backup precedes the swap, and the rollback says to 'Put `/etc/billing/tls/previous.pem` back in place' and 'Restart the service', though both are gated on confirmation."
+    },
+    {
+      "text": "[LLM sonnet] how_to_only",
+      "passed": false,
+      "evidence": "Rollback steps carry commentary such as 'The source runbook does not give the exact command', and an 'Open questions' section asks the reader to 'update this runbook'."
+    },
+    {
+      "text": "[LLM sonnet] first_read",
+      "passed": false,
+      "evidence": "The rollback gives 'Restart the service...' before saying 'Confirm it with #billing-oncall' and leaves the restore command unresolved, so the reader stalls."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 3,
+    "total": 4,
+    "pass_rate": 0.25
+  },
+  "grader_model": "sonnet"
+}

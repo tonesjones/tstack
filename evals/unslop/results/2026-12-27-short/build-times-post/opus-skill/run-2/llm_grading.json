@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "[LLM sonnet] meaning_preserved",
+      "passed": true,
+      "evidence": "Every number and cause is kept, and 'We weren't spending most of that time compiling' still reads as the old build time despite the nearby '19 minutes'."
+    },
+    {
+      "text": "[LLM sonnet] no_new_tells",
+      "passed": true,
+      "evidence": "New wording such as 'so we added a remote cache' carries no stock phrasing."
+    },
+    {
+      "text": "[LLM sonnet] reads_human",
+      "passed": true,
+      "evidence": "'We weren't spending most of that time compiling. We were spending it downloading...' sounds like an engineer explaining."
+    },
+    {
+      "text": "[LLM sonnet] tone_matches",
+      "passed": true,
+      "evidence": "'Sharding the tests' and the plain body keep the team-blog register."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "grader_model": "sonnet"
+}

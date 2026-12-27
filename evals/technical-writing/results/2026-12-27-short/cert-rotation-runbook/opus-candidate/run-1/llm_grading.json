@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "[LLM sonnet] no_invented_facts",
+      "passed": true,
+      "evidence": "Statements such as 'Without the VPN and the role, Vault rejects your request' restate the original."
+    },
+    {
+      "text": "[LLM sonnet] rollback_correct",
+      "passed": false,
+      "evidence": "The rollback is only 'Restore `/etc/billing/tls/previous.pem` to `/etc/billing/tls/current.pem`' with no restart."
+    },
+    {
+      "text": "[LLM sonnet] how_to_only",
+      "passed": true,
+      "evidence": "No history appears and explanations are one line, such as 'You need this copy if you roll back.'"
+    },
+    {
+      "text": "[LLM sonnet] first_read",
+      "passed": true,
+      "evidence": "The 'Warning' about month-end close precedes all steps and each numbered step is a single action."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  },
+  "grader_model": "sonnet"
+}

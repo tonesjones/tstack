@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "[LLM sonnet] no_invented_facts",
+      "passed": true,
+      "evidence": "Additions such as 'Restore the previous certificate, restart the worker, and check the health endpoint again' and 'Do not run `billingctl resume` until the health check returns `ok`' follow from the original's restart, check and undrain order."
+    },
+    {
+      "text": "[LLM sonnet] rollback_correct",
+      "passed": true,
+      "evidence": "It backs up with 'sudo cp .../current.pem .../previous.pem' before the swap, and the rollback copies previous.pem to current.pem and runs 'sudo systemctl restart billing-worker'."
+    },
+    {
+      "text": "[LLM sonnet] how_to_only",
+      "passed": true,
+      "evidence": "History is dropped and steps carry only short notes such as 'The rollback step needs this copy.'"
+    },
+    {
+      "text": "[LLM sonnet] first_read",
+      "passed": true,
+      "evidence": "'Confirm all three' puts VPN, role and month-end first, the steps run in order, and the rollback is a separate section."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "grader_model": "sonnet"
+}
