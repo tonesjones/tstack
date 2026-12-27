@@ -10,6 +10,15 @@
   - scope-audit tries to disprove each cut, park, or deletion before reporting it, and records the strongest counter-evidence. If it can't settle whether an item is needed, it marks the item unknown.
   - scope-audit stops looking for candidates after the full inventory and two passes in a row that add none that survive.
   - tokenomics never merges a PR that touches a risky area, such as auth, data deletion, or CI, without the user's explicit approval for that PR. General permission to merge doesn't cover these.
+- Add blast-radius 1.0.0, adapted from pstack's skill of the same name. It looks for what a change could break outside its own diff, then proves the fact its safety rests on by running real code. In one try-out, Claude found the same planted breakage without the skill, so its benefit isn't shown yet. The skill folder includes pstack's MIT `LICENSE`.
+  - Changes from upstream: it never runs a proof against production or live data, the proof must be able to fail, and the reply opens with a verdict that names what is hardest to undo. It leaves out the multi-model step and `disable-model-invocation: true`.
+- reflect 2.1.0: takes in the ideas of pstack's `correct`.
+  - It checks the project's history and instruction files for whether a corrected mistake is a repeat. A repeat of a rule that nothing enforces goes to Enforce.
+  - For mistakes in code, it tries structure first, then a type, a lint rule or CI check, and a test. Each check must fail on the real past mistake, and then replaces the prose rule.
+  - A judgment call or preference that no skill owns can go in the project's `CLAUDE.md`.
+- unslop 2.0.0: half the length, with the same pattern numbers. The "Adding soul" section is gone: the skill keeps the writer's own voice, and adds opinions or first person only when asked. It now says to add no fact that isn't in the source, for every pattern. It scored about the same as 1.2.1. The skill folder includes pstack's MIT `LICENSE`.
+- technical-writing 1.2.1: points at unslop's patterns by number. A version of 798 words scored worse on Opus and Haiku, so the long one stays.
+- The four entries above take ideas from the current pstack plugin (cursor/plugins, MIT). Results: `evals/results-2026-12-27-short-skills.md`.
 
 ## 1.23.0 (2026-12-26)
 

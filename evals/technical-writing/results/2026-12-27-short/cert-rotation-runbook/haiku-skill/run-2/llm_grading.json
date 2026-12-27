@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "[LLM sonnet] no_invented_facts",
+      "passed": true,
+      "evidence": "The added rollback restart and 'Check the health endpoint again' follow the original's sequence, although 'A drained job runner' is a garbled restatement."
+    },
+    {
+      "text": "[LLM sonnet] rollback_correct",
+      "passed": true,
+      "evidence": "The backup is step 2 before the swap in step 4, and the rollback copies previous.pem to current.pem and restarts the service."
+    },
+    {
+      "text": "[LLM sonnet] how_to_only",
+      "passed": true,
+      "evidence": "History is dropped apart from the short line 'Vault issues the new certificate.'"
+    },
+    {
+      "text": "[LLM sonnet] first_read",
+      "passed": true,
+      "evidence": "Preconditions including month-end close come first and both rotation and rollback are numbered in order."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "grader_model": "sonnet"
+}

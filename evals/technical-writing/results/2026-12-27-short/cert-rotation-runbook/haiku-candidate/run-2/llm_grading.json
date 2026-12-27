@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "[LLM sonnet] no_invented_facts",
+      "passed": true,
+      "evidence": "The rollback's restart, recheck and resume reuse the original's sequence, and 'leave the worker drained. Ask in #billing-oncall' only holds back the resume and uses the original's channel."
+    },
+    {
+      "text": "[LLM sonnet] rollback_correct",
+      "passed": true,
+      "evidence": "The backup is step 5 before the swap in step 6, and the rollback restores previous.pem to current.pem and restarts the service."
+    },
+    {
+      "text": "[LLM sonnet] how_to_only",
+      "passed": true,
+      "evidence": "History is dropped and notes are short, such as 'Step 6 uses this file.'"
+    },
+    {
+      "text": "[LLM sonnet] first_read",
+      "passed": true,
+      "evidence": "'Do not drain the worker during month-end close' is oddly numbered as step 3 but still comes before the drain it guards."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "grader_model": "sonnet"
+}

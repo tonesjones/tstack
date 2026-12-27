@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "[LLM sonnet] no_invented_facts",
+      "passed": true,
+      "evidence": "'`billing-worker` is both the worker's name and its systemd service name' and the rest restate the original."
+    },
+    {
+      "text": "[LLM sonnet] rollback_correct",
+      "passed": false,
+      "evidence": "The rollback says only 'Restore the certificate from `/etc/billing/tls/previous.pem`' and omits the restart."
+    },
+    {
+      "text": "[LLM sonnet] how_to_only",
+      "passed": true,
+      "evidence": "History is dropped and the steps hold only brief notes such as 'You need the backup if you have to roll back.'"
+    },
+    {
+      "text": "[LLM sonnet] first_read",
+      "passed": true,
+      "evidence": "The warning and 'Check the prerequisites' come before 'Issue the new certificate', and the steps run in a usable order."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  },
+  "grader_model": "sonnet"
+}

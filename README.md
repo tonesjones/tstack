@@ -10,6 +10,7 @@ Personal Claude skills, versioned in one repo and released as uploadable zips.
 | [teach](skills/teach/SKILL.md) | Explain what a body of work is, how it works, and why, in plain terms. Folds in pstack's `how` and `why`. |
 | [reframe](skills/reframe/SKILL.md) | Teach the expert words for what you're building, then rewrite your description with them. |
 | [tokenomics](skills/tokenomics/SKILL.md) | Route a plan's tasks to the main session's model, a cheaper tier, a fork, or Codex, and keep the main session's own costs down. |
+| [blast-radius](skills/blast-radius/SKILL.md) | Find what a change could break outside its own diff, and prove the fact its safety rests on by running real code. |
 | [scope-audit](skills/scope-audit/SKILL.md) | Audit a drifting project against its goal and recommend what to keep, cut, or park. |
 | [codex-delegate](skills/codex-delegate/SKILL.md) | Hand bounded tasks or diff reviews to the Codex CLI (Luna or Sol tier) and review the results. |
 | [antigravity-delegate](skills/antigravity-delegate/SKILL.md) | Get a read-only diff review or answer from Google Antigravity's CLI, and check the results. The weekly quota allows about eight medium-sized reviews. |
@@ -21,8 +22,8 @@ Personal Claude skills, versioned in one repo and released as uploadable zips.
 
 `evals/` holds A/B tests that compare each skill against the same model without it; see [evals/README.md](evals/README.md). Latest results: [evals/results-2026-10-05.md](evals/results-2026-10-05.md), with one fixture per skill, Haiku 4.5 and Sonnet 5.5 for every skill, Opus 5.5 for some, 3 runs per cell, and a blind LLM rubric where judgment is needed. Every Haiku figure below comes from Haiku 4.5. The A/B tests haven't been re-run on Haiku 5.5.
 
-- **unslop:** keep. There's a small gain for Sonnet (blind rubric 67% to 83%), none for Opus, and Haiku still adds new tells.
-- **technical-writing:** keep. Structure improves (Sonnet 90% to 100% deterministic, Haiku rubric 67% to 83%). Every arm still invents some steps.
+- **unslop:** keep, at half the length. On 2026-12-27 version 2.0.0 scored about the same as 1.2.1 on Haiku 5.5, Sonnet 5.6, and Opus 5.6 ([results](evals/results-2026-12-27-short-skills.md)). In the earlier test of 1.x, there was a small gain for Sonnet (blind rubric 67% to 83%), none for Opus, and Haiku still added new tells.
+- **technical-writing:** keep the long version. A version of 798 words scored worse on Opus and Haiku in the same 2026-12-27 test. In the earlier test, structure improved (Sonnet 90% to 100% deterministic, Haiku rubric 67% to 83%). Every arm still invented some steps.
 - **reflect:** revise. Every model finds the right learnings with or without the skill. The skill changes format and length, not substance, on this fixture.
 - **tokenomics:** keep, at 1.11.0 or later. On three planned jobs with Opus 5.6, 1.10.0 cost more on average than Opus alone on all three. 1.11.0 is about break-even: 9% less on bulk reading (overlapping runs) and 2 cents more on a tiny edit. It cost 17% less on a coding job where it delegated nothing, and a quirk of the test setup inflated that gap. Every run passed. Sonnet delegation at the new limits is untested. Summary: [what the tokenomics evals found](evals/tokenomics/README.md#what-we-found).
 

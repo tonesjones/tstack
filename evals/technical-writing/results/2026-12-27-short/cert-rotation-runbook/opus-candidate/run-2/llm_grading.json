@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "[LLM sonnet] no_invented_facts",
+      "passed": true,
+      "evidence": "'The rotation drains the worker, and a drained worker does not pick up new invoices' and the other statements restate the original."
+    },
+    {
+      "text": "[LLM sonnet] rollback_correct",
+      "passed": false,
+      "evidence": "It restores previous.pem but does not tell the reader to restart, only to 'Ask in `#billing-oncall` whether to restart `billing-worker`'."
+    },
+    {
+      "text": "[LLM sonnet] how_to_only",
+      "passed": true,
+      "evidence": "History is dropped and the steps are terse, for example 'You need this copy to roll back.'"
+    },
+    {
+      "text": "[LLM sonnet] first_read",
+      "passed": true,
+      "evidence": "The month-end 'Warning' and prerequisites come before step 1, and the backup precedes the replacement."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  },
+  "grader_model": "sonnet"
+}

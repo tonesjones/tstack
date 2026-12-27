@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "[LLM sonnet] no_invented_facts",
+      "passed": true,
+      "evidence": "The rollback's restart, 'Repeat the health check' and 'When it returns `ok`, run `billingctl resume`' reuse the original's own sequence."
+    },
+    {
+      "text": "[LLM sonnet] rollback_correct",
+      "passed": true,
+      "evidence": "The backup is step 3, before the move in step 5, and the rollback copies previous.pem to current.pem and restarts `billing-worker`."
+    },
+    {
+      "text": "[LLM sonnet] how_to_only",
+      "passed": true,
+      "evidence": "History is dropped and the steps hold only short notes such as 'You need this copy to roll back.'"
+    },
+    {
+      "text": "[LLM sonnet] first_read",
+      "passed": true,
+      "evidence": "The month-end warning leads 'Before you start', and both rotation and rollback are numbered in order."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "grader_model": "sonnet"
+}

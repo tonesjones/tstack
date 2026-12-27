@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "[LLM sonnet] no_invented_facts",
+      "passed": true,
+      "evidence": "The added 'restart the service and check the health endpoint again' follows the original's sequence, and the second-failure gap is flagged with 'The source does not say'."
+    },
+    {
+      "text": "[LLM sonnet] rollback_correct",
+      "passed": true,
+      "evidence": "The backup is step 3 before the swap, and step 7 copies previous.pem to current.pem and restarts billing-worker."
+    },
+    {
+      "text": "[LLM sonnet] how_to_only",
+      "passed": true,
+      "evidence": "History is dropped and the only commentary is a short gap note in step 7."
+    },
+    {
+      "text": "[LLM sonnet] first_read",
+      "passed": false,
+      "evidence": "Step 7 packs a conditional branch and three commands ('roll back... Then restart the service and check') into the main sequence, breaking one action per step."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  },
+  "grader_model": "sonnet"
+}

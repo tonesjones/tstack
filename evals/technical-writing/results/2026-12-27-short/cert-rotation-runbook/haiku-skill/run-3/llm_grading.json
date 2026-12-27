@@ -1,0 +1,31 @@
+{
+  "expectations": [
+    {
+      "text": "[LLM sonnet] no_invented_facts",
+      "passed": true,
+      "evidence": "'If today is in that window, wait until it ends' is a direct restatement of the month-end prohibition, and the rollback gap is flagged as an 'Open item'."
+    },
+    {
+      "text": "[LLM sonnet] rollback_correct",
+      "passed": false,
+      "evidence": "It restores previous.pem but says the runbook 'does not say whether you restart `billing-worker`'."
+    },
+    {
+      "text": "[LLM sonnet] how_to_only",
+      "passed": true,
+      "evidence": "History is dropped and explanations are short, such as 'The swap replaces `current.pem`.'"
+    },
+    {
+      "text": "[LLM sonnet] first_read",
+      "passed": true,
+      "evidence": "'Confirm all three conditions before you run any command' comes first, and the backup is placed ahead of the drain and swap."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  },
+  "grader_model": "sonnet"
+}
