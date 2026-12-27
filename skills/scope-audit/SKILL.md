@@ -5,7 +5,7 @@ description: "Audit a drifting project's scope against its goal using tests, rea
 
 # Scope Audit
 
-Version: 1.1.0 (2026-10-25)
+Version: 1.2.0 (2026-12-27)
 
 Find the smallest path from the project's proven state to its intended outcome.
 Recommend what to keep, cut, or park. The audit recommends; the user decides.
@@ -15,6 +15,8 @@ Recommend what to keep, cut, or park. The audit recommends; the user decides.
 - Support claims with evidence. Cite file paths with line numbers, PR numbers, commit hashes, test results, or run outputs.
 - "Works" means proven by a test or a real run. Docs and PR descriptions show intent, not working behavior.
 - Separate reproduced results, historical results, assumptions, and unknowns. State what you could not verify and why.
+- Before recommending a cut, park, or deletion, try to disprove it yourself. Look for evidence that the goal, or something you're keeping, needs the item; section 6 lists where. Drop recommendations that fail. If you can't settle one, mark the item unknown instead. Record the strongest counter-evidence beside each one that stands.
+- Cover the full inventory first. Then stop looking for candidates when two passes in a row add none that survive that test. Never pad a section to fill it.
 - Make no code changes during the audit. Do not implement the plan or remove anything.
 - Do not close PRs or delete branches or stashes without the user's approval.
 
@@ -94,8 +96,8 @@ Cite the original source and the result. Do not treat success on tuned examples 
 
 ### 6. Deletion candidates
 
-Inspect callers, imports, tests, commands, docs, and dependencies for each proposed removal.
-Use a table: candidate and paths, reason, what it saves, what it risks or breaks, confidence.
+Inspect callers, imports, tests, commands, docs, dependencies, config, entry points, build scripts, dynamic loading, and git history for each proposed removal.
+Use a table: candidate and paths, reason, what it saves, what it risks or breaks, strongest counter-evidence, confidence.
 Quantify saved code, tests, dependencies, maintenance, or repeated reading where evidence permits.
 Cite paths, dependency references, commit or PR history, and measured results supporting the expected impact.
 Name shared parts that must stay and the regression command that would check a later removal.
