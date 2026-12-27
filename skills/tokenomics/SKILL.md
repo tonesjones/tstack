@@ -5,7 +5,7 @@ description: After a plan is drafted, decide whether delegation pays, map each t
 
 # Tokenomics
 
-Version: 1.13.0 (2026-12-26)
+Version: 1.14.0 (2026-12-26)
 
 Decide whether handing work to a cheaper model pays, then do it with little overhead. **Main** is the main session's model. Only tiers below it are worth delegating to: Fable > Opus > Sonnet > Haiku.
 
@@ -46,6 +46,7 @@ If something passes, read `reference/delegate.md` and follow it.
 These habits save on every job, delegated or not:
 - Batch independent tool calls into one turn. Every turn re-reads the whole context.
 - Read line ranges, and trim command output. What lands in context is paid for again each turn.
+- Keep commit, push, PR, and merge steps inline: they write too little to repay a brief. Wait for CI in one call, such as `gh pr checks <n> --watch` in the background, or let a PR event wake you. Never poll turn by turn. When CI fails, search the output of `gh run view <id> --log-failed` for the error first. If finding the cause still means reading more than the Haiku limit, have `scout` fetch the log and report the failing step with the exact error lines.
 - Don't switch Main's model mid-task: it re-reads the whole conversation uncached.
 - `/compact` between tasks, never mid-task. `/rewind` out of a dead end.
 - Fit effort to the work: `high` for reviews and bug hunts, `low` or `medium` for mechanical stretches. Only the user can change Main's effort. For a long mechanical stretch, ask them once to run `/effort`, pick `low`, and press `s` (this session only), and to raise it again before the hard part. On Bedrock, Google Cloud, a Claude apps gateway, or models before the 5.5 family (Fable 5.1), an effort change re-reads the whole context uncached, so leave it alone.

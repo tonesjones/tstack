@@ -15,6 +15,7 @@
   - It says what to do when a Haiku agent stops at its 25-turn limit.
   - The stacked-PR steps run `git fetch origin` before the rebase.
   - Not A/B tested. The sampling change may keep the `incidents` eval job inline.
+- tokenomics 1.14.0: a rule for CI and PR steps. Main keeps the commit, push, PR, and merge steps, waits for CI in one call, and sends a failure log to Haiku only when it is too long to search. By estimate, handing one PR's steps to Haiku saves at most $0.03 and costs about $0.06 in overhead. Not A/B tested.
 
 ## 1.22.0 (2026-12-24)
 
